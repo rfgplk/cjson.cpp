@@ -7,7 +7,7 @@
 // shared harness for tests/fuzz/: a seed corpus, byte mutators, and the exact-size heap
 // copy that turns "read past len" into an asan report instead of a silent pass.
 //
-// Two rules inherited from micron and from tests/fuzz_parse.cpp:
+// Two rules inherited from micron and from tests/fuzz/fuzz_parse.cpp:
 //
 //  1. SEEDS ARE FIXED HEX LITERALS. snowball::fuzzing::run_config{}.seed == 0 falls back
 //     to rdtsc and the test stops being reproducible. Every check_property call in this
@@ -88,7 +88,7 @@ seed_bytes(usize i)
 }
 
 // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-// the exact-size heap copy. lifted from tests/fuzz_parse.cpp, which is where the idiom
+// the exact-size heap copy. lifted from tests/fuzz/fuzz_parse.cpp, which is where the idiom
 // was established -- a tight allocation is what makes an over-read reportable.
 
 struct tight {

@@ -8,7 +8,7 @@
 // parse_reuse, parse_insitu_reuse, validate, is_valid, iterate, process, minify.
 //
 // The oracle here is survival, not a verdict -- the assertion is that nothing crashes,
-// hangs, or reads out of bounds no matter what it is handed. tests/fuzz_parse.cpp already
+// hangs, or reads out of bounds no matter what it is handed. tests/fuzz/fuzz_parse.cpp already
 // does this for `validate` alone; this widens it to the whole surface, and the real gate
 // is the --asan / --ubsan arm of tests/fuzz/fuzz.duck.
 //

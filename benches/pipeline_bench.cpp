@@ -44,8 +44,9 @@ make_body(usize target)
 };      // namespace
 
 int
-main()
+main(int argc, char **argv)
 {
+  if ( !bench_output::parse(argc, argv, "pipeline_bench") ) return 2;
   mb::pin_cpu0();
   mb::print_header();
 

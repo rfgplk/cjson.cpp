@@ -26,7 +26,7 @@
 
 #include "fuzz_corpus.hpp"
 
-#include "../tutil.hpp"
+#include "../rigor/tutil.hpp"
 
 #include <snowball/snowball.hpp>
 

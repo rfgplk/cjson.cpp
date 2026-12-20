@@ -10,7 +10,7 @@
 //   #include <cjson/cjson.hpp>
 //
 // Build (from the repo root):
-//   duck batch examples.duck && ./bin/01_quickstart
+//   duck batch duckfiles/examples.duck && ./bin/01_quickstart
 
 // ex:: namespaced printing helper fns
 #include "_ex_common.hpp"

@@ -20,7 +20,7 @@
 
 #include "../../src/cjson/cjson.hpp"
 
-#include "../tutil.hpp"
+#include "tutil.hpp"
 
 #include <snowball/snowball.hpp>
 
@@ -202,7 +202,7 @@ main()
   }
   {
     sb::test_case("a scratch handles the largest corpus document");
-    auto data = tutil::slurp("sample/5MB.json");
+    auto data = tutil::slurp("benches/corpora/5MB.json");
     sb::require_greater(data.size(), static_cast<usize>(0));
     cjson::scratch sc;
     auto r = cjson::parse_reuse(tutil::view(data), {}, sc);

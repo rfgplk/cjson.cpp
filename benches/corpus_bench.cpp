@@ -44,26 +44,26 @@ struct corpus {
 };
 
 constexpr corpus k_corpora[] = {
-  { "sample/64kb.json", "64kb", "" },
-  { "sample/twitter.json", "twitter", "/statuses/0/user/screen_name" },
-  { "sample/1MB.json", "1MB", "" },
-  { "sample/5MB.json", "5MB", "" },
-  { "sample/web/github_events.json", "github_events", "/0/actor/login" },
-  { "sample/web/numbers.json", "numbers", "/5000" },
-  { "sample/web/instruments.json", "instruments", "/name" },
-  { "sample/web/countries.geo.json", "countries.geo", "/features/0/properties/name" },
-  { "sample/web/update-center.json", "update-center", "/core/version" },
-  { "sample/web/twitterescaped.json", "twitterescaped", "/statuses/0/user/screen_name" },
-  { "sample/web/mesh.json", "mesh", "/positions/100" },
-  { "sample/web/citm_catalog.json", "citm_catalog", "/areaNames/205705994" },
-  { "sample/web/mesh.pretty.json", "mesh.pretty", "/positions/100" },
-  { "sample/web/canada.json", "canada", "/features/0/properties/name" },
-  { "sample/web/marine_ik.json", "marine_ik", "/metadata/version" },
-  { "sample/web/gsoc-2018.json", "gsoc-2018", "/0/name" },
-  { "sample/web/semanticscholar-corpus.json", "semanticscholar", "/0/magId" },
-  { "sample/web/api.github.com.json", "gh-openapi", "/info/version" },
+  { "benches/corpora/64kb.json", "64kb", "" },
+  { "benches/corpora/twitter.json", "twitter", "/statuses/0/user/screen_name" },
+  { "benches/corpora/1MB.json", "1MB", "" },
+  { "benches/corpora/5MB.json", "5MB", "" },
+  { "benches/corpora/web/github_events.json", "github_events", "/0/actor/login" },
+  { "benches/corpora/web/numbers.json", "numbers", "/5000" },
+  { "benches/corpora/web/instruments.json", "instruments", "/name" },
+  { "benches/corpora/web/countries.geo.json", "countries.geo", "/features/0/properties/name" },
+  { "benches/corpora/web/update-center.json", "update-center", "/core/version" },
+  { "benches/corpora/web/twitterescaped.json", "twitterescaped", "/statuses/0/user/screen_name" },
+  { "benches/corpora/web/mesh.json", "mesh", "/positions/100" },
+  { "benches/corpora/web/citm_catalog.json", "citm_catalog", "/areaNames/205705994" },
+  { "benches/corpora/web/mesh.pretty.json", "mesh.pretty", "/positions/100" },
+  { "benches/corpora/web/canada.json", "canada", "/features/0/properties/name" },
+  { "benches/corpora/web/marine_ik.json", "marine_ik", "/metadata/version" },
+  { "benches/corpora/web/gsoc-2018.json", "gsoc-2018", "/0/name" },
+  { "benches/corpora/web/semanticscholar-corpus.json", "semanticscholar", "/0/magId" },
+  { "benches/corpora/web/api.github.com.json", "gh-openapi", "/info/version" },
 
-  { "sample/web/1GB.json", "1GB", "/0/meta/rev" },
+  { "benches/corpora/web/1GB.json", "1GB", "/0/meta/rev" },
 };
 
 u64
@@ -137,6 +137,7 @@ want_corpus(int argc, char **argv, const char *label)
 int
 main(int argc, char **argv)
 {
+  if ( !bench_output::parse(argc, argv, "corpus_bench") ) return 2;
   mb::pin_cpu0();
   mb::print_header();
 
@@ -157,8 +158,10 @@ main(int argc, char **argv)
 
     const bool huge = n > (512u << 20);
 
-    micron::io::println("### ", c.label, "  (", n, " B)");
-    if ( huge ) micron::io::println("    (huge: write/minify skipped — output buffer will not fit beside the dom)");
+    bench_output::section = c.label;
+    if ( bench_output::legacy ) micron::io::println("### ", c.label, "  (", n, " B)");
+    if ( huge )
+      if ( bench_output::legacy ) micron::io::println("    (huge: write/minify skipped — output buffer will not fit beside the dom)");
 
     if ( do_parse ) {
       mb::row g[2];

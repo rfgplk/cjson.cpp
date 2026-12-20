@@ -42,12 +42,13 @@ slurp(const char *path)
 };      // namespace
 
 int
-main()
+main(int argc, char **argv)
 {
+  if ( !bench_output::parse(argc, argv, "fp_bench") ) return 2;
   mb::pin_cpu0();
   mb::print_header();
 
-  auto data = slurp("sample/twitter.json");
+  auto data = slurp("benches/corpora/twitter.json");
   if ( data.size() == 0 ) return 0;
   const usize n = data.size();
   const cjson::bytes in{ data.cbegin(), n };

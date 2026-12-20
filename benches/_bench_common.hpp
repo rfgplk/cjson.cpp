@@ -9,6 +9,8 @@
 #include <micron/linux/sys/sched.hpp>
 #include <micron/std.hpp>
 
+#include "_output.hpp"
+
 namespace mb
 {
 
@@ -23,11 +25,11 @@ using mem_events = bbench::event_group<bbench::hardware_cycles, bbench::hardware
 // row/header column layout (end-columns). Single source of truth for print_header(),
 // print_row(), and the separator line — widths sized against benches/results/*.txt:
 // max impl "simdjson-ondemand" (17 ch), max cyc/op "87968231.78" (11 ch, 26MB corpus),
-// max size(B) 208923441 (sample/random.json, 9 ch).
+// max size(B) 208923441 (benches/corpora/random.json, 9 ch).
 //
 // GB/s sits right after impl: it is the headline number every other json library
 // publishes, and it is the one figure comparable across machines. cyc/op stays the A/B
-// currency (see scripts/ab) because it is the one that does not move with clock.
+// currency (see scripts/ab.py) because it is the one that does not move with clock.
 //
 // The impl column is 24 wide, up from 22: corpus_vs runs ten contenders and the old
 // width glued "simdjson-ondemand" into cyc/op in the stored baselines.
@@ -236,6 +238,7 @@ struct line {
 [[gnu::cold]] inline void
 print_header()
 {
+  if ( !bench_output::legacy ) return;
   line h;
   h.s_at("size(B)", COL_SIZE);
   h.pad_to(COL_GAP, 0);
@@ -255,6 +258,12 @@ print_header()
 [[gnu::cold]] inline void
 print_row(const row &r)
 {
+  if ( !bench_output::legacy ) {
+    bench_output::row(
+        r.op, r.impl, r.size,
+        { { "cyc/op", r.cyc_per_op }, { "IPC", r.ipc }, { "bmiss%", r.bmiss_rate * 100 }, { "ins/op", r.ins_per_op }, { "GB/s", r.gbps } });
+    return;
+  }
   fmt2 gbs = to_fmt2(r.gbps);
   fmt2 cpo = to_fmt2(r.cyc_per_op);
   fmt2 ins = to_fmt2(r.ins_per_op);
@@ -280,6 +289,7 @@ print_row(const row &r)
 print_group(const row *rows, u32 n)
 {
   for ( u32 i = 0; i < n; i++ ) print_row(rows[i]);
+  if ( !bench_output::legacy ) return;
 
   const row *best_cjson = nullptr;
   const row *best_other = nullptr;
@@ -563,6 +573,11 @@ soak_one(Fn &&fn, u64 bytes_per_op, u64 target_ms = 5000) noexcept
 [[gnu::cold]] inline void
 print_soak_row(const char *op, const char *impl, const soak_result &r)
 {
+  if ( !bench_output::legacy ) {
+    bench_output::row(op, impl, r.total_reps,
+                      { { "MB/s", r.mbps_median }, { "d0", r.mbps_decile[0] }, { "d9", r.mbps_decile[9] }, { "drift%", r.drift_pct } });
+    return;
+  }
   line ln;
   ln.s_lj_at(op, 28);
   ln.s_lj_at(impl, 44);
@@ -577,6 +592,7 @@ print_soak_row(const char *op, const char *impl, const soak_result &r)
 [[gnu::cold]] inline void
 print_soak_header()
 {
+  if ( !bench_output::legacy ) return;
   line h;
   h.s_lj_at("soak op", 28);
   h.s_lj_at("impl", 44);
@@ -591,6 +607,10 @@ print_soak_header()
 [[gnu::cold]] inline void
 print_preamble(const char *title)
 {
+  if ( !bench_output::legacy ) {
+    bench_output::section = title;
+    return;
+  }
   micron::io::println("=== ", title, " ===");
   micron::io::println("warmup ", WARMUP_REPS, " reps; ", K_MEASUREMENTS, " median samples per cell");
   micron::io::println("perf events: cycles + instructions + branches + branch-misses");
@@ -600,6 +620,7 @@ print_preamble(const char *title)
 [[gnu::cold]] inline void
 print_epilogue()
 {
+  if ( !bench_output::legacy ) return;
   micron::io::println("");
   micron::io::println("=== done ===");
   micron::io::println("(anti-DCE sink: ", sink_u64, ")");

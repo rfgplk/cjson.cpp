@@ -11,7 +11,7 @@ Requirements: g++ >= 14 (cjson uses -std=c++26 and `if consteval`), the micron c
 library (installed at /usr/include/micron or as a sibling ../micron dev tree). No libc,
 no STL, no other dependencies.
 
-Tests/benches additionally want: the micron dev tree as a sibling (../micron, for
-snowball + bbench), and for the comparison benches: the installed yyjson
-(/usr/lib64/libyyjson.so) plus the simdjson reference checkout at ../../Git/simdjson
-(scripts/vsbuild amalgamates it on demand into comparison/.simdjson-build/).
+Tests and benchmarks use the sibling ../micron tree for Snowball and bbench.
+Run python3 scripts/fetch_vs.py for the comparison checkouts. The comparison
+build also uses system headers for nlohmann, RapidJSON and Boost.JSON.
+Use python3 scripts/run_vs.py --list to list the comparison targets.

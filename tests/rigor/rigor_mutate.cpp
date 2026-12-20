@@ -14,7 +14,7 @@
 
 #include "../../src/cjson/cjson.hpp"
 
-#include "../tutil.hpp"
+#include "tutil.hpp"
 
 #include <snowball/snowball.hpp>
 

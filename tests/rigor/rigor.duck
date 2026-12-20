@@ -7,7 +7,7 @@
 #   default    -Ofast, -march=native -- the avx2 kernels, the shipping build
 #   -O2        FP-honest. -Ofast implies -ffinite-math-only, which folds away the
 #              infinity and signed-zero reasoning rigor_numbers depends on. Same trap
-#              CLAUDE.md records for comparison/yy_xvalidate.cpp.
+#              CLAUDE.md records for research/comparison/yy_xvalidate.cpp.
 #   --isa base SSE2 floor: drops the avx2 bodies and runs the SSE/scalar arms, which is
 #              the other half of the twin contract rigor_twins pins
 #   --asan     rigor_scratch and rigor_mutate are the payoff: a lost borrow flag is a
@@ -22,17 +22,17 @@
 
 # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 # default build (-Ofast, native ISA)
-test tests/rigor/ -i include/micron/tests -i include/micron -i include/micron/src -o bin/rigor --timeout 900 -f
+test tests/rigor/ -i ../micron/tests -i ../micron -i ../micron/src -o bin/rigor --timeout 900 -f
 
 # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 # IEEE-honest build: the bit-exact number assertions are live here
-test tests/rigor/ -i include/micron/tests -i include/micron -i include/micron/src -o bin/rigor/o2 -O2 --timeout 900 -f
+test tests/rigor/ -i ../micron/tests -i ../micron -i ../micron/src -o bin/rigor/o2 -O2 --timeout 900 -f
 
 # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 # SSE2 floor: the non-avx2 arm of every kernel
-test tests/rigor/ -i include/micron/tests -i include/micron -i include/micron/src -o bin/rigor/base --isa base --timeout 900 -f
+test tests/rigor/ -i ../micron/tests -i ../micron -i ../micron/src -o bin/rigor/base --isa base --timeout 900 -f
 
 # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 # sanitizers
-test tests/rigor/ -i include/micron/tests -i include/micron -i include/micron/src -o bin/rigor/asan --asan --timeout 1800 -f
-test tests/rigor/ -i include/micron/tests -i include/micron -i include/micron/src -o bin/rigor/ubsan --ubsan --timeout 1800 -f
+test tests/rigor/ -i ../micron/tests -i ../micron -i ../micron/src -o bin/rigor/asan --asan --timeout 1800 -f
+test tests/rigor/ -i ../micron/tests -i ../micron -i ../micron/src -o bin/rigor/ubsan --ubsan --timeout 1800 -f

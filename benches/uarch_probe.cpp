@@ -16,10 +16,10 @@
 //
 // The in-process bbench counters (cycles/instructions/branches/branch-misses, 4
 // events, unmultiplexed on this 5-usable-PMC box) stay the decision metric; the
-// perf-stat passes in scripts/uarch add the frontend/backend/dispatch detail that
+// perf-stat passes in scripts/uarch.sh add the frontend/backend/dispatch detail that
 // bbench's fixed group cannot carry without re-introducing multiplex scaling.
 //
-// build via benches.duck (append --perf --fp --no-ssp --no-lto when profiling)
+// build via duckfiles/benches.duck (append --perf --fp --no-ssp --no-lto when profiling)
 
 #include "_bench_common.hpp"
 
@@ -68,12 +68,12 @@ streq(const char *a, const char *b) noexcept
 const char *
 corpus_path(const char *name) noexcept
 {
-  if ( streq(name, "64kb") ) return "sample/64kb.json";
-  if ( streq(name, "128KB") ) return "sample/128KB.json";
-  if ( streq(name, "1MB") ) return "sample/1MB.json";
-  if ( streq(name, "5MB") ) return "sample/5MB.json";
-  if ( streq(name, "large") ) return "sample/large-file.json";
-  return "sample/twitter.json";
+  if ( streq(name, "64kb") ) return "benches/corpora/64kb.json";
+  if ( streq(name, "128KB") ) return "benches/corpora/128KB.json";
+  if ( streq(name, "1MB") ) return "benches/corpora/1MB.json";
+  if ( streq(name, "5MB") ) return "benches/corpora/5MB.json";
+  if ( streq(name, "large") ) return "benches/corpora/large-file.json";
+  return "benches/corpora/twitter.json";
 }
 
 };      // namespace
@@ -81,6 +81,7 @@ corpus_path(const char *name) noexcept
 int
 main(int argc, char **argv)
 {
+  if ( !bench_output::parse(argc, argv, "uarch_probe") ) return 2;
   mb::pin_cpu0();
 
   const char *region = argc > 1 ? argv[1] : nullptr;

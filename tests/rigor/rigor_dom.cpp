@@ -15,7 +15,7 @@
 
 #include "../../src/cjson/cjson.hpp"
 
-#include "../tutil.hpp"
+#include "tutil.hpp"
 
 #include <snowball/snowball.hpp>
 
@@ -230,7 +230,7 @@ main()
     sb::end_test_case();
   }
   {
-    // duplicate names: all kept, first wins. rfc s4 leaves this open; COMPLIANCE.md
+    // duplicate names: all kept, first wins. rfc s4 leaves this open; docs/COMPLIANCE.md
     // records the choice, and this is where it is enforced.
     sb::test_case("duplicate names are all kept and the first one wins");
     auto r = P(R"({"k":1,"k":2,"k":3,"other":9})");
@@ -270,7 +270,7 @@ main()
   }
   {
     sb::test_case("sibling offsets stay consistent over the whole corpus");
-    const char *files[] = { "sample/64kb.json", "sample/128KB.json", "sample/twitter.json", "sample/256KB.json", "sample/512KB.json" };
+    const char *files[] = { "benches/corpora/64kb.json", "benches/corpora/128KB.json", "benches/corpora/twitter.json", "benches/corpora/256KB.json", "benches/corpora/512KB.json" };
     for ( const char *f : files ) {
       auto data = tutil::slurp(f);
       sb::require_greater(data.size(), static_cast<usize>(0));

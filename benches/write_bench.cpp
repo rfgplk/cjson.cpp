@@ -7,7 +7,7 @@
 // cjson-only writer rows (the HEAD-A/B target the vsbuild benches can't be): owning
 // minify+pretty (alloc + bound + emit), caller-buffer reuse (bound check + emit), and
 // bound-only (the sizing pass in isolation — O(nvals) today, O(1) after the doc-carried
-// bound). build via benches.duck; run pinned (the harness pins cpu 0)
+// bound). build via duckfiles/benches.duck; run pinned (the harness pins cpu 0)
 
 #include "_bench_common.hpp"
 
@@ -45,17 +45,22 @@ slurp(const char *path)
 };      // namespace
 
 int
-main()
+main(int argc, char **argv)
 {
+  if ( !bench_output::parse(argc, argv, "write_bench") ) return 2;
   mb::pin_cpu0();
   mb::print_header();
 
   // the last three are the writer's actual stress shapes and the general corpora hide
   // them: canada/numbers are float-dense (the dtoa arm), twitterescaped is escape-dense
-  // (the escaper arm). absent unless scripts/fetch_corpus has run -- skipped silently
-  const char *files[]
-      = { "sample/64kb.json",        "sample/twitter.json",           "sample/1MB.json", "sample/5MB.json", "sample/web/canada.json",
-          "sample/web/numbers.json", "sample/web/twitterescaped.json" };
+  // (the escaper arm). absent unless scripts/fetch_corpus.sh has run -- skipped silently
+  const char *files[] = { "benches/corpora/64kb.json",
+                          "benches/corpora/twitter.json",
+                          "benches/corpora/1MB.json",
+                          "benches/corpora/5MB.json",
+                          "benches/corpora/web/canada.json",
+                          "benches/corpora/web/numbers.json",
+                          "benches/corpora/web/twitterescaped.json" };
 
   for ( const char *f : files ) {
     auto data = slurp(f);

@@ -6,7 +6,7 @@
 
 // porcelain.hpp: the bridge between a cjson document and micron's containers.
 //
-// This layer is the ONE deliberate exemption from the constexpr contract (ARCHITECTURE.md)
+// This layer is the ONE deliberate exemption from the constexpr contract (docs/ARCHITECTURE.md)
 // -- micron::any has a non-constexpr destructor and no micron map is constexpr -- so
 // everything here is runtime-only by design, and nothing in it is reachable from ct.hpp.
 // The round trip is the property worth holding: doc -> map/vector -> json -> doc must
@@ -14,7 +14,7 @@
 
 #include "../../src/cjson/cjson.hpp"
 
-#include "../tutil.hpp"
+#include "tutil.hpp"
 
 #include <snowball/snowball.hpp>
 
@@ -176,7 +176,7 @@ main()
   }
   {
     sb::test_case("a corpus object lifts and round-trips");
-    auto data = tutil::slurp("sample/64kb.json");
+    auto data = tutil::slurp("benches/corpora/64kb.json");
     sb::require_greater(data.size(), static_cast<usize>(0));
     auto r = cjson::parse(tutil::view(data));
     sb::require_true(r.is_first());

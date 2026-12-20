@@ -1,4 +1,4 @@
-"""Shared figure engine for scripts/chart_corpus and scripts/chart_vs.
+"""Shared figure engine for scripts/chart_corpus.py and scripts/chart_vs.
 
 Everything that decides how a cjson bench figure LOOKS lives here — palette, surface,
 row parser, axis styling, the two figure kinds. The front-end scripts only decide what
@@ -120,7 +120,7 @@ def is_cjson(impl):
 
 
 # corpus_vs names its op groups "<op>/<band>" — see the INDEX vs TREE banner at the top of
-# benches/corpus_vs.cpp. That suffix is the whole reason a tape build and an owning-tree
+# benches/vs/corpus_vs.cpp. That suffix is the whole reason a tape build and an owning-tree
 # build never share a ranking, so a figure title spells it out instead of showing a slash.
 # the band reads as an adjective on the op, so the title stays one phrase — "index/tape
 # parse of twitter.json" rather than a string of em-dashes

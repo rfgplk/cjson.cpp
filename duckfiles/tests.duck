@@ -1,0 +1,4 @@
+# cjson tests
+# --recursive picks up tests/rigor/rfc/, tests/rigor/ and tests/fuzz/ as well as the flat TUs.
+# Under --recursive the output name is the source basename
+test tests/ -i ../micron/tests -i ../micron -i ../micron/src --recursive

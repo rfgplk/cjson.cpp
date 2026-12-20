@@ -76,19 +76,21 @@ make_path(const char *dir, const char *leaf)
 int
 main(int argc, char **argv)
 {
+  if ( !bench_output::parse(argc, argv, "flash_bench") ) return 2;
   mb::pin_cpu0();
   const char *dir = argc > 1 ? argv[1] : "/tmp";
   make_path(dir, "cjson_flash_bench.json");
 
   if ( !mf::available() ) {
-    micron::io::println("io_uring unavailable on this host -- nothing to measure");
+    if ( bench_output::legacy ) micron::io::println("io_uring unavailable on this host -- nothing to measure");
     return 0;
   }
-  micron::io::println("=== cjson -> disk === target: ", g_path);
-  micron::io::println("");
+  if ( bench_output::legacy ) micron::io::println("=== cjson -> disk === target: ", g_path);
+  if ( bench_output::legacy ) micron::io::println("");
   mb::print_header();
 
-  const char *files[] = { "sample/twitter.json", "sample/1MB.json", "sample/5MB.json", "sample/large-file.json" };
+  const char *files[]
+      = { "benches/corpora/twitter.json", "benches/corpora/1MB.json", "benches/corpora/5MB.json", "benches/corpora/large-file.json" };
 
   for ( const char *f : files ) {
     auto data = slurp(f);
@@ -143,7 +145,7 @@ main(int argc, char **argv)
         mb::sink_size(done);
       }));
     }
-    micron::io::println("");
+    if ( bench_output::legacy ) micron::io::println("");
   }
 
   (void)mf::remove(mio::path_t(g_path));

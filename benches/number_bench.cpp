@@ -8,7 +8,7 @@
 // int / Clinger / Eisel-Lemire / truncated / bigint tiers, plus __itoa::write_u64 and
 // __dtoa::write_f64 in isolation. tokens live in padded buffers (',' terminator, nul,
 // spaces) so terminator checks see real bytes. bytes_per_op = token length.
-// build via benches.duck; run pinned (the harness pins cpu 0)
+// build via duckfiles/benches.duck; run pinned (the harness pins cpu 0)
 
 #include "_bench_common.hpp"
 
@@ -69,8 +69,9 @@ rn_row(const char *op, const tok &t)
 };      // namespace
 
 int
-main()
+main(int argc, char **argv)
 {
+  if ( !bench_output::parse(argc, argv, "number_bench") ) return 2;
   mb::pin_cpu0();
   mb::print_header();
 
@@ -122,7 +123,7 @@ main()
   //
   // Every fraction row above starts from a 1-digit integer part, which is not what the
   // corpora that lose to simdjson look like. These three are taken from the measured
-  // distributions (see the ins/B table in ARCHITECTURE.md's cross-library findings):
+  // distributions (see the ins/B table in docs/ARCHITECTURE.md's cross-library findings):
   //
   //   canada.json   98% of fractions >= 8 digits, mean 14.6, 2-digit signed int part
   //   countries.geo mean 5.7 fraction digits, only 0.8% >= 8 — SHORT fractions, and the

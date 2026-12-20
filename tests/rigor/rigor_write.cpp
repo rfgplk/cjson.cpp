@@ -14,7 +14,7 @@
 
 #include "../../src/cjson/cjson.hpp"
 
-#include "../tutil.hpp"
+#include "tutil.hpp"
 
 #include <snowball/snowball.hpp>
 
@@ -108,7 +108,7 @@ main()
   }
   {
     sb::test_case("write_bound holds over the corpus in both forms");
-    const char *files[] = { "sample/64kb.json", "sample/twitter.json", "sample/128KB.json", "sample/256KB.json" };
+    const char *files[] = { "benches/corpora/64kb.json", "benches/corpora/twitter.json", "benches/corpora/128KB.json", "benches/corpora/256KB.json" };
     for ( const char *f : files ) {
       auto data = tutil::slurp(f);
       sb::require_greater(data.size(), static_cast<usize>(0));
@@ -141,7 +141,7 @@ main()
   }
   {
     sb::test_case("minify_bound is exact and minify never exceeds it");
-    const char *files[] = { "sample/64kb.json", "sample/twitter.json" };
+    const char *files[] = { "benches/corpora/64kb.json", "benches/corpora/twitter.json" };
     for ( const char *f : files ) {
       auto data = tutil::slurp(f);
       sb::require_greater(data.size(), static_cast<usize>(0));

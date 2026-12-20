@@ -17,7 +17,7 @@
 
 #include "../../src/cjson/cjson.hpp"
 
-#include "../tutil.hpp"
+#include "tutil.hpp"
 
 #include <snowball/snowball.hpp>
 
@@ -193,7 +193,7 @@ main()
     // the corpus, through both the fused avx2 utf-8 checker and the scalar decoder that
     // minify always uses -- they must agree on every byte of it
     sb::test_case("the fused and scalar utf-8 checkers agree over the corpus");
-    const char *files[] = { "sample/64kb.json", "sample/twitter.json", "sample/128KB.json", "sample/512KB.json" };
+    const char *files[] = { "benches/corpora/64kb.json", "benches/corpora/twitter.json", "benches/corpora/128KB.json", "benches/corpora/512KB.json" };
     for ( const char *f : files ) {
       auto data = tutil::slurp(f);
       sb::require_greater(data.size(), static_cast<usize>(0));

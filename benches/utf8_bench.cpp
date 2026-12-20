@@ -7,7 +7,7 @@
 // utf-8 validation in isolation (the stage-1 second-pass cost today, the fused-path
 // cost after), over ascii-dominant and multibyte-dense inputs, plus the utf8 share of
 // whole-document validate (on/off delta on twitter).
-// build via benches.duck; run pinned (the harness pins cpu 0)
+// build via duckfiles/benches.duck; run pinned (the harness pins cpu 0)
 
 #include "_bench_common.hpp"
 
@@ -53,16 +53,17 @@ val_row(const char *tag, const u8 *p, usize n)
 };      // namespace
 
 int
-main()
+main(int argc, char **argv)
 {
+  if ( !bench_output::parse(argc, argv, "utf8_bench") ) return 2;
   mb::pin_cpu0();
   mb::print_header();
 
   {
-    auto lf = slurp("sample/large-file.json");
+    auto lf = slurp("benches/corpora/large-file.json");
     if ( lf.size() != 0 ) val_row("corpus-largefile", lf.cbegin(), lf.size());
   }
-  auto tw = slurp("sample/twitter.json");
+  auto tw = slurp("benches/corpora/twitter.json");
   if ( tw.size() != 0 ) val_row("corpus-twitter", tw.cbegin(), tw.size());
 
   // synthetic 1MB bodies

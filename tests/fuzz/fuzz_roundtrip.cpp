@@ -21,7 +21,7 @@
 
 #include "fuzz_corpus.hpp"
 
-#include "../tutil.hpp"
+#include "../rigor/tutil.hpp"
 
 #include <snowball/snowball.hpp>
 #include <snowball/snowball_fuzz.hpp>
@@ -178,7 +178,7 @@ main()
     // the corpus, which exercises shapes the seeds do not: deep nesting, long strings,
     // dense float arrays, escape-heavy text
     sb::test_case("the corpus round-trips");
-    const char *files[] = { "sample/64kb.json", "sample/128KB.json", "sample/twitter.json", "sample/256KB.json" };
+    const char *files[] = { "benches/corpora/64kb.json", "benches/corpora/128KB.json", "benches/corpora/twitter.json", "benches/corpora/256KB.json" };
     for ( const char *f : files ) {
       auto data = tutil::slurp(f);
       sb::require_greater(data.size(), static_cast<usize>(0));

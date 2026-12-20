@@ -14,7 +14,7 @@
 
 #include "../../src/cjson/cjson.hpp"
 
-#include "../tutil.hpp"
+#include "tutil.hpp"
 
 #include <snowball/snowball.hpp>
 
@@ -91,7 +91,7 @@ main()
 {
   {
     sb::test_case("cur and val agree over the whole corpus");
-    const char *files[] = { "sample/64kb.json", "sample/128KB.json", "sample/twitter.json", "sample/256KB.json" };
+    const char *files[] = { "benches/corpora/64kb.json", "benches/corpora/128KB.json", "benches/corpora/twitter.json", "benches/corpora/256KB.json" };
     for ( const char *f : files ) {
       auto data = tutil::slurp(f);
       sb::require_greater(data.size(), static_cast<usize>(0));

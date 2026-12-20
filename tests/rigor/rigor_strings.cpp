@@ -12,7 +12,7 @@
 
 #include "../../src/cjson/cjson.hpp"
 
-#include "../tutil.hpp"
+#include "tutil.hpp"
 
 #include <snowball/snowball.hpp>
 
@@ -214,7 +214,7 @@ main()
   }
   {
     sb::test_case("the escape-heavy corpus decodes and round-trips");
-    auto data = tutil::slurp("sample/twitter.json");
+    auto data = tutil::slurp("benches/corpora/twitter.json");
     sb::require_greater(data.size(), static_cast<usize>(0));
     auto r = cjson::parse(tutil::view(data));
     sb::require_true(r.is_first());

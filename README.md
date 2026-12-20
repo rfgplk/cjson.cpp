@@ -162,10 +162,10 @@ boost.json allocate and free per op.
 
 `glz::generic` is named in full because the tier matters: it is Glaze's schema-less fallback
 tree, which its own documentation notes carries an allocation cost, and **not** its
-compile-time-reflected fast path. See the lazy chart below and `benches/lazy_vs.cpp`.
+compile-time-reflected fast path. See the lazy chart below and `benches/vs/lazy_vs.cpp`.
 
-Reproduce with `scripts/fetch_corpus && scripts/vsbuild benches/corpus_vs.cpp &&
-taskset -c 0 ./bin/corpus_vs`, and graph it with `scripts/chart_corpus` (`--mode github`
+Reproduce with `scripts/fetch_corpus.sh && scripts/vsbuild.sh benches/vs/corpus_vs.cpp &&
+taskset -c 0 ./bin/vs/corpus_vs --legacy`, and graph it with `scripts/chart_corpus.py` (`--mode github`
 
 ##### Lazy extraction
 
@@ -176,14 +176,14 @@ taskset -c 0 ./bin/corpus_vs`, and graph it with `scripts/chart_corpus` (`--mode
 
 **cyc/op, lower is better, log scale.**
 
-Each x position is **N fields resolved from one document handle** on `sample/twitter.json`
+Each x position is **N fields resolved from one document handle** on `benches/corpora/twitter.json`
 (632 KB, 100 records), N from 1 to 64; an index is amortized while a walk is computed N times.
 
 At **N=1** `glz::lazy_json` touches **204 of 631,659 bytes (0.03%)** and returns, whereas cjson's `iterate` 
 reads and validates all of them.
 
-Reproduce with `scripts/vsbuild benches/lazy_vs.cpp && taskset -c 0 ./bin/lazy_vs`, and
-graph it with `scripts/chart_vs benches/results/lazy_vs.txt --metric cyc --mode github`.
+Reproduce with `scripts/vsbuild.sh benches/vs/lazy_vs.cpp && taskset -c 0 ./bin/vs/lazy_vs --legacy`, and
+graph it with `scripts/chart_vs.py benches/results/lazy_vs.txt --metric cyc --mode github`.
 
 ------
 
@@ -466,38 +466,39 @@ CJSON_DEPTH_LIMIT     // nesting cap; default 1024, 0 folds the counter away ent
 
 Header-only. *micron* core headers must be reachable as `<micron/...>`; requires C++26 (GCC 16+).
 
-An easy to use script has been provided to fetch micron, run `cd include/ && bash fetch_micron.sh` to clone micron locally, then run any of the prebaked build_.*.sh scripts.
+The build scripts use a sibling Micron checkout at `../micron`. Run these commands from the cjson root.
 
 ```
-./build_benches.sh
-./build_examples.sh
+scripts/build_benches.sh
+scripts/build_examples.sh
 
 # if you want to use duck (build tool, you need to compile it via tools/src/main.cc in micron)
 
-duck batch parallel build.duck        # tools et al
-duck batch parallel tests.duck        # snowball suites (exit 1 == pass per binary)
-duck batch parallel examples.duck     # eight examples
-scripts/ctbuild                       # comptime stress tier (raised constexpr limits)
+duck batch parallel duckfiles/build.duck        # tools et al
+duck batch parallel duckfiles/tests.duck        # snowball suites (exit 1 == pass per binary)
+duck batch parallel duckfiles/examples.duck     # eight examples
+scripts/ctbuild.sh                       # comptime stress tier (raised constexpr limits)
 
 # to run benchmarks
-duck batch paralle benches.duck          # benches
-or ./build_benches.sh 
-scripts/fetch_corpus                     # wide-net corpus into sample/web/
-scripts/vsbuild benches/corpus_vs.cpp    # head-to-head against six libraries
-taskset -c 0 ./bin/corpus_vs > benches/results/corpus_vs.txt
-scripts/chart_corpus benches/results/corpus_vs.txt --headline
-scripts/chart_corpus benches/results/corpus_vs.txt --all-metrics
-scripts/chart_corpus benches/results/corpus_vs.txt --headline --mode github
-scripts/chart_vs benches/results/parse_vs.txt            # same style, parse_vs/write_vs
-scripts/chart_vs benches/results/write_vs.txt --mode github
-scripts/snapshot <bench>
+duck batch parallel duckfiles/benches.duck          # benches
+# or scripts/build_benches.sh
+scripts/fetch_corpus.sh                     # wide-net corpus into benches/corpora/web/
+scripts/vsbuild.sh benches/vs/corpus_vs.cpp    # head-to-head against six libraries
+mkdir -p benches/results
+taskset -c 0 ./bin/vs/corpus_vs --legacy > benches/results/corpus_vs.txt
+scripts/chart_corpus.py benches/results/corpus_vs.txt --headline
+scripts/chart_corpus.py benches/results/corpus_vs.txt --all-metrics
+scripts/chart_corpus.py benches/results/corpus_vs.txt --headline --mode github
+scripts/chart_vs.py benches/results/parse_vs.txt            # same style, parse_vs/write_vs
+scripts/chart_vs.py benches/results/write_vs.txt --mode github
+scripts/snapshot.sh <bench>
 ```
 
 A full `corpus_vs` sweep is long, nlohmann and boost.json are two orders of magnitude
 slower than cjson on the object-heavy corpora. Pass `only=` to reduce fields benchmarked.
 
 ```
-taskset -c 0 ./bin/corpus_vs parse only=twitter,canada,numbers
+taskset -c 0 ./bin/vs/corpus_vs parse only=twitter,canada,numbers
 ```
 
 ##### Limitations
@@ -518,3 +519,28 @@ taskset -c 0 ./bin/corpus_vs parse only=twitter,canada,numbers
 #### License
 
 MIT License — see LICENSE.
+
+## Running benchmarks
+
+From the repository root, use `python3 scripts/run_benches.py --list` to
+see the available targets. Omit the target to run the suite. For example,
+
+```sh
+python3 scripts/run_benches.py TARGET
+python3 scripts/run_benches.py TARGET --no-build --json --output results.jsonl
+```
+
+Replace `TARGET` with a listed name. The default `--human` format groups
+aligned rows by section. With `--json`, each line is an object containing
+the operation (`op`), implementation (`impl`), size or count (`N`) and
+workload metrics. Use `--build-only` to compile without running. Pass
+workload arguments after `--` when selecting a single target.
+
+Use `python3 scripts/fetch_vs.py` to fetch comparison sources under
+`/code/Git`. Run `python3 scripts/run_vs.py --list` to list comparisons
+and `python3 scripts/run_vs.py TARGET --json` to measure one. Both scripts
+accept `--dir PATH` for a different checkout parent.
+
+The `huge_vs` comparison requires the 1 GB corpus generated by
+`scripts/fetch_corpus.sh --gen-1g`. The `flash_bench` target requires
+io_uring. Use `--legacy` on a binary when preparing input for the chart scripts.

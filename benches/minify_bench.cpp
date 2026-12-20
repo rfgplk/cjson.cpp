@@ -7,7 +7,7 @@
 // text->text minify rows per corpus file, plus a synthesized pretty-printed twitter
 // (long whitespace runs — the compaction stress the raw corpus lacks). into-reuse
 // isolates the sweep from allocation; owning is the whole public op.
-// build via benches.duck; run pinned (the harness pins cpu 0)
+// build via duckfiles/benches.duck; run pinned (the harness pins cpu 0)
 
 #include "_bench_common.hpp"
 
@@ -74,12 +74,14 @@ minify_rows(const char *tag, P p, usize n)
 };      // namespace
 
 int
-main()
+main(int argc, char **argv)
 {
+  if ( !bench_output::parse(argc, argv, "minify_bench") ) return 2;
   mb::pin_cpu0();
   mb::print_header();
 
-  const char *files[] = { "sample/64kb.json", "sample/twitter.json", "sample/5MB.json", "sample/large-file.json" };
+  const char *files[]
+      = { "benches/corpora/64kb.json", "benches/corpora/twitter.json", "benches/corpora/5MB.json", "benches/corpora/large-file.json" };
   for ( const char *f : files ) {
     auto data = slurp(f);
     if ( data.size() == 0 ) continue;
@@ -88,7 +90,7 @@ main()
 
   // pretty-printed twitter: parse -> write(indent 4); ~40% whitespace in long runs
   {
-    auto data = slurp("sample/twitter.json");
+    auto data = slurp("benches/corpora/twitter.json");
     if ( data.size() != 0 ) {
       auto r = cjson::parse(cjson::bytes{ data.cbegin(), data.size() });
       if ( r.is_first() ) {

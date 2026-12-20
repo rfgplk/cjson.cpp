@@ -1,0 +1,5 @@
+# cjson build batchfile
+#   duck batch duckfiles/build.duck              serial
+#   duck batch parallel duckfiles/build.duck     concurrent
+build tests/rigor/freestanding_gate.cpp -k -i ../micron -i ../micron/src
+build benches/support/generate_samples.cpp -i ../micron -i ../micron/src

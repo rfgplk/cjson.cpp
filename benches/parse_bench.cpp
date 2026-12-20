@@ -6,7 +6,7 @@
 
 // dom parse throughput per corpus file: owning parse, scratch-hot parse, validate-only
 // and stage-1-only rows. cyc/op is a whole-document operation; bytes/cycle falls out of
-// the size column. build via benches.duck; run pinned (the harness pins cpu 0)
+// the size column. build via duckfiles/benches.duck; run pinned (the harness pins cpu 0)
 
 #include "_bench_common.hpp"
 
@@ -46,14 +46,16 @@ slurp(const char *path)
 int
 main(int argc, char **argv)
 {
+  if ( !bench_output::parse(argc, argv, "parse_bench") ) return 2;
   mb::pin_cpu0();
   mb::print_header();
 
   const bool only_s1 = argc > 1 and argv[1][0] == 's' and argv[1][1] == '1';
   const bool only_s2 = argc > 1 and argv[1][0] == 's' and argv[1][1] == '2';
 
-  const char *files[] = { "sample/sample.json", "sample/64kb.json", "sample/128KB.json",     "sample/twitter.json",
-                          "sample/1MB.json",    "sample/5MB.json",  "sample/large-file.json" };
+  const char *files[]
+      = { "benches/corpora/sample.json", "benches/corpora/64kb.json", "benches/corpora/128KB.json",     "benches/corpora/twitter.json",
+          "benches/corpora/1MB.json",    "benches/corpora/5MB.json",  "benches/corpora/large-file.json" };
 
   for ( const char *f : files ) {
     if ( only_s2 ) break;
@@ -107,7 +109,7 @@ main(int argc, char **argv)
   if ( only_s1 ) return 0;
 
   // stage-2 isolation
-  const char *s2files[] = { "sample/twitter.json", "sample/5MB.json" };
+  const char *s2files[] = { "benches/corpora/twitter.json", "benches/corpora/5MB.json" };
   for ( const char *f : s2files ) {
     auto data = slurp(f);
     if ( data.size() == 0 ) continue;
@@ -174,7 +176,7 @@ main(int argc, char **argv)
 
   if ( only_s2 ) return 0;
   if ( argc > 1 and argv[1][0] == 'b' ) {
-    auto data = slurp("sample/random.json");
+    auto data = slurp("benches/corpora/random.json");
     if ( data.size() != 0 ) {
       const cjson::bytes in{ data.cbegin(), data.size() };
       cjson::scratch sc;
