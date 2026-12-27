@@ -12,7 +12,7 @@ worst adjacent normal-vision ΔE 19.6 / 19.3 (floor ≥ 15).
 
 On the LIGHT surface three slots sit under 3:1 contrast, which obliges a non-colour
 relief: every bar carries a black outline, and the numbers themselves live in
-research/baselines/*.txt and the README table. The dark surfaces clear 3:1 outright, so
+the corresponding benchmark tables. The dark surfaces clear 3:1 outright, so
 prefer a dark mode for anything embedded on a dark page.
 
 Eight slots do not stretch to eleven contenders, because a slot is pinned to the
@@ -29,7 +29,9 @@ floating on a lighter rectangle. `github` reuses the validated dark slots unchan
 improve, and the validation carries over without a re-run.
 """
 
+import json
 import os
+from pathlib import Path
 import re
 import sys
 from collections import OrderedDict
@@ -354,28 +356,28 @@ def draw(groups, key_name, series_name, metric, outdir, prefix, mode, note,
 # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 # the headline figure
 
-# the box the numbers came off, and the one asymmetry a reader has to know about
-# Two lines, because one was running the full width at 8pt and reading as a wall.
-#
-# Rows carrying a warm marker say so in their own label — cjson-reuse borrows a warm
-# scratch, simdjson-dom(warm) reuses its parser. Naming only cjson's here (as this line
-# used to) asserted every other row was cold, which was never true of simdjson.
-SUBTITLE = ("AMD Ryzen 7 3700U · kernel 7.1.7 · GCC 16.1.1 · taskset -c 0 · medians of 7\n"
-            "every contender built -O3 -march=native -flto · rows marked (warm) reuse "
-            "state across reps; unmarked rows allocate and free per op")
-# The two right-hand panels count cycles:u / instructions:u — USER SPACE ONLY — while
-# GB/s is wall clock. An allocation-heavy row therefore looks better in cyc/op than it
-# does in GB/s, because its page-fault and mmap time lands in the kernel where the
-# counters do not follow. That is why the panels can rank differently, and the
-# throughput panel is the one that reflects elapsed time.
-FOOTNOTE = ("cyc/op and ins/op are user-space counters; GB/s is wall clock — rows that "
-            "allocate per op pay kernel time the counters do not see, so the panels can "
-            "rank differently")
+def subtitle_for(path):
+    """read host information only from the metadata paired with this table."""
+    table = Path(path)
+    sidecar = table.with_suffix(".json")
+    if table.suffix != ".bbench" or not sidecar.is_file():
+        return ""
+    data = json.loads(sidecar.read_text())
+    cpu = data.get("cpu", "").split(" @")[0].replace("(R)", "").replace("(TM)", "")
+    info = [cpu.removesuffix(" CPU")]
+    if "logical_cpu" in data:
+        info.append(f"CPU {data['logical_cpu']}")
+    if "revision" in data:
+        info.append(data["revision"][:7])
+    return "  ·  ".join(s for s in info if s)
+
+
+FOOTNOTE = "Throughput uses elapsed time. Cycle and instruction counters measure user space."
 
 
 def draw_headline(rows, corpus, op, outdir, mode, prefix="",
                   suptitle_fmt="cjson vs the field — {op} of {corpus}.json  ({size})",
-                  subtitle=SUBTITLE, footnote=FOOTNOTE):
+                  subtitle="", footnote=FOOTNOTE):
     """Three panels side by side on one PNG: GB/s, cyc/op, ins/op for one corpus.
 
     Three measures of wildly different scale — so three panels sharing a categorical

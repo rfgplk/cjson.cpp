@@ -52,7 +52,7 @@ LAZY_OP = re.compile(r"^n\d+-(head|spread)$")
 # real directory on the path rather than trusting sys.path[0]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from _chartlib import METRICS, MODES, draw, draw_headline, fmt_size, parse   # noqa: E402
+from _chartlib import METRICS, MODES, draw, draw_headline, fmt_size, parse, subtitle_for   # noqa: E402
 
 
 # per kind: pretty name, the op the headline defaults to, and the caveat stamped on the
@@ -152,7 +152,7 @@ def main():
         # and the one a README wants to lead with
         corpus = args.headline or max(rows, key=lambda r: r["size"])["corpus"]
         path = draw_headline(
-            rows, corpus, headline_op, args.out, args.mode, prefix=prefix,
+            rows, corpus, headline_op, args.out, args.mode, prefix=prefix, subtitle=subtitle_for(args.input),
             suptitle_fmt="cjson vs the field — {op} of {corpus}.json  ({size})")
         if not path:
             have = sorted({r["corpus"] for r in rows if r["op"] == headline_op})

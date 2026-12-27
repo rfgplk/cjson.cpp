@@ -15,13 +15,8 @@ Two outputs:
   * `--headline` — one PNG, three panels side by side (GB/s, cyc/op, ins/op) for a
     single corpus (default github_events). This is the figure for a README.
 
-INDEX vs TREE — the bands never share a figure. cjson, simdjson-dom and yyjson build a
-flat index over the caller's bytes and defer string materialization and key lookup;
-glz::generic, rapidjson, boost.json and nlohmann build an owning mutable node tree, which
-costs several times the instructions no matter how fast the parser driving it is. Those
-are different products, not different speeds, and a single ranked bar chart over both
-asserts an ordering the numbers do not support. corpus_vs prints them as separate op
-groups so they land in separate figures here; `--headline-op` defaults to the index band.
+The two DOM groups use different representations. corpus_vs separates
+index and tape parsers from owning trees. Headlines default to parse/index.
 
 `--mode github` renders on GitHub's Primer dark canvas (#0d1117) instead of this
 project's own dark surface, so a PNG served to README.md under
@@ -51,7 +46,7 @@ from collections import OrderedDict
 # real directory on the path rather than trusting sys.path[0]
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from _chartlib import METRICS, MODES, draw, draw_headline, parse      # noqa: E402
+from _chartlib import METRICS, MODES, draw, draw_headline, parse, subtitle_for      # noqa: E402
 
 
 def main():
@@ -86,7 +81,8 @@ def main():
     os.makedirs(args.out, exist_ok=True)
 
     if args.headline:
-        path = draw_headline(rows, args.headline, args.headline_op, args.out, args.mode)
+        path = draw_headline(rows, args.headline, args.headline_op, args.out, args.mode,
+                             subtitle=subtitle_for(args.input))
         if not path:
             have = sorted({r["corpus"] for r in rows if r["op"] == args.headline_op})
             sys.exit(f"chart_corpus: no '{args.headline_op}' rows for "

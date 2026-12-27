@@ -1,210 +1,316 @@
-<img align="left" width="300" src="https://github.com/user-attachments/assets/8d0957bd-aad7-4aa5-bd9a-59ae9c742a9e" alt="cjson_logo"/>
+<img align="left" width="190" src="https://github.com/user-attachments/assets/8d0957bd-aad7-4aa5-bd9a-59ae9c742a9e" alt="cjson logo">
 
+# cjson
 
-### *cjson* 🧙‍♂️
+**Header-only C++26 JSON for Micron.** Parse and edit a document, read selected
+fields on demand, validate input, or build and serialize a response. Compile-time
+parsing turns a JSON literal into a tree you can query in a `static_assert`.
 
-#### header-only C++26 JSON parsing
+[Quickstart](#quickstart) · [Benchmarks](#benchmarks) · [API](#api) · [Examples](#examples) · [Build](#building-and-integration)
 
-<div align="left">
+<br clear="left">
 
-**cjson** provides SIMD structural **parsing,
-validation, minification, serialization, and writing**, a **lazy functional layer**, and a native
-**compile-time (constexpr) mode**. Every function is `constexpr` qualified.
+## Quickstart
 
-</div>
-
-<br clear="left"/>
-
-[![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)](#)
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![C++26](https://img.shields.io/badge/C++-26-blue.svg)](https://en.cppreference.com/w/cpp/26)
-
-------
-
-> [!WARNING]
-> cjson is built with the  **micron** core library; there is no support for the traditional C++ Standard Library or (g)libc.
-
-#### Features
-  - header-only
-  - clean and simple API
-  - fully **RFC 8259** compliant
-  - **two-stage SIMD engine**: 64-byte blocks to structural indexes / quote/escape masks
-    / UTF-8 validation in one sweep, then a scalar FSM building a contiguous 16-byte
-    value arena
-  - full simd support for amd64 (SSSE3/AVX2+PCLMUL), aarch64 (NEON), armv7 (NEON), and a SWAR floor
-  - **native comptime mode**: `cjson::ct::parse<S>()` runs during compiletime and produces a
-    document into two flat rodata arrays; validate, minify and serialize are `consteval` too
-  - **on-demand reads**
-  - **minification, prettification, and serialization**
-  - **a lazy functional layer**: `fmap`/`filter`/`fold`/`take`/`flat_map`,
-    curried for OCaml-style `|` pipes
-  - **one-shot helpers**: `cjson::get<i64>(text, "/a/b")`
-  - **`any` overloads** for simple development: `cjson::get(text, "/a/b") -> micron::any<...>`,
-    carrying objects and arrays as navigable handles, not just scalars
-  - **mutate in place**: `d["name"] = "new_name"`, add and remove members and elements,
-    then write the document back out
-  - **a porcelain layer** over micron containers: `cjson::to_map(root)` into any
-    concept-satisfying `micron` map, and back to json again
-  - **io_uring** backed native file i/o
-  - header-only, freestanding-capable, depends only on the *micron* core library
-
-------
-
-##### Quickstart
+Include [`<cjson/cjson.hpp>`](src/cjson/cjson.hpp) and put Micron on the include
+path. The codec uses Micron for memory, strings and containers. It has no STL or
+libc dependency. The example uses Micron's console output.
 
 ```cpp
 #include <cjson/cjson.hpp>
+#include <micron/io/echo.hpp>
 
-i64 port = cjson::get_or<i64>(body, "/listen/port", i64(8080));
+static constexpr cjson::ct::str config{ R"({"port":8080})" };
+constexpr auto defaults = cjson::ct::parse<config>();
+static_assert(defaults.root()["port"].i64_or(0) == 8080);
 
-// on-demand
-cjson::scratch sc;
-auto v = cjson::iterate(body, sc);
-auto root = v.cast<cjson::view>().root();
-i64 exp = root["exp"].i64_or(0);
-auto sub = root["sub"].str_raw();
-auto add = root["add"]; // yields a micron::any type
+int main()
+{
+  constexpr char body[] = R"({"port":8080,"tls":false})";
+  auto result = cjson::parse(body, sizeof(body) - 1);
+  if ( result.is_second() ) {
+    micron::io::echo(cjson::error_name(result.cast<cjson::error>()));
+    return 1;
+  }
 
-// owning document
-auto r = cjson::parse(body);
-if ( r.is_second() ) { /* cjson::error_name(r.cast<cjson::error>()) */ }
-const cjson::doc &d = r.cast<cjson::doc>();
-
-// a lazy pipeline over it
-namespace cj = cjson;
-i64 total = d.root()["users"].items()
-          | cj::filter_c(cj::field_bool("active"))
-          | cj::pluck_c("age") | cj::fmap_c(cj::to_i64)
-          | cj::fold_c(i64(0), cj::plus);
-
-// build a response
-cjson::builder b;
-b.obj().kv("id", id).kv("name", name).end();
-send(b.out().ptr, b.out().len);
-
-// bake a config at build time
-static constexpr cjson::ct::str k_cfg{ R"({"port":8080})" };
-constexpr auto k_tree = cjson::ct::parse<k_cfg>();
-static_assert(k_tree.root()["port"].i64_or(0) == 8080);
+  auto &doc = result.cast<cjson::doc>();
+  doc["tls"] = true;
+  if ( doc.mut_error() != cjson::error::ok ) return 2;
+  micron::io::echo(cjson::write_str(doc));
+}
 ```
 
-##### constexpr ready
+Save the example as `main.cpp` and run it from the repository root with a
+sibling `../micron` checkout. The output is `{"port":8080,"tls":true}`.
 
-Every function on the parse/validate/minify/write path is `constexpr`. Machine-specific
-fast paths (SIMD kernels, `__builtin_memcpy` puns, abcmalloc arenas) sit behind
-`if !consteval` with portable twins producing **identical results**. Comptime scratch is transient `new[]`. 
+```sh
+g++ -std=c++26 -O2 -march=native -fext-numeric-literals \
+    -Isrc -I../micron -I../micron/src main.cpp -lpthread -o main
+./main
+```
 
-##### Benchmarks
+Check `is_first()` for success or `is_second()` for an error before calling
+`cast<T>()`. Micron's `has_value()` is true for either alternative.
 
-**Displayed as two separate categories** The current armada of json parsers is split in two:
+### Choosing a parser
 
-- cjson, `simdjson-dom` and yyjson build a flat **index** over the caller's bytes. Strings
-  are never materialized; cjson stores `{offset, length}` and unescapes on demand; objects
-  get no key index, lookup is a linear scan at access time; teardown is one `free`.
-- `glz::generic`, rapidjson, boost.json and nlohmann build an owning, mutable **tree**. Every
-  key and every string value is its own `std::string`, every array a vector that reallocs as
-  it grows, every object a map that builds a lookup index; teardown is a recursive
-  destructor walk.
+| Task | Entry point | Storage and lifetime |
+| --- | --- | --- |
+| Keep a document or edit it | `parse(in, {}, sc)` | The document owns its values and text. The optional scratch retains the structural index. |
+| Process a stream of independent documents | `parse_reuse(in, {}, sc)` | The document borrows the value and text buffers from `sc`. |
+| Read selected fields | `iterate(in, sc)` | A view borrows the input and the index in `sc`. |
+| Decode strings in writable input | `parse_insitu` or `parse_insitu_reuse` | Keep the input alive with `cjson::padding` extra writable bytes. The reuse variant also borrows the values from `sc`. |
+| Use caller-provided arrays | [`parse_into`](src/cjson/fixed.hpp) | Supply disjoint index, text and value buffers. The result borrows them. |
+| Check syntax without building a document | `validate(in, {}, sc)` | Returns an `error` and uses only the index buffer. |
 
-Ranking all eight parsers in one list is dubious, as such for correctness the two categories are charted separately.
+Use one `scratch` per worker. **Any subsequent parse on the same scratch invalidates
+borrowed results**, including a failed parse. `sc.release()` also invalidates them
+and frees retained storage. Owning documents may outlive their scratch.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="benches/charts/headline-github_events-parse_index.github.png">
-  <img alt="cjson vs simdjson-dom and yyjson -- index/tape parse of a 65KB document: throughput, cycles per op and instructions per op" src="benches/charts/headline-github_events-parse_index.github.png">
-</picture>
+`iterate` builds an index and checks UTF-8, string termination and control
+characters. Pass `{ .check_grammar = true }` to check the full grammar before
+accessing fields. The [compliance notes](docs/COMPLIANCE.md) cover one-shot
+lookups, numeric range checks and duplicate keys.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="benches/charts/headline-1MB-parse_index.github.png">
-  <img alt="the same index/tape builders on a 1 MB document: throughput, cycles per op and instructions per op" src="benches/charts/headline-1MB-parse_index.github.png">
-</picture>
+## Benchmarks
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="benches/charts/headline-large-file-parse_index.github.png">
-  <img alt="the same index/tape builders on a 26 MB document: throughput, cycles per op and instructions per op" src="benches/charts/headline-large-file-parse_index.github.png">
-</picture>
+<!-- bench:host -->
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="benches/charts/op-parse_index.gbps.github.png">
-  <img alt="cjson corpus benchmark -- parse, index/tape band (GB/s)" src="benches/charts/op-parse_index.gbps.github.png">
-</picture>
+**Intel Core i7-5960X  ·  CPU 2  ·  a221151**  ·  GCC 16.2.1  ·  Linux 7.3.11
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="benches/charts/op-parse_tree.gbps.github.png">
-  <img alt="cjson corpus benchmark -- parse, owning-tree band: glz::generic, rapidjson, boost.json, nlohmann (GB/s)" src="benches/charts/op-parse_tree.gbps.github.png">
-</picture>
+<!-- /bench:host -->
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="benches/charts/op-extract-dom_index.gbps.github.png">
-  <img alt="cjson corpus benchmark -- extract-dom, index/tape band (GB/s)" src="benches/charts/op-extract-dom_index.gbps.github.png">
-</picture>
+The single-threaded [harness](benches/_bench_common.hpp) runs four warmups and
+reports the median of seven timed batches per cell. Every comparison uses
+`-O3 -march=native -fno-lto`. Elapsed time determines GB/s. Hardware counters
+measure core cycles and retired instructions in user space. This host was shared,
+so small timing differences can change between runs.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="benches/charts/op-serialize_index.gbps.github.png">
-  <img alt="cjson corpus benchmark -- serialize, index/tape band (GB/s)" src="benches/charts/op-serialize_index.gbps.github.png">
-</picture>
+**Bold green cells** mark the best saved value in each column. The shading
+shows the ratio to that value. Lower cycles and instructions are better.
+Throughput uses the inverse ratio so higher GB/s is better.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="benches/charts/op-serialize_tree.gbps.github.png">
-  <img alt="cjson corpus benchmark -- serialize, owning-tree band (GB/s)" src="benches/charts/op-serialize_tree.gbps.github.png">
-</picture>
+### Nine libraries and two cjson parse paths
 
-Historical throughput, **GB/s, higher is better**. AMD Ryzen 7 3700U, kernel 7.1.7, GCC 16.1.1,
-`taskset -c 0`, medians of 7. Contender versions are recorded in the header of
-`research/baselines/corpus_vs.txt`, which is committed alongside the charts so any figure
-here can be re-derived and diffed. Every contender parses the same bytes in copy mode, and every
-contender's object is compiled equivalently
-`-O3 -march=native -flto -ffat-lto-objects`.
+The [generated inputs](benches/support/records.hpp) cover short objects,
+floating-point conversion, escapes, UTF-8 and long strings. The snapshot runs
+each input in a separate process and records its page faults. Within that
+process, every parser builds a schema-less DOM from the same bytes. `cjson`
+allocates a fresh index for each parse. `cjson reuse` borrows all three
+buffers. The last row, `cJSON`, is the separate C library.
 
-Rows say what they amortize. `cjson-reuse` borrows a warm scratch and `simdjson-dom(warm)`
-reuses its parser across reps; plain `cjson`, yyjson, rapidjson, `glz::generic` and
-boost.json allocate and free per op.
+<!-- bench:digits -->
 
-`glz::generic` is named in full because the tier matters: it is Glaze's schema-less fallback
-tree, which its own documentation notes carries an allocation cost, and **not** its
-compile-time-reflected fast path. See the lazy chart below and `benches/vs/lazy_vs.cpp`.
+On 30,000 single-digit integers, cjson took **852,741** cycles per document
+with an owning result and **896,722** with scratch reuse. yyjson took 1,072,074
+and simdjson DOM took 1,378,755.
 
-For a current run, use `scripts/fetch_corpus.sh` and
-`python3 scripts/run_vs.py --fetch corpus --cpu 0`. Current comparisons disable
-LTO for every implementation. See [parser measurements](docs/PERFORMANCE.md)
-for the compiler options and a comparison with the previous parser.
+<!-- /bench:digits -->
 
-##### Lazy extraction
+[![Core cycles to parse each of nine generated documents](benches/charts/records-parse-cycles.svg)](benches/results/records_vs.bbench)
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="benches/charts/lazy_vs-corpus-twitter.cyc.github.png">
-  <img alt="cjson on-demand vs glz::lazy_json, glz::get_view_json, simdjson on-demand and yyjson -- N fields resolved from one document handle, cycles per op" src="benches/charts/lazy_vs-corpus-twitter.cyc.github.png">
-</picture>
+<details>
+<summary>Throughput and retired instructions for the generated inputs</summary>
 
-**cyc/op, lower is better, log scale.**
+The saved tables round GB/s to two decimal places. A rate below 0.005 GB/s
+has no ratio shading because the saved value rounds to zero.
 
-Each x position is **N fields resolved from one document handle** on `benches/corpora/twitter.json`
-(632 KB, 100 records), N from 1 to 64; an index is amortized while a walk is computed N times.
+[![Input GB/s for nine generated documents](benches/charts/records-parse.svg)](benches/results/records_vs.bbench)
 
-At **N=1** `glz::lazy_json` touches **204 of 631,659 bytes (0.03%)** and returns, whereas cjson's `iterate` 
-reads and validates all of them.
+[![Instructions per generated document](benches/charts/records-parse-instructions.svg)](benches/results/records_vs.bbench)
 
-Build with `python3 scripts/run_vs.py --fetch --build-only lazy` and record
-a table with `scripts/snapshot.sh lazy_vs`. Generate the chart with
-`scripts/chart_vs.py benches/results/lazy_vs.bbench --metric cyc --mode github`.
+</details>
 
-------
+[Measurements](benches/results/records_vs.bbench) · [Build and counters](benches/results/records_vs.json) · [Driver](benches/vs/records_vs.cpp) · [Parser optimizations and A/B results](docs/PERFORMANCE.md)
 
-##### API
+### Parsing 22 documents
 
-All entry points live in `namespace cjson`. Types are *micron* types.
+The corpus driver groups flat indexes and tapes separately from owning node
+trees. Here `cjson` retains the index between parses and returns an owning
+document. `cjson reuse` also retains text and values. The simdjson DOM parser
+stays warm. yyjson allocates and frees its document on every iteration.
+
+Selected inputs in **GB/s**, followed by the full corpus in order of byte size.
+
+<!-- bench:corpus -->
+
+| Input | cjson | cjson reuse | yyjson | simdjson DOM |
+| --- | ---: | ---: | ---: | ---: |
+| `github_events` | 2.09 | 2.10 | 1.42 | 2.00 |
+| `twitter` | 2.08 | 1.43 | 0.93 | 2.19 |
+| `1MB` | 1.56 | 1.57 | 0.67 | 2.52 |
+| `canada` | 0.24 | 0.21 | 0.48 | 0.48 |
+| `large-file` | 1.16 | 1.16 | 0.90 | 1.39 |
+
+<!-- /bench:corpus -->
+
+<a href="benches/results/corpus_vs.bbench">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="benches/charts/op-parse_index.gbps.github.png">
+    <img alt="Input GB/s for cjson, cjson reuse, yyjson and simdjson DOM on 22 documents" src="benches/charts/op-parse_index.gbps.png" width="100%">
+  </picture>
+</a>
+
+<details>
+<summary>Core cycles per document and three individual comparisons</summary>
+
+[![Core cycles for index and tape parsers](benches/charts/parse-index-cycles.svg)](benches/results/corpus_vs.bbench)
+
+<a href="benches/results/corpus_vs.bbench">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="benches/charts/headline-github_events-parse_index.github.png">
+    <img alt="GitHub events throughput, cycles and instructions" src="benches/charts/headline-github_events-parse_index.png" width="100%">
+  </picture>
+</a>
+
+<a href="benches/results/corpus_vs.bbench">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="benches/charts/headline-1MB-parse_index.github.png">
+    <img alt="1 MB fixture throughput, cycles and instructions" src="benches/charts/headline-1MB-parse_index.png" width="100%">
+  </picture>
+</a>
+
+<a href="benches/results/corpus_vs.bbench">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="benches/charts/headline-large-file-parse_index.github.png">
+    <img alt="Large file throughput, cycles and instructions" src="benches/charts/headline-large-file-parse_index.png" width="100%">
+  </picture>
+</a>
+
+</details>
+
+<details>
+<summary>Owning trees with RapidJSON, Glaze generic, Boost.JSON and nlohmann/json</summary>
+
+Glaze uses its schema-less `glz::generic` representation. This test includes
+building and destroying the tree.
+
+<a href="benches/results/corpus_vs.bbench">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="benches/charts/op-parse_tree.gbps.github.png">
+    <img alt="Throughput for four owning tree parsers" src="benches/charts/op-parse_tree.gbps.png" width="100%">
+  </picture>
+</a>
+
+[![Core cycles for owning tree parsers](benches/charts/parse-tree-cycles.svg)](benches/results/corpus_vs.bbench)
+
+</details>
+
+<details>
+<summary>Parse and look up one field using a JSON Pointer</summary>
+
+These measurements include the entire DOM build and one lookup on each file
+with a configured pointer. The cjson row uses `parse_reuse`. The driver
+cross-checks the lookup result before timing each implementation.
+
+<a href="benches/results/corpus_vs.bbench">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="benches/charts/op-extract-dom_index.gbps.github.png">
+    <img alt="Throughput for building a flat DOM and resolving one pointer" src="benches/charts/op-extract-dom_index.gbps.png" width="100%">
+  </picture>
+</a>
+
+[![Cycles to build a flat DOM and resolve a pointer](benches/charts/extract-dom-index-cycles.svg)](benches/results/corpus_vs.bbench)
+
+<a href="benches/results/corpus_vs.bbench">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="benches/charts/op-extract-dom_tree.gbps.github.png">
+    <img alt="Throughput for building an owning tree and resolving one pointer" src="benches/charts/op-extract-dom_tree.gbps.png" width="100%">
+  </picture>
+</a>
+
+[![Cycles to build a tree and resolve a pointer](benches/charts/extract-dom-tree-cycles.svg)](benches/results/corpus_vs.bbench)
+
+</details>
+
+<details>
+<summary>Serialize a prebuilt document</summary>
+
+Throughput uses the length of cjson's minified output as the common byte count.
+`cjson reuse`, RapidJSON, Glaze and Boost.JSON reuse output storage.
+`cjson`, yyjson and nlohmann/json allocate output for each write.
+
+<a href="benches/results/corpus_vs.bbench">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="benches/charts/op-serialize_index.gbps.github.png">
+    <img alt="Serialization throughput from flat documents" src="benches/charts/op-serialize_index.gbps.png" width="100%">
+  </picture>
+</a>
+
+[![Serialization cycles for flat documents](benches/charts/serialize-index-cycles.svg)](benches/results/corpus_vs.bbench)
+
+<a href="benches/results/corpus_vs.bbench">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="benches/charts/op-serialize_tree.gbps.github.png">
+    <img alt="Serialization throughput from owning trees" src="benches/charts/op-serialize_tree.gbps.png" width="100%">
+  </picture>
+</a>
+
+[![Serialization cycles for owning trees](benches/charts/serialize-tree-cycles.svg)](benches/results/corpus_vs.bbench)
+
+</details>
+
+[Measurements](benches/results/corpus_vs.bbench) · [Build and counters](benches/results/corpus_vs.json) · [Corpus driver](benches/vs/corpus_vs.cpp)
+
+### Lazy extraction
+
+The [Twitter fixture](benches/corpora/twitter.json) holds 100 records in
+631,659 bytes. Each operation opens one document and reads 1 to 64 numeric
+fields. The first layout reads up to four fields per record from the front.
+The second reads one field per record at intervals across the file. Some
+parsers can stop at the target, so the comparison uses cycles per document.
+
+<!-- bench:lazy -->
+
+Glaze `lazy_json` took **1,591 cycles** to read the first field.
+For 64 fields spread across the document, a single cjson cursor took
+**1,619,239 cycles**. Resolving each pointer from the root took 18,790,429.
+
+<!-- /bench:lazy -->
+
+<a href="benches/results/lazy_vs.bbench">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="benches/charts/lazy_vs-corpus-twitter.cyc.github.png">
+    <img alt="Cycles to read adjacent and spread-out fields on Twitter, logarithmic scale" src="benches/charts/lazy_vs-corpus-twitter.cyc.png" width="100%">
+  </picture>
+</a>
+
+<details>
+<summary>Cycle counts for both layouts and one-field lookups across the corpus</summary>
+
+[![Twitter field extraction cycles by field count and layout](benches/charts/lazy-twitter-cycles.svg)](benches/results/lazy_vs.bbench)
+
+[![Core cycles for on-demand extraction of one field in each corpus document](benches/charts/extract-lazy-cycles.svg)](benches/results/corpus_vs.bbench)
+
+</details>
+
+[Measurements](benches/results/lazy_vs.bbench) · [Build and counters](benches/results/lazy_vs.json) · [Lazy driver](benches/vs/lazy_vs.cpp) · [Reproduce the charts](#running-benchmarks)
+
+## API
+
+The [umbrella header](src/cjson/cjson.hpp) includes the DOM, on-demand cursors,
+JSON Pointer lookups, lazy range adaptors, container conversions, builders,
+writers and compile-time operations. Include [`<cjson/fixed.hpp>`](src/cjson/fixed.hpp)
+for `fixed_scratch`, `parse_into`, `quote_into` and `fixed_writer`. Linux
+`io_uring` file output lives in [`<cjson/flash.hpp>`](src/cjson/flash.hpp).
+
+<details>
+<summary>Types, options and function signatures</summary>
+
+This outline groups related overloads. A vertical bar separates accepted types.
+The [headers](src/cjson/) contain the full declarations and constraints.
 
 ```cpp
 namespace cjson {
 
 // types
 struct jnull { };                              // json null, distinct from "no value"
-struct vref  { const doc *d; const value *v; };// a dom subtree, 16 bytes, navigable
+struct vref  { const doc *d; const value *v; };  // borrowed subtree
 struct jraw  { strv text; };                   // a span of the caller's json text
 
 using pun    = micron::any<bool, u64, i64, f64, micron::string, vref, jraw, jnull>;
 using bytes  = micron::raw_slice<const u8>;    // borrowed input view
-using wbytes = micron::raw_slice<u8>;          // buffer
+using wbytes = micron::raw_slice<u8>;          // writable bytes
 using strv   = micron::raw_slice<const char>;  // strings out of getters ({.ptr,.len})
 using fjson  = micron::slice<u8>;              // owned byte output
 
@@ -213,50 +319,51 @@ enum class kind : u8 { none, raw, null, boolean, number, string, array, object }
 enum class error : i32 {
   ok, bad_syntax, bad_number, bad_string, bad_escape, bad_utf8, bad_surrogate,
   depth_exceeded, trailing_garbage, empty_input, short_output, wrong_type,
-  no_such_field, out_of_range, oom,
+  no_such_field, out_of_range, oom, io_error,
 };
 constexpr const char *error_name(error) noexcept;
+constexpr error as_error(max_t) noexcept;
 
-// result<T> is micron::option<T, error>.
-// success is is_first(), failure is is_second(), payload via cast<T>()
+// inspect the active alternative before reading the result
 template <typename T> using result = micron::option<T, error>;
 
 struct opts {
   bool numbers_as_raw   : 1 = false;  // store numbers as raw {ofs,len}, no conversion
   bool skip_utf8        : 1 = false;  // skip utf-8 validation of the input
   bool stop_when_done   : 1 = false;  // accept trailing bytes after the first root
-  bool relaxed          : 1 = false;  // comments + trailing commas (not implemented yet)
-  bool with_write_bound : 1 = false;  // accumulate O(1) writer bounds during stage 2
+  bool relaxed          : 1 = false;  // reserved
+  bool with_write_bound : 1 = false;  // compute writer bounds during stage 2
+  bool check_grammar    : 1 = false;  // validate grammar before returning a view
 };
 
 struct style {
-  u8   indent     = 0;      // 0 = minified; 2/4 pretty
-  bool ascii_only = false;  // not implemented yet
+  u8   indent     = 0;      // zero for compact output
+  bool ascii_only = false;  // reserved
 };
 
 template <typename C> concept byte_source  = /* iterable container of trivially-copyable */;
 template <typename C> concept text_source  = byte_source<C> || micron::is_string<C>;
 
 bytes  as_bytes(const C &);        wbytes as_wbytes(C &);
-constexpr strv as_strv(const char *);   // + strv and has_cstr overloads
+constexpr strv as_strv(const char *);   // also accepts strv and has_cstr
 
 // scratch and doc
 struct scratch {                         // move-only
   constexpr bool ensure(usize) noexcept; // idx
   constexpr bool ensure_pool(usize) noexcept;
   constexpr bool ensure_vals(usize) noexcept;
-  constexpr void release() noexcept;     // the three buffers release independently
+  constexpr void release() noexcept;     // release all three buffers
 };
 
 class doc {                              // move-only
   constexpr val   root() const noexcept;
-  constexpr usize size() const noexcept;      // value-arena slots
+  constexpr usize size() const noexcept;      // value slots
   constexpr usize consumed() const noexcept;  // byte offset one past the root
   constexpr bool  borrowed() const noexcept;
   constexpr bool  alive() const noexcept;
   constexpr void  release() noexcept;
 
-  // mutating in place fns
+  // edits
   constexpr val   operator[](strv|const char*|usize) const noexcept;
   constexpr mut   operator[](strv|const char*|usize) noexcept;
   constexpr mut   edit() noexcept;            // mutable root, for chaining
@@ -288,12 +395,12 @@ class mut : public val {
 };
 
 // parse / validate
-// every fn below also takes: (const char*, usize), (const u8*, usize), strv, bytes, any byte container, and any micron::is_string
+// immutable inputs also accept pointer and length, string views and byte containers
 result<doc> parse(bytes, opts = {});                    // owning
 result<doc> parse(bytes, opts, scratch &);              // owning, warm scratch
 result<doc> parse_reuse(bytes, opts, scratch &);        // borrows the scratch
 result<doc> parse_insitu(wbytes, opts = {});            // rewrites the input
-result<doc> parse_insitu(C &, opts = {});               // mutable container/string
+result<doc> parse_insitu(C &, opts = {});               // writable byte container
 result<doc> parse_insitu_reuse(wbytes, opts, scratch &);
 
 constexpr error validate(bytes, opts = {}) noexcept;
@@ -301,9 +408,9 @@ constexpr error validate(bytes, opts, scratch &) noexcept;
 constexpr bool  is_valid(bytes, opts = {}) noexcept;
 
 
-// general usage fns
+// value and cursor access
 constexpr kind  type()   const noexcept;
-constexpr usize size()   const noexcept;  // val: elements / PAIRS / bytes by kind
+constexpr usize size()   const noexcept;  // val: elements, pairs or bytes by kind
 constexpr usize count()  const noexcept;  // cur: same, by walking
 constexpr explicit operator bool() const noexcept;
 constexpr bool  is_null() const noexcept;
@@ -341,7 +448,7 @@ class view { constexpr cur root() const noexcept; constexpr bool alive() const n
 
 // functional adaptors/lazy pipelines
 
-// adaptors            eager, function-first        curried, range-last
+// lazy adaptors and curried forms
 fmap(fn, r)            filter(p, r)                 fmap_c(fn)      filter_c(p)
 reject(p, r)           take(n, r)   drop(n, r)      reject_c(p)     take_c(n)  drop_c(n)
 take_while(p, r)       drop_while(p, r)             take_while_c(p) drop_while_c(p)
@@ -351,23 +458,24 @@ keys(r)  values(r)     pluck(key, r)                keys_c() values_c() pluck_c(
 // terminals
 fold(r, init, fn)      count(r)        count_if(p, r)
 any_of(p, r)           all_of(p, r)    none_of(p, r)
-find_first(p, r)       -> result<T>   
+find_first(p, r)       -> result<T>
 max_by(proj, r)        min_by(proj, r) -> result<T>
 for_each(fn, r)
-// ... each with a _c (curried) form: fold_c(init, fn), any_of_c(p), find_first_c(p)
+// curried forms include fold_c(init, fn), any_of_c(p) and find_first_c(p)
 
-// terminal
+// collect
 collect_into<C>(r)     collect_into_c<C>()
 
 // combinators and projections
 plus  minus  times  max_of  min_of
 to_i64  to_u64  to_f64  to_bool  to_str
 is_truthy   is_kind(k)   has(key)   key_is(key)
-field(key)          
+field(key)
 field_i64(key)  field_u64(key)  field_f64(key)  field_bool(key)   // ordered/typed
 
 
 // one shot helpers
+result<pun> get(jtext, jptr, opts = {});
 template <class T> result<T> get(jtext, jptr, opts = {});        // i64/u64/f64/bool/string
 template <class T> result<T> get(jtext, jptr, scratch &);
 template <class T> T         get_or(jtext, jptr, T dflt, opts = {});
@@ -376,7 +484,7 @@ result<strv>  get_str_raw(jtext, jptr, scratch &);   // borrows
 bool          exists(jtext, jptr, opts = {});
 kind          kind_at(jtext, jptr, opts = {});
 result<usize> count_at(jtext, jptr, opts = {});
-error         each(jtext, jptr, Fn);                 // Fn takes cur or cur_member
+error         each(jtext, jptr, Fn);                 // callback takes cur or cur_member
 
 bool                   valid(jtext, opts = {}) noexcept;
 result<micron::string> compact(jtext, opts = {});
@@ -384,7 +492,7 @@ result<micron::string> pretty(jtext, u8 indent = 2, opts = {});
 result<micron::string> reformat(jtext, style, opts = {});
 
 // writing
-constexpr usize write_bound(const doc &, style = {}) noexcept;  // O(1) with .with_write_bound
+constexpr usize write_bound(const doc &, style = {}) noexcept;  // constant time with with_write_bound
 constexpr max_t write_into(const doc &, wbytes, style = {}) noexcept;
 fjson           write(const doc &, style = {});                 // owning
 micron::string  write_str(const doc &, style = {});
@@ -438,117 +546,124 @@ class builder {
 
 namespace cjson::ct {   // comptime consteval
 
-template <usize N> struct str;             // NTTP carrier for a json literal
+template <usize N> struct str;             // json literal for a template argument
 template <str S, opts O = {}> consteval bool  validate();
-template <str S, opts O = {}> consteval auto  minify();        // -> bytes<N>
-template <str S, opts O = {}> consteval auto  parse();         // -> tree<NV, NS>
-template <auto &Tree, style St = {}> consteval auto write();   // -> bytes<N>
+template <str S, opts O = {}> consteval auto  minify();        // fixed byte array
+template <str S, opts O = {}> consteval auto  parse();         // fixed tree
+template <auto &Tree, style St = {}> consteval auto write();   // fixed byte array
+
+} // namespace cjson::ct
 ```
 
-`examples/` has nine programs covering each layer:
+</details>
 
-| | |
-|---|---|
-| `01_quickstart.cpp` | parse → read → build → write, end to end |
-| `02_dom.cpp` | `doc`/`val`, getters, iteration, pointers, lifetimes |
-| `03_ondemand.cpp` | `iterate`, scratch reuse, and the borrowing rules |
-| `04_functional.cpp` | the whole `fp` layer, laziness made visible |
-| `05_oneshot.cpp` | `get`/`exists`/`each`/`pretty` and friends |
-| `06_build_write.cpp` | `builder`, `write`, `minify`, the sticky error |
-| `07_comptime.cpp` | `ct::` — almost entirely `static_assert` |
-| `08_strings.cpp` | every text flavour through every entry point |
-| `09_porcelain.cpp` | `pun`, `to_map`, and the micron container fns |
+## Examples
 
-##### Configuration
+| Program | Focus |
+| --- | --- |
+| [Quickstart](examples/01_quickstart.cpp) | Parse, read, edit and write a document |
+| [DOM](examples/02_dom.cpp) | Getters, iteration, JSON Pointer and lifetimes |
+| [On demand](examples/03_ondemand.cpp) | Views, cursors and scratch reuse |
+| [Pipelines](examples/04_functional.cpp) | Compose `filter`, `pluck`, `fmap` and `fold` |
+| [One-shot lookups](examples/05_oneshot.cpp) | Extract typed values, query a path or reformat a document |
+| [Build and write](examples/06_build_write.cpp) | Builder errors, serialization and minification |
+| [Compile time](examples/07_comptime.cpp) | Validate, parse, minify and write literals |
+| [Strings](examples/08_strings.cpp) | Text sources and borrowed spans |
+| [Containers](examples/09_porcelain.cpp) | Convert between JSON and Micron maps and vectors |
 
-```cpp
-CJSON_DEPTH_LIMIT     // nesting cap; default 1024, 0 folds the counter away entirely
-```
+## Building and integration
 
-##### Building & integration
+This checkout uses C++26 and a sibling `../micron` directory. The examples and
+benchmarks here were built with GCC 16. See [INSTALL](INSTALL) for system-wide
+headers and benchmark prerequisites.
 
-Header-only. *micron* core headers must be reachable as `<micron/...>`; requires C++26 (GCC 16+).
-
-The build scripts use a sibling Micron checkout at `../micron`. Run these commands from the cjson root.
-
-```
-scripts/build_benches.sh
+```sh
 scripts/build_examples.sh
-
-# if you want to use duck (build tool, you need to compile it via tools/src/main.cc in micron)
-
-duck batch parallel duckfiles/build.duck        # tools et al
-duck batch parallel duckfiles/tests.duck        # snowball suites (exit 1 == pass per binary)
-duck batch parallel duckfiles/examples.duck     # eight examples
-scripts/ctbuild.sh                       # comptime stress tier (raised constexpr limits)
-
-# to run benchmarks
-duck batch parallel duckfiles/benches.duck          # benches
-# or scripts/build_benches.sh
-scripts/fetch_corpus.sh                     # wide-net corpus into benches/corpora/web/
-python3 scripts/run_vs.py --fetch --build-only corpus parse write
-scripts/snapshot.sh corpus_vs parse_vs write_vs
-scripts/chart_corpus.py benches/results/corpus_vs.bbench --headline
-scripts/chart_corpus.py benches/results/corpus_vs.bbench --all-metrics
-scripts/chart_corpus.py benches/results/corpus_vs.bbench --headline --mode github
-scripts/chart_vs.py benches/results/parse_vs.bbench            # same style, parse_vs/write_vs
-scripts/chart_vs.py benches/results/write_vs.bbench --mode github
+./bin/01_quickstart
+duck batch duckfiles/build.duck
+duck batch duckfiles/tests.duck
+scripts/ctbuild.sh
 ```
 
-A full `corpus_vs` sweep is long, nlohmann and boost.json are two orders of magnitude
-slower than cjson on the object-heavy corpora. Pass `only=` to reduce fields benchmarked.
-
-```
-taskset -c 0 ./bin/vs/corpus_vs parse only=twitter,canada,numbers
-```
-
-##### Limitations
-
-  - **No runtime CPU dispatch** by design: a binary built with AVX2 requires AVX2.
-  - The lazy `fp` layer is **left-fold only**
-  - A warm scratch holds memory proportional to the largest document it has seen until
-    `release()`.
-  - **The porcelain fns (`pun`, `to_map`, `to_vector`) are runtime-only.**
-  - Mutation invalidates handles on structural edits.
-  - Erasing a member does not reclaim its pool bytes.
-  - On the on-demand path, object keys marshalled by `to_map` are **raw** — `\u` escapes
-    are not decoded, matching `cur::str_raw()`.
-  - Depends on the *micron* core library as its sole dependency.
-
-------
-
-#### License
-
-MIT License — see LICENSE.
+The Snowball test binaries use exit code `1` for a pass. The compile-time stress
+build raises the compiler's constant evaluation limits.
 
 ## Running benchmarks
 
-The native suite includes two microbenchmarks that use the same inputs as
-`records_vs`. Use `--quick` for smoke tests and omit it for measurements.
-Run these commands from the repository root.
+### Regenerate the charts and README
+
+The chart generator reads three saved `.bbench` tables and their companion
+`.json` files in [`benches/results`](benches/results/). It updates the figures
+and the marked README summaries. No compiler, downloads of comparison sources
+or performance counters are needed to render saved data.
+
+```sh
+python3.10 -m venv /tmp/cjson-plots
+/tmp/cjson-plots/bin/python -m pip install matplotlib==3.10.9 numpy==2.2.6
+/tmp/cjson-plots/bin/python scripts/chart_readme.py
+/tmp/cjson-plots/bin/python scripts/chart_readme.py --check
+```
+
+`--check` compares the README and every generated PNG and SVG byte for byte.
+Use the same rendering environment when checking PNGs. The SVG tables adapt
+to the viewer's color scheme. The PNG charts include separate light and dark
+versions.
+
+### Take new measurements
+
+The comparison suite needs Linux `perf` access to user-space hardware counters.
+Run the following commands at the repository root with an available logical
+CPU. The snapshots replace the three saved result pairs.
+
+```sh
+scripts/fetch_corpus.sh
+scripts/fetch_corpus.sh --verify
+export VS_DIR=/code/Git
+python3 scripts/run_vs.py --dir "$VS_DIR" --fetch --build-only corpus lazy records
+CPU=2 scripts/snapshot.sh lazy_vs corpus_vs records_vs
+/tmp/cjson-plots/bin/python scripts/chart_readme.py
+```
+
+Set `VS_DIR` to another checkout parent to keep the libraries and build
+receipts elsewhere. [`fetch_vs.py`](scripts/fetch_vs.py) fetches missing
+checkouts at pinned revisions and preserves existing ones. To prepare all
+nine libraries separately, run `python3 scripts/fetch_vs.py --dir "$VS_DIR"`.
+
+### Run individual workloads
 
 ```sh
 python3 scripts/run_benches.py --list
 python3 scripts/run_benches.py --suite micro --quick
 python3 scripts/run_benches.py memory --json -- 5MB
 python3 scripts/run_benches.py uarch_probe --perf-stat --cpu 2 -- reuse twitter
-python3 scripts/fetch_vs.py --dir /code/Git
 python3 scripts/run_vs.py --list
 python3 scripts/run_vs.py records --json -- digits
 python3 scripts/run_vs.py records --json -- 64kb
-python3 scripts/run_vs.py parse --cpu 2 -- twitter
+python3 scripts/run_vs.py corpus -- parse only=twitter,canada,numbers
 ```
 
-Omit target names to run the whole suite. Both runners accept `--build-only`,
-`--no-build`, `--output PATH` and `--cpu N`. The default output is a table.
-`--json` emits one object per row with the benchmark, section, operation, implementation,
-size or count and metrics. Pass workload arguments after `--` for one target.
-`--perf-stat` sends process counters to stderr and disables the nested bbench counters.
+Both runners support `--build-only`, `--no-build`, `--cpu N` and `--output PATH`.
+Pass workload arguments after `--` for a single target. `--quick` is for smoke
+tests. `--json` emits one object per row. `--perf-stat` reports process counters
+on stderr and disables the nested bbench counters. The [profiling notes](docs/PERFORMANCE.md)
+explain how to measure parser stages and compare revisions.
 
-The comparison runner accepts `--dir PATH` and `--fetch` to prepare just the
-selected libraries. It skips `huge_vs` by default until
-`scripts/fetch_corpus.sh --gen-1g` creates the 1 GB file. `flash_bench` requires
-io_uring. Use `scripts/snapshot.sh NAME` to save a chart table and its metadata.
+Without target names the runners select the whole suite. The comparison runner
+skips `huge_vs` until `scripts/fetch_corpus.sh --gen-1g` creates the 1 GB file.
+`flash_bench` requires `io_uring`.
 
-See [parser performance](docs/PERFORMANCE.md) for workload selection, scratch
-lifetimes, fast paths, A/B commands and measured tradeoffs.
+## Configuration and limitations
+
+- `CJSON_DEPTH_LIMIT` defaults to 1024. Setting it to zero disables the normal nesting check.
+- SIMD selection happens at compile time. Build for the target CPU. A binary
+  built for AVX2 requires an AVX2-capable host.
+- A scratch retains capacity for previous inputs until `release()`. The
+  [memory measurements](benches/results/memory_bench.bbench) show storage by workload.
+- Structural edits invalidate handles. Erasing a member leaves its bytes in the text pool.
+- The lazy pipeline supports left folds. Micron container conversions run at
+  runtime. Object keys read from a cursor retain their JSON escapes.
+- `opts::relaxed` and `style::ascii_only` are reserved.
+
+## License
+
+[MIT](LICENSE)
