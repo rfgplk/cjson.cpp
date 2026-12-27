@@ -26,7 +26,7 @@ packed(const char (&token)[N], f64 expected)
       const usize len = end + tail;
       auto *text = new u8[len];
       for ( usize i = 0; i < len; ++i ) text[i] = '7';
-      for ( usize i = 0; i < N - 1; ++i ) text[offset + i] = token[i];
+      for ( usize i = 0; i < N - 1; ++i ) text[offset + i] = u8(token[i]);
       if ( tail ) text[end] = ',';
       cjson::value v{};
       sb::require(cjson::__num::read_number(text, len, offset, v), max_t(N - 1));

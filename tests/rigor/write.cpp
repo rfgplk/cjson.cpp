@@ -179,9 +179,14 @@ main()
       auto r = cjson::parse(data.cbegin(), data.size(), cjson::opts{ .with_write_bound = true });
       sb::require_true(r.is_first());
       const cjson::doc &d = r.cast<cjson::doc>();
+      const auto *root = d.root().__raw();
+      if ( !root ) {
+        sb::require_true(false);
+        continue;
+      }
       const u8 indents[] = { 0, 2, 4 };
       for ( const u8 ind : indents ) {
-        const usize walk = cjson::__write::bound_slots(d.root().__raw(), d.size()) + cjson::__write::pretty_extra(d.root().__raw(), ind);
+        const usize walk = cjson::__write::bound_slots(root, d.size()) + cjson::__write::pretty_extra(root, ind);
         sb::require(cjson::write_bound(d, cjson::style{ .indent = ind }), walk);
       }
       // without the opt-in the doc carries no parts and write_bound falls back to the

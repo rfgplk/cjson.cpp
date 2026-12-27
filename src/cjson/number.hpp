@@ -200,8 +200,8 @@ __exact_boundary(const u8 *p, usize len, usize start, i64 exp_lit, f64 cand, f64
   for ( u32 part = 0; part < 2; ++part ) {
     const usize a = part == 0 ? int_start : frac_start;
     const usize b = part == 0 ? int_end : frac_end;
-    for ( usize s = a; s < b; ++s ) {
-      const u64 dg = u64(p[s] - u8('0'));
+    for ( usize i = a; i < b; ++i ) {
+      const u64 dg = u64(p[i] - u8('0'));
       if ( part == 1 ) --tail_exp;
       if ( leading and dg == 0 ) continue;
       leading = false;

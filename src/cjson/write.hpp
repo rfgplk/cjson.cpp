@@ -437,7 +437,7 @@ emit_t(u8 *w, const value *root, const u8 *pool, u8 indent) noexcept
 
     if ( is_ctn(*cur) and get_len(*cur) != 0 ) {
       const bool obj = get_kind(*cur) == kind::object;
-      *w++ = u8('[') | (u8(obj) << 5);
+      *w++ = u8('[' | (u8(obj) << 5));
       if ( sp != 0 ) stack[sp - 1].key_next = t_key;      // sync the only mutable field
       stack[sp] = frame{ get_next(cur), obj, obj };
       ++sp;
@@ -449,7 +449,7 @@ emit_t(u8 *w, const value *root, const u8 *pool, u8 indent) noexcept
     }
     if ( is_ctn(*cur) ) {
       // empty container
-      const u8 open = u8('[') | (u8(get_kind(*cur) == kind::object) << 5);
+      const u8 open = u8('[' | (u8(get_kind(*cur) == kind::object) << 5));
       w[0] = open;
       w[1] = open + 2;      // ']' = '[' + 2, '}' = '{' + 2
       w[2] = u8(',');
@@ -474,7 +474,7 @@ emit_t(u8 *w, const value *root, const u8 *pool, u8 indent) noexcept
         t_key = stack[sp - 1].key_next;
       }
       if constexpr ( Pretty ) w = newline_indent(w, sp);
-      w[0] = u8(']') | (u8(obj) << 5);
+      w[0] = u8(']' | (u8(obj) << 5));
       w[1] = u8(',');
       w += 2;
     }
