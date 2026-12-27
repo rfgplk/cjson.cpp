@@ -1,0 +1,321 @@
+{
+  "benchmark": "records_vs",
+  "logical_cpu": 2,
+  "kernel": "7.3.11-300.fc45.x86_64",
+  "cpu": "Intel(R) Core(TM) i7-5960X CPU @ 3.00GHz",
+  "revision": "a221151f94e948f9d363b746f3cf51377307676b",
+  "perf": [
+    {
+      "counter-value": "0.000000",
+      "unit": "",
+      "event": "context-switches:u",
+      "event-runtime": 5950467285,
+      "pcnt-running": 100.0,
+      "section": "tiny"
+    },
+    {
+      "counter-value": "218.000000",
+      "unit": "",
+      "event": "minor-faults:u",
+      "event-runtime": 5950467285,
+      "pcnt-running": 100.0,
+      "section": "tiny"
+    },
+    {
+      "counter-value": "0.000000",
+      "unit": "",
+      "event": "major-faults:u",
+      "event-runtime": 5950467285,
+      "pcnt-running": 100.0,
+      "section": "tiny"
+    },
+    {
+      "counter-value": "218.000000",
+      "unit": "",
+      "event": "page-faults:u",
+      "event-runtime": 5950467285,
+      "pcnt-running": 100.0,
+      "section": "tiny"
+    },
+    {
+      "counter-value": "0.000000",
+      "unit": "",
+      "event": "context-switches:u",
+      "event-runtime": 5311591428,
+      "pcnt-running": 100.0,
+      "section": "objects"
+    },
+    {
+      "counter-value": "1213.000000",
+      "unit": "",
+      "event": "minor-faults:u",
+      "event-runtime": 5311591428,
+      "pcnt-running": 100.0,
+      "section": "objects"
+    },
+    {
+      "counter-value": "0.000000",
+      "unit": "",
+      "event": "major-faults:u",
+      "event-runtime": 5311591428,
+      "pcnt-running": 100.0,
+      "section": "objects"
+    },
+    {
+      "counter-value": "1213.000000",
+      "unit": "",
+      "event": "page-faults:u",
+      "event-runtime": 5311591428,
+      "pcnt-running": 100.0,
+      "section": "objects"
+    },
+    {
+      "counter-value": "0.000000",
+      "unit": "",
+      "event": "context-switches:u",
+      "event-runtime": 13076294190,
+      "pcnt-running": 100.0,
+      "section": "digits"
+    },
+    {
+      "counter-value": "173111.000000",
+      "unit": "",
+      "event": "minor-faults:u",
+      "event-runtime": 13076294190,
+      "pcnt-running": 100.0,
+      "section": "digits"
+    },
+    {
+      "counter-value": "0.000000",
+      "unit": "",
+      "event": "major-faults:u",
+      "event-runtime": 13076294190,
+      "pcnt-running": 100.0,
+      "section": "digits"
+    },
+    {
+      "counter-value": "173111.000000",
+      "unit": "",
+      "event": "page-faults:u",
+      "event-runtime": 13076294190,
+      "pcnt-running": 100.0,
+      "section": "digits"
+    },
+    {
+      "counter-value": "0.000000",
+      "unit": "",
+      "event": "context-switches:u",
+      "event-runtime": 6724257168,
+      "pcnt-running": 100.0,
+      "section": "dense"
+    },
+    {
+      "counter-value": "621.000000",
+      "unit": "",
+      "event": "minor-faults:u",
+      "event-runtime": 6724257168,
+      "pcnt-running": 100.0,
+      "section": "dense"
+    },
+    {
+      "counter-value": "0.000000",
+      "unit": "",
+      "event": "major-faults:u",
+      "event-runtime": 6724257168,
+      "pcnt-running": 100.0,
+      "section": "dense"
+    },
+    {
+      "counter-value": "621.000000",
+      "unit": "",
+      "event": "page-faults:u",
+      "event-runtime": 6724257168,
+      "pcnt-running": 100.0,
+      "section": "dense"
+    },
+    {
+      "counter-value": "0.000000",
+      "unit": "",
+      "event": "context-switches:u",
+      "event-runtime": 7692482406,
+      "pcnt-running": 100.0,
+      "section": "floats"
+    },
+    {
+      "counter-value": "852.000000",
+      "unit": "",
+      "event": "minor-faults:u",
+      "event-runtime": 7692482406,
+      "pcnt-running": 100.0,
+      "section": "floats"
+    },
+    {
+      "counter-value": "0.000000",
+      "unit": "",
+      "event": "major-faults:u",
+      "event-runtime": 7692482406,
+      "pcnt-running": 100.0,
+      "section": "floats"
+    },
+    {
+      "counter-value": "852.000000",
+      "unit": "",
+      "event": "page-faults:u",
+      "event-runtime": 7692482406,
+      "pcnt-running": 100.0,
+      "section": "floats"
+    },
+    {
+      "counter-value": "0.000000",
+      "unit": "",
+      "event": "context-switches:u",
+      "event-runtime": 2343610138,
+      "pcnt-running": 100.0,
+      "section": "escapes"
+    },
+    {
+      "counter-value": "824.000000",
+      "unit": "",
+      "event": "minor-faults:u",
+      "event-runtime": 2343610138,
+      "pcnt-running": 100.0,
+      "section": "escapes"
+    },
+    {
+      "counter-value": "0.000000",
+      "unit": "",
+      "event": "major-faults:u",
+      "event-runtime": 2343610138,
+      "pcnt-running": 100.0,
+      "section": "escapes"
+    },
+    {
+      "counter-value": "824.000000",
+      "unit": "",
+      "event": "page-faults:u",
+      "event-runtime": 2343610138,
+      "pcnt-running": 100.0,
+      "section": "escapes"
+    },
+    {
+      "counter-value": "0.000000",
+      "unit": "",
+      "event": "context-switches:u",
+      "event-runtime": 3052281147,
+      "pcnt-running": 100.0,
+      "section": "spans"
+    },
+    {
+      "counter-value": "1215.000000",
+      "unit": "",
+      "event": "minor-faults:u",
+      "event-runtime": 3052281147,
+      "pcnt-running": 100.0,
+      "section": "spans"
+    },
+    {
+      "counter-value": "0.000000",
+      "unit": "",
+      "event": "major-faults:u",
+      "event-runtime": 3052281147,
+      "pcnt-running": 100.0,
+      "section": "spans"
+    },
+    {
+      "counter-value": "1215.000000",
+      "unit": "",
+      "event": "page-faults:u",
+      "event-runtime": 3052281147,
+      "pcnt-running": 100.0,
+      "section": "spans"
+    },
+    {
+      "counter-value": "0.000000",
+      "unit": "",
+      "event": "context-switches:u",
+      "event-runtime": 2487991928,
+      "pcnt-running": 100.0,
+      "section": "utf8"
+    },
+    {
+      "counter-value": "761.000000",
+      "unit": "",
+      "event": "minor-faults:u",
+      "event-runtime": 2487991928,
+      "pcnt-running": 100.0,
+      "section": "utf8"
+    },
+    {
+      "counter-value": "0.000000",
+      "unit": "",
+      "event": "major-faults:u",
+      "event-runtime": 2487991928,
+      "pcnt-running": 100.0,
+      "section": "utf8"
+    },
+    {
+      "counter-value": "761.000000",
+      "unit": "",
+      "event": "page-faults:u",
+      "event-runtime": 2487991928,
+      "pcnt-running": 100.0,
+      "section": "utf8"
+    },
+    {
+      "counter-value": "0.000000",
+      "unit": "",
+      "event": "context-switches:u",
+      "event-runtime": 852316863,
+      "pcnt-running": 100.0,
+      "section": "sparse"
+    },
+    {
+      "counter-value": "1065.000000",
+      "unit": "",
+      "event": "minor-faults:u",
+      "event-runtime": 852316863,
+      "pcnt-running": 100.0,
+      "section": "sparse"
+    },
+    {
+      "counter-value": "0.000000",
+      "unit": "",
+      "event": "major-faults:u",
+      "event-runtime": 852316863,
+      "pcnt-running": 100.0,
+      "section": "sparse"
+    },
+    {
+      "counter-value": "1065.000000",
+      "unit": "",
+      "event": "page-faults:u",
+      "event-runtime": 852316863,
+      "pcnt-running": 100.0,
+      "section": "sparse"
+    }
+  ],
+  "libraries": {
+    "simdjson": "ebe5e1bf3c06f3ab3fdf352d70f541fb820aa7a0",
+    "yyjson": "9365ddc7061033df656578bf86040048b5b5531a",
+    "glaze": "94d3ed55493e2328fd0a08a526b38e07adae3fed",
+    "nlohmann": "55f93686c01528224f448c19128836e7df245f72",
+    "rapidjson": "297637bc0a0f00dc504dbc1a47ebdaa577f8ae19",
+    "boostjson": "64db9b700d5030f39c4f0cc466c14745c48b990c",
+    "jsoncpp": "89e2973c754a9c02a49974d839779b151e95afd6",
+    "parson": "ec53fb6528b45811df9db0db22cab96a94a96a11",
+    "cJSON": "c859b25da02955fef659d658b8f324b5cde87be3"
+  },
+  "compilers": {
+    "gcc": "16.2.1",
+    "g++": "16.2.1"
+  },
+  "flags": [
+    "-O3",
+    "-march=native",
+    "-fno-lto",
+    "-fno-stack-protector",
+    "-fno-omit-frame-pointer",
+    "-funroll-loops",
+    "-DNDEBUG"
+  ]
+}

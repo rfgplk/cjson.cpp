@@ -1,0 +1,58 @@
+{
+  "benchmark": "corpus_vs",
+  "logical_cpu": 2,
+  "kernel": "7.3.11-300.fc45.x86_64",
+  "cpu": "Intel(R) Core(TM) i7-5960X CPU @ 3.00GHz",
+  "revision": "a221151f94e948f9d363b746f3cf51377307676b",
+  "perf": [
+    {
+      "counter-value": "0.000000",
+      "unit": "",
+      "event": "context-switches:u",
+      "event-runtime": 589643772378,
+      "pcnt-running": 100.0
+    },
+    {
+      "counter-value": "5225028.000000",
+      "unit": "",
+      "event": "minor-faults:u",
+      "event-runtime": 589643772378,
+      "pcnt-running": 100.0
+    },
+    {
+      "counter-value": "0.000000",
+      "unit": "",
+      "event": "major-faults:u",
+      "event-runtime": 589643772378,
+      "pcnt-running": 100.0
+    },
+    {
+      "counter-value": "5225028.000000",
+      "unit": "",
+      "event": "page-faults:u",
+      "event-runtime": 589643772378,
+      "pcnt-running": 100.0
+    }
+  ],
+  "libraries": {
+    "yyjson": "9365ddc7061033df656578bf86040048b5b5531a",
+    "simdjson": "ebe5e1bf3c06f3ab3fdf352d70f541fb820aa7a0",
+    "rapidjson": "297637bc0a0f00dc504dbc1a47ebdaa577f8ae19",
+    "nlohmann": "55f93686c01528224f448c19128836e7df245f72",
+    "boostjson": "64db9b700d5030f39c4f0cc466c14745c48b990c",
+    "glaze": "94d3ed55493e2328fd0a08a526b38e07adae3fed"
+  },
+  "compilers": {
+    "gcc": "16.2.1",
+    "g++": "16.2.1"
+  },
+  "flags": [
+    "-O3",
+    "-march=native",
+    "-fno-lto",
+    "-fno-stack-protector",
+    "-fno-omit-frame-pointer",
+    "-funroll-loops",
+    "-DNDEBUG"
+  ]
+}

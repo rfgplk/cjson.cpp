@@ -3,6 +3,12 @@
 set -eu
 cd "$(dirname "$0")/.."
 mkdir -p benches/results
+snapshot_section() {
+  taskset -c "$cpu" perf stat -j -o "$tmp/$section.perf" -e context-switches,minor-faults,major-faults,page-faults \
+    -- "$binary" --legacy "$@" > "$tmp/$section.table"
+  test -s "$tmp/$section.table"
+}
+
 if [ "$#" -eq 0 ]; then
   set -- bin/benches/* bin/vs/*_vs
 fi
@@ -21,26 +27,65 @@ for target do
   echo "snapshot $binary -> $out"
   tmp=$(mktemp -d)
   trap 'rm -rf "$tmp"' EXIT
-  taskset -c "${CPU:-0}" perf stat -j -o "$tmp/stat" -e context-switches,minor-faults,major-faults,page-faults \
-    -- "$binary" --legacy > "$tmp/table"
-  test -s "$tmp/table"
-  python3 - "$tmp/stat" "$tmp/metadata" "$name" <<'PY'
+  cpu=${CPU:-0}
+  sections=all
+  # start each generated input with a fresh process and separate fault counters
+  if [ "$name" = records_vs ]; then
+    sections="tiny objects digits dense floats escapes spans utf8 sparse"
+  fi
+  for section in $sections; do
+    if [ "$section" = all ]; then
+      snapshot_section
+    else
+      snapshot_section "$section"
+    fi
+  done
+  python3 - "$tmp" "$name" "$cpu" "$sections" <<'PY'
 import json
+import os
 import platform
 import subprocess
 import sys
 from pathlib import Path
 
-stats, output, name = sys.argv[1:]
-data = {"benchmark": name, "kernel": platform.release(),
+directory, name, cpu, sections = sys.argv[1:]
+tmp = Path(directory)
+rows, stats = [], []
+for section in sections.split():
+    lines = (tmp / f"{section}.table").read_text().splitlines()
+    if section != "all":
+        if len(lines) < 4 or not lines[2].startswith(f"### {section} ") or (rows and lines[:2] != rows[:2]):
+            raise ValueError(f"unexpected table header for {section}")
+        if rows:
+            lines = lines[2:]
+    rows.extend(lines)
+    for line in (tmp / f"{section}.perf").read_text().splitlines():
+        if line.strip():
+            event = json.loads(line)
+            if section != "all":
+                event["section"] = section
+            stats.append(event)
+data = {"benchmark": name, "logical_cpu": int(cpu), "kernel": platform.release(),
         "cpu": next(s.split(":", 1)[1].strip() for s in Path("/proc/cpuinfo").read_text().splitlines() if s.startswith("model name")),
         "revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
-        "perf": [json.loads(s) for s in Path(stats).read_text().splitlines() if s.strip()]}
-Path(output).write_text(json.dumps(data, indent=2) + "\n")
+        "perf": stats}
+if name.endswith("_vs"):
+    sys.path.insert(0, "scripts")
+    from build_vs import BASE, TARGETS
+    cache = Path(os.environ.get("VS_DIR", BASE)) / "cjson-vs-build"
+    receipts = {lib: cache / lib / "build.json" for lib in TARGETS.get(name, ())}
+    if receipts and all(path.is_file() for path in receipts.values()):
+        builds = {lib: json.loads(path.read_text()) for lib, path in receipts.items()}
+        data["libraries"] = {lib: build["commit"] for lib, build in builds.items()}
+        first = next(iter(builds.values()))
+        for key in ("compilers", "flags"):
+            if key in first and all(build.get(key) == first[key] for build in builds.values()):
+                data[key] = first[key]
+(tmp / "table").write_text("\n".join(rows).rstrip() + "\n")
+(tmp / "metadata").write_text(json.dumps(data, indent=2) + "\n")
 PY
   mv "$tmp/metadata" "$out.json"
   mv "$tmp/table" "$out.bbench"
-  rm "$tmp/stat"
-  rmdir "$tmp"
+  rm -rf "$tmp"
   trap - EXIT
 done
