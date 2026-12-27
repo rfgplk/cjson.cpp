@@ -14,11 +14,10 @@
 //   ensure / ensure_pool / ensure_vals   the three buffers grow independently
 //   release()                        drops all three
 //
-// The retention numbers matter to callers: a warm scratch holds idx (4x len) +
-// pool (len + 64) + vals (16 x nidx), so a shard that once saw a 26 MB document keeps
-// ~180 MB until release(). That is a documented cost, not a leak.
+// scratch retains index, pool and value capacity until release
 
 #include "../../src/cjson/cjson.hpp"
+#include "../../src/cjson/fixed.hpp"
 
 #include "tutil.hpp"
 
@@ -30,6 +29,31 @@
 
 namespace
 {
+
+constexpr bool
+number_spans()
+{
+  constexpr u8 input[] = { '[', '0', ',', '7', ' ', ',', '-', '8', ',', '2', '.', '5', 'e', '+', '2', ']' };
+  u32 indexes[32]{};
+  u8 pool[sizeof(input) + cjson::padding]{};
+  cjson::value values[5]{};
+  cjson::source_range ranges[5]{};
+  cjson::fixed_scratch sc{ { indexes, 32 }, { pool, sizeof(pool) }, { values, 5 }, { ranges, 5 } };
+  for ( int raw = 0; raw < 2; ++raw ) {
+    cjson::doc doc;
+    if ( cjson::parse_into(doc, { input, sizeof(input) }, sc, { .numbers_as_raw = raw != 0 }) != 5 ) return false;
+    if ( ranges[1].begin != 1 or ranges[1].end != 2 or ranges[2].begin != 3 or ranges[2].end != 4 or ranges[3].begin != 6
+         or ranges[3].end != 8 or ranges[4].begin != 9 or ranges[4].end != 15 )
+      return false;
+    if ( raw ) {
+      if ( cjson::get_kind(values[2]) != cjson::kind::raw or cjson::get_len(values[4]) != 6 ) return false;
+    } else if ( values[2].tag != cjson::make_tag(cjson::kind::number, cjson::s_uint, 0) or values[2].pay.u != 7 )
+      return false;
+  }
+  return true;
+}
+
+static_assert(number_spans());
 
 micron::vector<u8>
 arr_of(u32 n)
@@ -50,6 +74,9 @@ arr_of(u32 n)
 int
 main()
 {
+  sb::test_case("numeric ranges match in raw and converted mode");
+  sb::require_true(number_spans());
+  sb::end_test_case();
   {
     sb::test_case("a fresh scratch parses without any priming");
     cjson::scratch sc;
@@ -210,6 +237,41 @@ main()
     sb::require_greater(r.cast<cjson::doc>().size(), static_cast<usize>(0));
     sc.release();
     sb::require_true(cjson::parse_reuse(R"([1])", 3, {}, sc).is_first());
+    sb::end_test_case();
+  }
+  {
+    sb::test_case("dense array with a full unterminated stack fits the value arena");
+    constexpr usize depth = cjson::depth_limit ? cjson::depth_limit : 1024;
+    micron::vector<u8> input;
+    for ( usize i = 0; i < depth; ++i ) input.push_back('[');
+    for ( usize i = 0; i < 4096; ++i ) {
+      if ( i ) input.push_back(',');
+      input.push_back('1');
+    }
+    const usize slots = cjson::__parse::value_slots(input.size());
+    sb::require_true(slots >= depth + 4096);
+    if constexpr ( cjson::depth_limit ) sb::require_true(slots < input.size());
+    cjson::scratch sc;
+    auto truncated = cjson::parse_reuse(tutil::view(input), {}, sc);
+    sb::require_true(truncated.is_second());
+    sb::require_true(truncated.cast<cjson::error>() == cjson::error::bad_syntax);
+    for ( usize i = 0; i < depth; ++i ) input.push_back(']');
+    auto parsed = cjson::parse_reuse(tutil::view(input), {}, sc);
+    sb::require_true(parsed.is_first());
+    sb::require(parsed.cast<cjson::doc>().size(), depth + 4096);
+    sb::end_test_case();
+  }
+  {
+    sb::test_case("object counts survive adjacent container closes and escaped keys");
+    constexpr char text[] = R"({"a":[{},{"b":{"c":[1,2]}}],"b\u0032":"prefix\tend","c":3})";
+    auto parsed = cjson::parse(text, sizeof(text) - 1);
+    sb::require_true(parsed.is_first());
+    const auto root = parsed.cast<cjson::doc>().root();
+    sb::require(root.size(), usize(3));
+    sb::require(root["a"].size(), usize(2));
+    sb::require(root["a"][1]["b"]["c"].size(), usize(2));
+    sb::require(root["b2"].str_or().len, usize(10));
+    sb::require(root["c"].i64_or(-1), i64(3));
     sb::end_test_case();
   }
   return 1;

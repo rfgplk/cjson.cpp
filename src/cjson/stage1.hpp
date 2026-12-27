@@ -52,17 +52,17 @@ structural_bits_ex(const block_masks &m, scan_state &st) noexcept
   const u64 quote = m.quote & ~esc.escaped;
   const u64 in_str = prefix_xor(quote) ^ st.prev_in_string;
   st.prev_in_string = u64(i64(in_str) >> 63);
-  const u64 string_tail = in_str ^ quote;      // interior + close quote
 
   const u64 scalar = ~(m.op | m.ws);
   const u64 nonquote_scalar = scalar & ~quote;
   const u64 follows = (nonquote_scalar << 1) | st.prev_scalar;
   st.prev_scalar = nonquote_scalar >> 63;
-  const u64 potential = m.op | (scalar & ~follows);
+  const u64 potential = m.op | ~(m.ws | follows);
 
-  st.ctrl_err |= m.ctrl & (in_str & ~quote);
+  st.ctrl_err |= m.ctrl & in_str;
 
-  return { (potential & ~string_tail) | quote | (m.bs & ~esc.escaped & in_str), in_str };
+  // both quotes are indexed, only escape initiators inside strings count
+  return { (potential & ~in_str) | quote | (esc.escape & in_str), in_str };
 }
 
 [[gnu::always_inline]] constexpr u64

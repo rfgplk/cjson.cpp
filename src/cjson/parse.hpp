@@ -29,6 +29,7 @@
 #include "string.hpp"
 #include "value.hpp"
 
+#include <micron/bits.hpp>
 #include <micron/cmalloc.hpp>
 #include <micron/type_traits.hpp>
 #include <micron/types.hpp>
@@ -116,8 +117,9 @@ validate_string(const u8 *p, usize len, const u32 *idx, max_t n, max_t &k) noexc
 }
 
 constexpr max_t
-validate_number(const u8 *p, usize len, usize i) noexcept
+number_length(const u8 *p, usize len, usize i) noexcept
 {
+  const usize start = i;
   if ( p[i] == u8('-') ) ++i;
   if ( i >= len ) [[unlikely]]
     return fail(error::bad_number);
@@ -141,7 +143,14 @@ validate_number(const u8 *p, usize len, usize i) noexcept
     while ( i < len and is_digit(p[i]) ) ++i;
   }
   if ( i < len and !is_num_end(p[i]) ) return fail(error::bad_number);
-  return 0;
+  return max_t(i - start);
+}
+
+constexpr max_t
+validate_number(const u8 *p, usize len, usize i) noexcept
+{
+  const auto n = number_length(p, len, i);
+  return n < 0 ? n : 0;
 }
 
 constexpr max_t
@@ -171,104 +180,70 @@ validate_indexes(const u8 *p, usize len, const u32 *idx, const max_t n, opts o, 
 {
   if ( n == 0 ) return fail(error::empty_input);
   constexpr u32 vdepth = depth_limit ? depth_limit : 1024;
-  u64 is_arr[(vdepth + 63) / 64]{};
+  u64 parents[(vdepth + 63) / 64]{};
   u32 depth = 0;
   max_t k = 0;
 
-  enum class fs : u8 { value, after, key };
-
-  fs s = fs::value;
+  bool object = false;
   for ( ;; ) {
-    switch ( s ) {
-    case fs::value: {
-      if ( k >= n ) [[unlikely]]
-        return fail(error::bad_syntax);
-      const u8 c = p[idx[k]];
-      if ( c == u8('{') ) {
-        if ( k + 1 < n and p[idx[k + 1]] == u8('}') ) {
-          k += 2;
-          s = fs::after;
-          break;
-        }
-        if ( depth >= vdepth ) [[unlikely]]
-          return fail(error::depth_exceeded);
-        is_arr[depth >> 6] &= ~(u64(1) << (depth & 63));
-        ++depth;
-        ++k;
-        s = fs::key;
-        break;
-      }
-      if ( c == u8('[') ) {
-        if ( k + 1 < n and p[idx[k + 1]] == u8(']') ) {
-          k += 2;
-          s = fs::after;
-          break;
-        }
-        if ( depth >= vdepth ) [[unlikely]]
-          return fail(error::depth_exceeded);
-        is_arr[depth >> 6] |= u64(1) << (depth & 63);
-        ++depth;
-        ++k;
-        s = fs::value;
-        break;
-      }
-      if ( c == u8('"') ) {
-        if ( const max_t r = validate_string(p, len, idx, n, k); r < 0 ) return r;
-        s = fs::after;
-        break;
-      }
-      if ( c == u8('-') or is_digit(c) ) {
-        if ( const max_t r = validate_number(p, len, idx[k]); r < 0 ) return r;
-        ++k;
-        s = fs::after;
-        break;
-      }
-      if ( const max_t r = validate_literal(p, len, idx[k]); r < 0 ) return r;
-      ++k;
-      s = fs::after;
-      break;
-    }
-    case fs::after: {
-      if ( depth == 0 ) {
-        consumed = (k < n) ? idx[k] : len;
-        if ( !o.stop_when_done and k != n ) return fail(error::trailing_garbage);
-        return 0;
-      }
-      if ( k >= n ) [[unlikely]]
-        return fail(error::bad_syntax);
-      const u8 c = p[idx[k]];
-      const bool top_arr = ((is_arr[(depth - 1) >> 6] >> ((depth - 1) & 63)) & 1) != 0;
-      if ( c == u8(',') ) {
-        ++k;
-        s = top_arr ? fs::value : fs::key;
-        break;
-      }
-      if ( c == u8(']') ) {
-        if ( !top_arr ) [[unlikely]]
-          return fail(error::bad_syntax);
-        --depth;
-        ++k;
-        break;
-      }
-      if ( c == u8('}') ) {
-        if ( top_arr ) [[unlikely]]
-          return fail(error::bad_syntax);
-        --depth;
-        ++k;
-        break;
-      }
-      return fail(error::bad_syntax);
-    }
-    case fs::key: {
+    if ( object ) {
       if ( k >= n or p[idx[k]] != u8('"') ) [[unlikely]]
         return fail(error::bad_syntax);
-      if ( const max_t r = validate_string(p, len, idx, n, k); r < 0 ) return r;
+      if ( const max_t r = validate_string(p, len, idx, n, k); r < 0 ) [[unlikely]]
+        return r;
       if ( k >= n or p[idx[k]] != u8(':') ) [[unlikely]]
         return fail(error::bad_syntax);
       ++k;
-      s = fs::value;
-      break;
     }
+
+    if ( k >= n ) [[unlikely]]
+      return fail(error::bad_syntax);
+    const u8 c = p[idx[k]];
+    if ( c == u8('"') ) [[likely]] {
+      if ( const max_t r = validate_string(p, len, idx, n, k); r < 0 ) [[unlikely]]
+        return r;
+    } else if ( c == u8('{') or c == u8('[') ) {
+      const bool obj = c == u8('{');
+      if ( k + 1 < n and p[idx[k + 1]] == (obj ? u8('}') : u8(']')) ) {
+        k += 2;
+      } else {
+        if ( depth >= vdepth ) [[unlikely]]
+          return fail(error::depth_exceeded);
+        // spill the parent kind only on descent
+        const u64 mask = u64(1) << (depth & 63);
+        parents[depth >> 6] = (parents[depth >> 6] & ~mask) | (object ? mask : 0);
+        ++depth;
+        object = obj;
+        ++k;
+        continue;
+      }
+    } else {
+      const max_t r = (u32(c) - u32('0') <= 9 or c == u8('-')) ? validate_number(p, len, idx[k]) : validate_literal(p, len, idx[k]);
+      if ( r < 0 ) [[unlikely]]
+        return r;
+      ++k;
+    }
+
+    // unrolling a run of closing delimiters adds a trip-count check to every comma
+#if defined(__GNUC__)
+#pragma GCC unroll 1
+#endif
+    while ( depth ) {
+      if ( k >= n ) [[unlikely]]
+        return fail(error::bad_syntax);
+      const u8 sep = p[idx[k++]];
+      if ( sep == u8(',') ) [[likely]]
+        break;
+      if ( sep != (object ? u8('}') : u8(']')) ) [[unlikely]]
+        return fail(error::bad_syntax);
+      --depth;
+      object = ((parents[depth >> 6] >> (depth & 63)) & 1) != 0;
+    }
+    if ( depth == 0 ) [[unlikely]] {
+      consumed = (k < n) ? idx[k] : len;
+      if ( !o.stop_when_done and k != n ) [[unlikely]]
+        return fail(error::trailing_garbage);
+      return 0;
     }
   }
 }
@@ -491,16 +466,20 @@ read_literal(const u8 *p, usize len, usize i, value &out) noexcept
   return fail(error::bad_syntax);
 }
 
+// gcc unrolls the container loops under -funroll-loops and tests the
+// remaining index count modulo four on every value
 template<bool RawNumbers, bool Bounds, bool Fixed = false, bool Located = false>
+#if defined(__GNUC__) && !defined(__clang__)
+[[gnu::optimize("no-unroll-loops")]]
+#endif
 constexpr max_t
-build_t(u8 *__restrict pool, usize len, const u32 *__restrict idx, const max_t nidx, opts o, arena &a, usize &consumed,
-        wbounds &wb, source_range *ranges = nullptr, u32 max_depth = depth_limit) noexcept
+build_t(u8 *__restrict pool, usize len, const u32 *__restrict idx, const max_t nidx, opts o, arena &a, usize &consumed, wbounds &wb,
+        source_range *ranges = nullptr, u32 max_depth = depth_limit) noexcept
 {
   constexpr usize none = ~usize(0);
   value *const vs = a.slab;
   usize vi = 0;
   usize ci = none;
-  // counted unconditionally, never += (ci != none)
   u64 ctn_len = 0;
   u32 depth = 0;
   max_t k = 0;
@@ -509,52 +488,60 @@ build_t(u8 *__restrict pool, usize len, const u32 *__restrict idx, const max_t n
   u64 wp1 = 0;
   u32 pdepth = 0;
 
-  enum class fs : u8 { value, after, key };
-
-  fs s = fs::value;
+  bool object = false;
   for ( ;; ) {
-    switch ( s ) {
-    case fs::value: {
-      if ( k >= nidx ) [[unlikely]]
+    // a member consumes its key and colon before the common value path
+    if ( object ) {
+      if ( k >= nidx or pool[idx[k]] != u8('"') ) [[unlikely]]
         return fail(error::bad_syntax);
-      if constexpr ( Fixed ) {
+      if constexpr ( Fixed )
         if ( vi >= a.cap ) return fail(error::oom);
-        if ( depth > max_depth ) return fail(error::depth_exceeded);
+      if constexpr ( Located ) ranges[vi] = { idx[k], 0 };
+      if ( const max_t r = read_string(pool, len, idx, nidx, k, vs[vi]); r < 0 ) [[unlikely]]
+        return r;
+      if constexpr ( Located ) ranges[vi].end = idx[k - 1] + 1;
+      if constexpr ( Bounds ) {
+        const u64 sl = get_len(vs[vi]);
+        wb0 += ((vs[vi].tag & s_mask) == s_noesc ? sl : sl * 6) + 4;
+        wp0 += 3;
+        wp1 += pdepth;
       }
-      if constexpr ( Located ) ranges[vi] = {idx[k], 0};
-      const u8 c = pool[idx[k]];
-      if ( c == u8('"') ) {
-        if ( const max_t r = read_string(pool, len, idx, nidx, k, vs[vi]); r < 0 ) [[unlikely]]
-          return r;
-        if constexpr ( Located ) ranges[vi].end = idx[k - 1] + 1;
+      ++vi;
+      if ( k >= nidx or pool[idx[k]] != u8(':') ) [[unlikely]]
+        return fail(error::bad_syntax);
+      ++k;
+    }
+    if ( k >= nidx ) [[unlikely]]
+      return fail(error::bad_syntax);
+    if constexpr ( Fixed ) {
+      if ( vi >= a.cap ) return fail(error::oom);
+      if ( depth > max_depth ) return fail(error::depth_exceeded);
+    }
+    if constexpr ( Located ) ranges[vi] = { idx[k], 0 };
+    const u8 c = pool[idx[k]];
+    if ( c == u8('"') ) [[likely]] {
+      if ( const max_t r = read_string(pool, len, idx, nidx, k, vs[vi]); r < 0 ) [[unlikely]]
+        return r;
+      if constexpr ( Located ) ranges[vi].end = idx[k - 1] + 1;
+      if constexpr ( Bounds ) {
+        const u64 sl = get_len(vs[vi]);
+        wb0 += ((vs[vi].tag & s_mask) == s_noesc ? sl : sl * 6) + 4;
+        wp0 += 3;
+        wp1 += pdepth;
+      }
+    } else if ( c == u8('{') or c == u8('[') ) {
+      const bool obj = c == u8('{');
+      if ( k + 1 < nidx and pool[idx[k + 1]] == (obj ? u8('}') : u8(']')) ) {
+        vs[vi].tag = make_tag(obj ? kind::object : kind::array, 0, 0);
+        vs[vi].pay.ofs = sizeof(value);
+        if constexpr ( Located ) ranges[vi].end = idx[k + 1] + 1;
         if constexpr ( Bounds ) {
-          const u64 sl = get_len(vs[vi]);
-          wb0 += ((vs[vi].tag & s_mask) == s_noesc ? sl : sl * 6) + 4;
+          wb0 += 12;
           wp0 += 3;
           wp1 += pdepth;
         }
-        ++vi;
-        ++ctn_len;
-        s = fs::after;
-        break;
-      }
-      if ( c == u8('{') or c == u8('[') ) {
-        const bool obj = c == u8('{');
-        if ( k + 1 < nidx and pool[idx[k + 1]] == (obj ? u8('}') : u8(']')) ) {
-          vs[vi].tag = make_tag(obj ? kind::object : kind::array, 0, 0);
-          vs[vi].pay.ofs = sizeof(value);
-          if constexpr ( Located ) ranges[vi].end = idx[k + 1] + 1;
-          if constexpr ( Bounds ) {
-            wb0 += 12;
-            wp0 += 3;
-            wp1 += pdepth;
-          }
-          ++vi;
-          k += 2;
-          ++ctn_len;
-          s = fs::after;
-          break;
-        }
+        k += 2;
+      } else {
         if constexpr ( Fixed or depth_limit > 0 ) {
           if ( ++depth > (Fixed ? max_depth : depth_limit) ) [[unlikely]]
             return fail(error::depth_exceeded);
@@ -572,37 +559,33 @@ build_t(u8 *__restrict pool, usize len, const u32 *__restrict idx, const max_t n
         ++vi;
         ctn_len = 0;
         ++k;
-        s = obj ? fs::key : fs::value;
-        break;
+        object = obj;
+        continue;
       }
-      if ( c == u8('-') or is_digit(c) ) {
+    } else if ( u32(c) - u32('0') <= 9 or c == u8('-') ) {
+      const usize start = idx[k];
+      // a single unsigned digit is common in compact numeric arrays
+      if ( !RawNumbers and c != u8('-') and start + 1 < len and is_num_end(pool[start + 1]) ) {
+        vs[vi].tag = make_tag(kind::number, s_uint, 0);
+        vs[vi].pay.u = c - u8('0');
+        if constexpr ( Located ) ranges[vi].end = u32(start + 1);
+      } else {
+        const max_t size = RawNumbers ? number_length(pool, len, start) : __num::read_number(pool, len, start, vs[vi]);
+        if ( size < 0 ) [[unlikely]]
+          return size;
         if constexpr ( RawNumbers ) {
-          // validate the grammar, store the raw token {ofs,len}
-          if ( const max_t r = validate_number(pool, len, idx[k]); r < 0 ) [[unlikely]]
-            return r;
-          usize e = idx[k];
-          while ( e < len and is_num_char(pool[e]) ) ++e;
-          vs[vi].tag = make_tag(kind::raw, 0, e - idx[k]);
-          vs[vi].pay.ofs = idx[k];
-        } else if ( const max_t r = __num::read_number(pool, len, idx[k], vs[vi]); r < 0 ) [[unlikely]] {
-          return r;
+          vs[vi].tag = make_tag(kind::raw, 0, u64(size));
+          vs[vi].pay.ofs = start;
         }
-        if constexpr ( Located ) {
-          usize end = idx[k];
-          while ( end < len and is_num_char(pool[end]) ) ++end;
-          ranges[vi].end = u32(end);
-        }
-        if constexpr ( Bounds ) {
-          wb0 += RawNumbers ? u64(get_len(vs[vi])) + 12 : 42;
-          wp0 += 3;
-          wp1 += pdepth;
-        }
-        ++vi;
-        ++k;
-        ++ctn_len;
-        s = fs::after;
-        break;
+        if constexpr ( Located ) ranges[vi].end = u32(start + usize(size));
       }
+      if constexpr ( Bounds ) {
+        wb0 += RawNumbers ? u64(get_len(vs[vi])) + 12 : 42;
+        wp0 += 3;
+        wp1 += pdepth;
+      }
+      ++k;
+    } else {
       if ( const max_t r = read_literal(pool, len, idx[k], vs[vi]); r < 0 ) [[unlikely]]
         return r;
       if constexpr ( Located ) ranges[vi].end = idx[k] + (c == u8('f') ? 5 : 4);
@@ -611,93 +594,84 @@ build_t(u8 *__restrict pool, usize len, const u32 *__restrict idx, const max_t n
         wp0 += 3;
         wp1 += pdepth;
       }
-      ++vi;
       ++k;
-      ++ctn_len;
-      s = fs::after;
-      break;
     }
-    case fs::after: {
-      if ( ci == none ) {
-        consumed = idx[k];      // sentinel yields len when everything is consumed
-        if ( !o.stop_when_done and k != nidx ) [[unlikely]]
-          return fail(error::trailing_garbage);
-        if constexpr ( Bounds ) {
-          wb.flat = wb0;
-          wb.pretty_c = wp0;
-          wb.pretty_k = wp1;
-        }
-        return max_t(vi);
-      }
+    ++vi;
+    ++ctn_len;
+
+    while ( ci != none ) {
       if ( k >= nidx ) [[unlikely]]
         return fail(error::bad_syntax);
-      const u8 c = pool[idx[k]];
-      const kind ck = get_kind(vs[ci]);
-      if ( c == u8(',') ) {
+      const u8 sep = pool[idx[k]];
+      if ( sep == u8(',') ) [[likely]] {
         ++k;
-        s = ck == kind::object ? fs::key : fs::value;
         break;
       }
-      if ( c == u8(']') or c == u8('}') ) {
-        if ( (c == u8(']')) != (ck == kind::array) ) [[unlikely]]
-          return fail(error::bad_syntax);
-        if constexpr ( Located ) ranges[ci].end = idx[k] + 1;
-        const u64 back = vs[ci].pay.ofs;
-        vs[ci].pay.ofs = (vi - ci) * sizeof(value);      // forward sibling offset
-        if ( ck == kind::object )
-          vs[ci].tag = (ctn_len << (tag_bit - 1)) | u64(kind::object);      // /2 and shift, one op
-        else
-          vs[ci].tag = (ctn_len << tag_bit) | u64(kind::array);
-        ++k;
-        if constexpr ( Fixed or depth_limit > 0 ) --depth;
-        if constexpr ( Bounds ) {
-          --pdepth;
-          wp0 += 1;
-          wp1 += pdepth;
-        }
-        if ( back == 0 ) {
-          ci = none;      // root container closed
-        } else {
-          ci = ci - back / sizeof(value);
-          ctn_len = vs[ci].tag >> tag_bit;      // parent count, child already included
-        }
-        s = fs::after;
-        break;
-      }
-      return fail(error::bad_syntax);
-    }
-    case fs::key: {
-      if ( k >= nidx or pool[idx[k]] != u8('"') ) [[unlikely]]
+      if ( sep != (object ? u8('}') : u8(']')) ) [[unlikely]]
         return fail(error::bad_syntax);
-      if constexpr ( Fixed ) if ( vi >= a.cap ) return fail(error::oom);
-      if constexpr ( Located ) ranges[vi] = {idx[k], 0};
-      if ( const max_t r = read_string(pool, len, idx, nidx, k, vs[vi]); r < 0 ) [[unlikely]]
-        return r;
-      if constexpr ( Located ) ranges[vi].end = idx[k - 1] + 1;
+      if constexpr ( Located ) ranges[ci].end = idx[k] + 1;
+      const u64 back = vs[ci].pay.ofs;
+      vs[ci].pay.ofs = (vi - ci) * sizeof(value);
+      vs[ci].tag = make_tag(object ? kind::object : kind::array, 0, ctn_len);
+      ++k;
+      if constexpr ( Fixed or depth_limit > 0 ) --depth;
       if constexpr ( Bounds ) {
-        const u64 sl = get_len(vs[vi]);
-        wb0 += ((vs[vi].tag & s_mask) == s_noesc ? sl : sl * 6) + 4;
-        wp0 += 3;
+        --pdepth;
+        wp0 += 1;
         wp1 += pdepth;
       }
-      ++vi;
-      ++ctn_len;
-      if ( k >= nidx or pool[idx[k]] != u8(':') ) [[unlikely]]
-        return fail(error::bad_syntax);
-      ++k;
-      s = fs::value;
-      break;
+      if ( back == 0 ) {
+        ci = none;
+        break;
+      }
+      ci -= back / sizeof(value);
+      ctn_len = get_len(vs[ci]);
+      object = get_kind(vs[ci]) == kind::object;
     }
+    if ( ci == none ) [[unlikely]] {
+      consumed = idx[k];      // sentinel yields len when everything is consumed
+      if ( !o.stop_when_done and k != nidx ) [[unlikely]]
+        return fail(error::trailing_garbage);
+      if constexpr ( Bounds ) {
+        wb.flat = wb0;
+        wb.pretty_c = wp0;
+        wb.pretty_k = wp1;
+      }
+      return max_t(vi);
     }
   }
+}
+
+constexpr usize
+value_slots(usize indexes) noexcept
+{
+  // each value after the root needs a separator or follows an opening
+  // bracket. a closed container pays for that opening with its close.
+  // allow a full stack of unmatched openings on invalid input.
+  if constexpr ( depth_limit == 0 ) return indexes + 2;
+  if ( indexes <= depth_limit ) return indexes + 2;
+  return depth_limit + (indexes - depth_limit) / 2 + 2;
 }
 
 constexpr max_t
 build(u8 *pool, usize len, const u32 *idx, const max_t nidx, opts o, arena &a, usize &consumed, wbounds &wb) noexcept
 {
   if ( nidx == 0 ) return fail(error::empty_input);
-  if ( !a.ensure(usize(nidx) + 2, 0) ) [[unlikely]]
-    return fail(error::oom);
+  usize need = value_slots(usize(nidx));
+  if ( a.cap < need ) [[unlikely]] {
+#if defined(MICRON_MALLOC_IMPL_FIB)
+    if !consteval {
+      // fibmalloc caches one large mapping per power of two. avoid evicting
+      // the pool or index buffer when the tighter bound lands in its bin.
+      if ( need < usize(nidx) ) {
+        const auto bin = micron::bit_width(need * sizeof(value));
+        if ( bin == micron::bit_width(len + padding) or bin == micron::bit_width(__scan::index_slots(len) * sizeof(u32)) )
+          need = usize(nidx) + 2;
+      }
+    }
+#endif
+    if ( !a.ensure(need, 0) ) return fail(error::oom);
+  }
   if ( o.with_write_bound ) {
     return o.numbers_as_raw ? build_t<true, true>(pool, len, idx, nidx, o, a, consumed, wb)
                             : build_t<false, true>(pool, len, idx, nidx, o, a, consumed, wb);
@@ -781,7 +755,7 @@ __parse_reuse_into(doc &d, bytes in, opts o, scratch &sc) noexcept
   const max_t n = __scan::index_input_copy(in.ptr, in.len, sc.idx, pool, o);
   if ( n < 0 ) [[unlikely]]
     return n;
-  if ( !sc.ensure_vals(usize(n) + 2) ) [[unlikely]]
+  if ( !sc.ensure_vals(__parse::value_slots(usize(n))) ) [[unlikely]]
     return fail(error::oom);
   __parse::arena a{ sc.vals, sc.vals_cap };
   usize consumed = 0;
@@ -842,7 +816,7 @@ __parse_insitu_reuse_into(doc &d, wbytes in, opts o, scratch &sc) noexcept
   const max_t n = __scan::index_input(in.ptr, in.len, sc.idx, o);
   if ( n < 0 ) [[unlikely]]
     return n;
-  if ( !sc.ensure_vals(usize(n) + 2) ) [[unlikely]]
+  if ( !sc.ensure_vals(__parse::value_slots(usize(n))) ) [[unlikely]]
     return fail(error::oom);
   __parse::arena a{ sc.vals, sc.vals_cap };
   usize consumed = 0;

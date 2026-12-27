@@ -226,5 +226,17 @@ main()
     for ( usize i = 0; i < out.size(); ++i ) sb::require_true(out[i] == out2[i]);
     sb::end_test_case();
   }
+  {
+    sb::test_case("forward decoding copies each tail length without touching adjacent bytes");
+    for ( usize gap = 1; gap <= 17; ++gap ) {
+      for ( usize n = 0; n <= 80; ++n ) {
+        u8 buf[100];
+        for ( usize i = 0; i < sizeof(buf); ++i ) buf[i] = u8(i);
+        cjson::__str::copy_fwd(buf + 1, buf + 1 + gap, n);
+        for ( usize i = 0; i < sizeof(buf); ++i ) sb::require(buf[i], u8(i > 0 and i <= n ? i + gap : i));
+      }
+    }
+    sb::end_test_case();
+  }
   return 1;
 }

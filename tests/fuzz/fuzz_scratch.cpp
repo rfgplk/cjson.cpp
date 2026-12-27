@@ -20,9 +20,7 @@
 //   a pool sized len instead of
 //     len + padding                   -> heap-buffer-overflow read inside classify64
 //
-// Input sizes swing hard on purpose so the retained buffers both grow and shrink: a
-// scratch that once saw a large document keeps idx (4x len) + pool (len + 64) +
-// vals (16 x nidx) until release().
+// vary input sizes to exercise scratch growth and release
 
 #include "fuzz_corpus.hpp"
 

@@ -68,16 +68,35 @@ copy_fwd(u8 *dst, const u8 *src, usize n) noexcept
     src += 16;
     n -= 16;
   }
-  for ( usize i = 0; i < n; ++i ) dst[i] = src[i];
+  // load both ends before either store since the ranges can overlap
+  if ( n >= 8 ) {
+    const auto first = __load64(src);
+    const auto last = __load64(src + n - 8);
+    __store64(dst, first);
+    __store64(dst + n - 8, last);
+  } else if ( n >= 4 ) {
+    const auto first = __load32(src);
+    const auto last = __load32(src + n - 4);
+    __store32(dst, first);
+    __store32(dst + n - 4, last);
+  } else if ( n ) {
+    const u8 first = src[0], mid = src[n / 2], last = src[n - 1];
+    dst[0] = first;
+    dst[n / 2] = mid;
+    dst[n - 1] = last;
+  }
 }
 
 constexpr max_t
 unescape(u8 *pool, usize len, const u32 *idx, max_t n, max_t &k) noexcept
 {
   const usize open = idx[k];
-  usize dst = open + 1;
-  usize src = open + 1;
   max_t j = k + 1;
+  if ( j >= n ) [[unlikely]]
+    return fail(error::bad_string);
+  // the prefix before the first escape is already in place
+  usize src = idx[j];
+  usize dst = src;
   for ( ;; ) {
     if ( j >= n ) [[unlikely]]
       return fail(error::bad_string);
