@@ -95,8 +95,8 @@ def main():
         groups, key, series = OrderedDict(), "corpus", "impl"
         for r in rows:
             groups.setdefault(r["op"], []).append(r)
-        note = ("GB/s divides by the whole document, except serialize (emitted bytes) and "
-                "extract-lazy (bytes each contender actually reads — a scan rate, not a race).")
+        note = ("Throughput uses input bytes for DOM parsing and lookup, minified output bytes for serialization "
+                "and bytes scanned per implementation for lazy extraction.")
     else:
         groups, key, series = OrderedDict(), "op", "impl"
         for r in rows:

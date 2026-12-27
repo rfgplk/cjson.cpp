@@ -61,22 +61,18 @@ KINDS = {
     "parse": (
         "parse",
         "parse",
-        "GB/s divides by the whole document. parse+touch-root is stage 1 plus a root read, "
-        "not a materialized parse — its own group, not comparable to the rest.",
+        "Throughput uses input bytes. The parse+touch-root group measures stage 1 and one root access.",
     ),
     "write": (
         "write",
         "write/minify",
-        "GB/s divides by the INPUT document, including write/pretty, which emits more than "
-        "it reads. Compare these rows to each other, not to a corpus_vs serialize row.",
+        "Throughput uses input bytes for every operation, including write/pretty. The corpus driver uses minified output bytes.",
     ),
     "lazy": (
         "lazy extraction",
         "n1-head",
-        "cyc/op, not GB/s: on this bench the contenders read different numbers of bytes, so "
-        "GB/s is a per-contender SCAN RATE. Each x position is N fields resolved from ONE "
-        "document handle — head draws them from adjacent records at the front, spread from N "
-        "records strided across the document.",
+        "Each operation resolves N fields from one handle. Head reads adjacent records. Spread reads one field "
+        "per strided record. GB/s uses the byte count scanned by each implementation.",
     ),
 }
 
@@ -153,7 +149,7 @@ def main():
         corpus = args.headline or max(rows, key=lambda r: r["size"])["corpus"]
         path = draw_headline(
             rows, corpus, headline_op, args.out, args.mode, prefix=prefix, subtitle=subtitle_for(args.input),
-            suptitle_fmt="cjson vs the field — {op} of {corpus}.json  ({size})")
+            suptitle_fmt="cjson vs the field - {op} of {corpus}.json  ({size})")
         if not path:
             have = sorted({r["corpus"] for r in rows if r["op"] == headline_op})
             sys.exit(f"chart_vs: no '{headline_op}' rows for '{corpus}'. "
@@ -181,7 +177,7 @@ def main():
             continue
         written += draw(groups, key, series, m, args.out, f"{prefix}{by}-",
                         args.mode, note,
-                        title_fmt=f"cjson {name} benchmark — {{group}}   ({{metric}})")
+                        title_fmt=f"cjson {name} benchmark - {{group}}   ({{metric}})")
 
     for p in written:
         print(p)

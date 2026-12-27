@@ -91,7 +91,7 @@ def table(path, title, units, sections, labels, *, throughput=False):
         y += height
 
     head = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{y}" viewBox="0 0 {WIDTH} {y}" role="img">',
-            f'<title>{escape(title)} · {escape(units)}</title>',
+            f'<title>{escape(title)} - {escape(units)}</title>',
             '<desc>Bold cells mark the best recorded value in each column. Dashes indicate missing measurements.</desc>',
             STYLE]
     path.write_text("\n".join([*head, *svg, "</svg>", ""]))

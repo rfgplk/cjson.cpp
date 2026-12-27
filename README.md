@@ -6,7 +6,7 @@
 fields on demand, validate input, or build and serialize a response. Compile-time
 parsing turns a JSON literal into a tree you can query in a `static_assert`.
 
-[Quickstart](#quickstart) · [Benchmarks](#benchmarks) · [API](#api) · [Examples](#examples) · [Build](#building-and-integration)
+[Quickstart](#quickstart) - [Benchmarks](#benchmarks) - [API](#api) - [Examples](#examples) - [Build](#building-and-integration)
 
 <br clear="left">
 
@@ -76,44 +76,43 @@ lookups, numeric range checks and duplicate keys.
 
 <!-- bench:host -->
 
-**Intel Core i7-5960X  ·  CPU 2  ·  a221151**  ·  GCC 16.2.1  ·  Linux 7.3.11
+**Intel Core i7-5960X** - **GB/s and core cycles per document** - [Measurement method](#measurement-method)
 
 <!-- /bench:host -->
 
-The single-threaded [harness](benches/_bench_common.hpp) runs four warmups and
-reports the median of seven timed batches per cell. Every comparison uses
-`-O3 -march=native -fno-lto`. Elapsed time determines GB/s. Hardware counters
-measure core cycles and retired instructions in user space. This host was shared,
-so small timing differences can change between runs.
+The [harness](benches/_bench_common.hpp) reports the median of seven batches on one logical CPU. Throughput uses elapsed time. The hardware counters measure user-mode core cycles and retired instructions. Bold green cells mark the highest recorded throughput or the lowest counter value for each input.
 
-**Bold green cells** mark the best saved value in each column. The shading
-shows the ratio to that value. Lower cycles and instructions are better.
-Throughput uses the inverse ratio so higher GB/s is better.
+### DOM parsing - generated inputs
 
-### Nine libraries and two cjson parse paths
+The [snapshot script](scripts/snapshot.sh) starts one process per [input shape](benches/support/records.hpp). Each process [benchmarks](benches/vs/records_vs.cpp) two cjson entry points and nine other libraries on the same buffer. The **digits** array holds 30,000 single-digit integers. The **floats** array holds 1,024 subarrays of five floating-point literals each.
 
-The [generated inputs](benches/support/records.hpp) cover short objects,
-floating-point conversion, escapes, UTF-8 and long strings. The snapshot runs
-each input in a separate process and records its page faults. Within that
-process, every parser builds a schema-less DOM from the same bytes. `cjson`
-allocates a fresh index for each parse. `cjson reuse` borrows all three
-buffers. The last row, `cJSON`, is the separate C library.
+`cjson` allocates a fresh structural index, string pool and value arena per parse. `cjson reuse` retains all three in one scratch. The last column, `cJSON`, is the C library. Each row has its own throughput scale.
 
 <!-- bench:digits -->
 
-On 30,000 single-digit integers, cjson took **852,741** cycles per document
-with an owning result and **896,722** with scratch reuse. yyjson took 1,072,074
-and simdjson DOM took 1,378,755.
+On **digits**, `parse_reuse` processes **0.25 GB/s**, yyjson 0.22 and simdjson DOM 0.12. On **floats**, simdjson DOM processes **0.29 GB/s**, yyjson 0.18 and `parse_reuse` 0.09.
 
 <!-- /bench:digits -->
 
-[![Core cycles to parse each of nine generated documents](benches/charts/records-parse-cycles.svg)](benches/results/records_vs.bbench)
+<a href="benches/results/records_vs.bbench">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="benches/charts/records-parse.gbps.github.png">
+    <img alt="Full DOM parsing - input GB/s for nine generated inputs and eleven parser configurations" src="benches/charts/records-parse.gbps.png" width="100%">
+  </picture>
+</a>
 
 <details>
-<summary>Throughput and retired instructions for the generated inputs</summary>
+<summary>Core cycles, throughput ratios and retired instructions per document</summary>
 
-The saved tables round GB/s to two decimal places. A rate below 0.005 GB/s
-has no ratio shading because the saved value rounds to zero.
+<!-- bench:digit-cycles -->
+
+Parsing **30,000 single-digit integers** takes **852,741 core cycles** with `parse`, 896,722 with `parse_reuse`, 1,072,074 with yyjson and 1,378,755 with simdjson DOM.
+
+<!-- /bench:digit-cycles -->
+
+[![Core cycles to parse each of nine generated documents](benches/charts/records-parse-cycles.svg)](benches/results/records_vs.bbench)
+
+The throughput table uses the fastest recorded rate for each input as its reference. Rates below 0.005 GB/s round to zero in the snapshot and have no ratio shading.
 
 [![Input GB/s for nine generated documents](benches/charts/records-parse.svg)](benches/results/records_vs.bbench)
 
@@ -121,16 +120,27 @@ has no ratio shading because the saved value rounds to zero.
 
 </details>
 
-[Measurements](benches/results/records_vs.bbench) · [Build and counters](benches/results/records_vs.json) · [Driver](benches/vs/records_vs.cpp) · [Parser optimizations and A/B results](docs/PERFORMANCE.md)
+[Measurements](benches/results/records_vs.bbench) - [Build and counters](benches/results/records_vs.json) - [Parser optimizations and A/B results](docs/PERFORMANCE.md)
 
-### Parsing 22 documents
+### DOM parsing - index and tape
 
-The corpus driver groups flat indexes and tapes separately from owning node
-trees. Here `cjson` retains the index between parses and returns an owning
-document. `cjson reuse` also retains text and values. The simdjson DOM parser
-stays warm. yyjson allocates and frees its document on every iteration.
+The [corpus driver](benches/vs/corpus_vs.cpp) parses 22 documents in copy mode. For `cjson`, the driver retains the structural index allocation and destroys the owning document after each parse. `cjson reuse` also retains the string pool and value arena. The simdjson DOM parser persists across iterations. yyjson allocates and frees a document per iteration.
 
-Selected inputs in **GB/s**, followed by the full corpus in order of byte size.
+<!-- bench:index -->
+
+On **github_events**, `parse_reuse` reaches **2.10 GB/s**, simdjson DOM 2.00 and yyjson 1.42. On **twitter**, simdjson DOM reaches **2.19 GB/s**, `parse` 2.08 and `parse_reuse` 1.43.
+
+<!-- /bench:index -->
+
+<a href="benches/results/corpus_vs.bbench">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="benches/charts/op-parse_index.gbps.github.png">
+    <img alt="Input GB/s for cjson, cjson reuse, yyjson and simdjson DOM on 22 documents" src="benches/charts/op-parse_index.gbps.png" width="100%">
+  </picture>
+</a>
+
+<details>
+<summary>Input GB/s, core cycles and retired instructions per document</summary>
 
 <!-- bench:corpus -->
 
@@ -143,16 +153,6 @@ Selected inputs in **GB/s**, followed by the full corpus in order of byte size.
 | `large-file` | 1.16 | 1.16 | 0.90 | 1.39 |
 
 <!-- /bench:corpus -->
-
-<a href="benches/results/corpus_vs.bbench">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="benches/charts/op-parse_index.gbps.github.png">
-    <img alt="Input GB/s for cjson, cjson reuse, yyjson and simdjson DOM on 22 documents" src="benches/charts/op-parse_index.gbps.png" width="100%">
-  </picture>
-</a>
-
-<details>
-<summary>Core cycles per document and three individual comparisons</summary>
 
 [![Core cycles for index and tape parsers](benches/charts/parse-index-cycles.svg)](benches/results/corpus_vs.bbench)
 
@@ -180,10 +180,15 @@ Selected inputs in **GB/s**, followed by the full corpus in order of byte size.
 </details>
 
 <details>
-<summary>Owning trees with RapidJSON, Glaze generic, Boost.JSON and nlohmann/json</summary>
+<summary>DOM parsing - owning trees</summary>
 
-Glaze uses its schema-less `glz::generic` representation. This test includes
-building and destroying the tree.
+The timed loop builds and destroys one tree per iteration. Glaze uses `glz::generic` without a schema.
+
+<!-- bench:tree -->
+
+On **twitter**, RapidJSON parses **0.34 GB/s**, Glaze 0.29, Boost.JSON 0.18 and nlohmann/json 0.06.
+
+<!-- /bench:tree -->
 
 <a href="benches/results/corpus_vs.bbench">
   <picture>
@@ -197,11 +202,15 @@ building and destroying the tree.
 </details>
 
 <details>
-<summary>Parse and look up one field using a JSON Pointer</summary>
+<summary>DOM parsing - one JSON Pointer lookup</summary>
 
-These measurements include the entire DOM build and one lookup on each file
-with a configured pointer. The cjson row uses `parse_reuse`. The driver
-cross-checks the lookup result before timing each implementation.
+Each iteration builds the DOM and resolves one pointer. The [corpus manifest](benches/vs/corpus_vs.cpp) specifies a pointer for 15 of the 22 documents.
+
+<!-- bench:lookup -->
+
+Parsing **twitter** and resolving `/statuses/0/user/screen_name` yields **1.48 GB/s** with `parse_reuse` and 0.86 GB/s with yyjson.
+
+<!-- /bench:lookup -->
 
 <a href="benches/results/corpus_vs.bbench">
   <picture>
@@ -224,11 +233,15 @@ cross-checks the lookup result before timing each implementation.
 </details>
 
 <details>
-<summary>Serialize a prebuilt document</summary>
+<summary>Serialization - prebuilt DOM</summary>
 
-Throughput uses the length of cjson's minified output as the common byte count.
-`cjson reuse`, RapidJSON, Glaze and Boost.JSON reuse output storage.
-`cjson`, yyjson and nlohmann/json allocate output for each write.
+The driver uses the byte count of cjson's minified output for every serializer. `cjson reuse`, RapidJSON, Glaze and Boost.JSON retain their output buffers. `cjson`, yyjson and nlohmann/json allocate a buffer per call.
+
+<!-- bench:write -->
+
+On **twitter**, `write_into` emits **1.93 GB/s**, `write` 1.60 and `yyjson_write` 2.25.
+
+<!-- /bench:write -->
 
 <a href="benches/results/corpus_vs.bbench">
   <picture>
@@ -250,21 +263,17 @@ Throughput uses the length of cjson's minified output as the common byte count.
 
 </details>
 
-[Measurements](benches/results/corpus_vs.bbench) · [Build and counters](benches/results/corpus_vs.json) · [Corpus driver](benches/vs/corpus_vs.cpp)
+[Measurements](benches/results/corpus_vs.bbench) - [Build and counters](benches/results/corpus_vs.json) - [Corpus driver](benches/vs/corpus_vs.cpp)
 
 ### Lazy extraction
 
-The [Twitter fixture](benches/corpora/twitter.json) holds 100 records in
-631,659 bytes. Each operation opens one document and reads 1 to 64 numeric
-fields. The first layout reads up to four fields per record from the front.
-The second reads one field per record at intervals across the file. Some
-parsers can stop at the target, so the comparison uses cycles per document.
+Each iteration opens one handle on [twitter.json](benches/corpora/twitter.json) (631,659 bytes, 100 statuses) and reads **N** numeric fields, with N doubling from 1 to 64. **Head** reads up to four fields per status from the start of the array. **Spread** reads one field per status at a stride of `floor(100 / N)`.
+
+Both cjson paths index the input once. The pointer path restarts at the root for each field. The cursor advances through the array in document order. Glaze can terminate the scan at the last requested field.
 
 <!-- bench:lazy -->
 
-Glaze `lazy_json` took **1,591 cycles** to read the first field.
-For 64 fields spread across the document, a single cjson cursor took
-**1,619,239 cycles**. Resolving each pointer from the root took 18,790,429.
+Reading **the first status ID** takes **1,591 core cycles** with Glaze `lazy_json` and 984,267 with a cjson pointer. For **64 fields across 64 records**, cjson averages **1,619,239 core cycles** with a forward cursor and 18,790,429 with independent pointers.
 
 <!-- /bench:lazy -->
 
@@ -284,7 +293,7 @@ For 64 fields spread across the document, a single cjson cursor took
 
 </details>
 
-[Measurements](benches/results/lazy_vs.bbench) · [Build and counters](benches/results/lazy_vs.json) · [Lazy driver](benches/vs/lazy_vs.cpp) · [Reproduce the charts](#running-benchmarks)
+[Measurements](benches/results/lazy_vs.bbench) - [Build and counters](benches/results/lazy_vs.json) - [Lazy driver](benches/vs/lazy_vs.cpp) - [Reproduce the charts](#running-benchmarks)
 
 ## API
 
@@ -589,6 +598,18 @@ The Snowball test binaries use exit code `1` for a pass. The compile-time stress
 build raises the compiler's constant evaluation limits.
 
 ## Running benchmarks
+
+### Measurement method
+
+<!-- bench:build -->
+
+cjson `a221151` - GCC 16.2.1 - Linux 7.3.11 - logical CPU 2
+
+<!-- /bench:build -->
+
+The [comparison build](scripts/build_vs.py) uses `-O3 -march=native -fno-lto` for every library and driver. For each measurement, the [harness](benches/_bench_common.hpp) runs four warmup iterations followed by seven timed batches. It targets 4 MiB per batch, subject to the driver's repetition limits. Input generation, file I/O and lookup cross-checks run outside the timed loop.
+
+Each batch yields a rate from `CLOCK_MONOTONIC` and a per-document average for each hardware counter. The snapshot reports each metric's median independently. Kernel time and descheduling on the shared host affect elapsed time. The `perf stat` fault counts cover the entire process, including startup and warmup.
 
 ### Regenerate the charts and README
 

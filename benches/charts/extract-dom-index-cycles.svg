@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1248" height="408" viewBox="0 0 1248 408" role="img">
-<title>Parse and look up a field · index and tape · Core cycles per document · lower is better</title>
+<title>Parse and look up a field - index and tape - Core cycles per document - lower is better</title>
 <desc>Bold cells mark the best recorded value in each column. Dashes indicate missing measurements.</desc>
 <style>
 text {font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums}
@@ -13,8 +13,8 @@ text {font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sa
 }
 </style>
 <rect x="0" y="0" width="1248" height="88" class="layer"/>
-<text x="16" y="34" text-anchor="start" font-size="24" font-weight="400" class="text">Parse and look up a field · index and tape</text>
-<text x="16" y="64" text-anchor="start" font-size="17" font-weight="400" class="muted">Core cycles per document · lower is better</text>
+<text x="16" y="34" text-anchor="start" font-size="24" font-weight="400" class="text">Parse and look up a field - index and tape</text>
+<text x="16" y="64" text-anchor="start" font-size="17" font-weight="400" class="muted">Core cycles per document - lower is better</text>
 <text x="792" y="27" text-anchor="start" font-size="16" font-weight="400" class="muted">Relative to the lowest value in each column</text>
 <rect x="792" y="38" width="88" height="32" class="best"/>
 <text x="836" y="60" text-anchor="middle" font-size="16" font-weight="600" class="text">Best</text>
@@ -28,7 +28,7 @@ text {font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sa
 <text x="1188" y="60" text-anchor="middle" font-size="16" font-weight="400" class="text">&gt;2×</text>
 <rect x="0" y="88" width="1248" height="160" class="layer"/>
 <rect x="0" y="88" width="1248" height="1" class="rule"/>
-<text x="16" y="114" text-anchor="start" font-size="17" font-weight="600" class="accent">Input size · 65.1 kB to 723.6 kB</text>
+<text x="16" y="114" text-anchor="start" font-size="17" font-weight="600" class="accent">Input size - 65.1 kB to 723.6 kB</text>
 <rect x="0" y="128" width="1248" height="40" class="header"/>
 <text x="16" y="154" text-anchor="start" font-size="17" font-weight="600" class="text">Parser</text>
 <rect x="0" y="168" width="4" height="40" class="accent"/>
@@ -84,7 +84,7 @@ text {font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sa
 <rect x="1119" y="128" width="1" height="120" class="rule"/>
 <rect x="0" y="248" width="1248" height="160" class="layer"/>
 <rect x="0" y="248" width="1248" height="1" class="rule"/>
-<text x="16" y="274" text-anchor="start" font-size="17" font-weight="600" class="accent">Input size · 1.58 MB to 14.70 MB</text>
+<text x="16" y="274" text-anchor="start" font-size="17" font-weight="600" class="accent">Input size - 1.58 MB to 14.70 MB</text>
 <rect x="0" y="288" width="1248" height="40" class="header"/>
 <text x="16" y="314" text-anchor="start" font-size="17" font-weight="600" class="text">Parser</text>
 <rect x="0" y="328" width="4" height="40" class="accent"/>

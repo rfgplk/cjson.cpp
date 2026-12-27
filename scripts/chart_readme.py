@@ -9,12 +9,13 @@ import re
 from tempfile import TemporaryDirectory
 
 from _chart_table import table
-from _chartlib import GRID, INK, SUFFIX, SURFACE, colour_for, parse, plt, subtitle_for
+from _chartlib import GRID, INK, SUFFIX, SURFACE, colour_for, cpu_model, parse, plt, subtitle_for
 from matplotlib.patches import Rectangle
 from matplotlib.ticker import FixedLocator, FuncFormatter
 
 ROOT = Path(__file__).resolve().parents[1]
 WIDTH = 1000
+RECORD_COLORS = {"jsoncpp": "#269bb5", "parson": "#bb8060", "cJSON": "#8496ad"}
 LABELS = {
     "cjson": "cjson", "cjson-dom": "cjson reuse", "cjson-reuse": "cjson reuse",
     "simdjson-dom(warm)": "simdjson DOM", "simdjson-dom": "simdjson DOM",
@@ -24,12 +25,12 @@ LABELS = {
 }
 HEADLINES = {"github_events": "GitHub events", "1MB": "1 MB fixture", "large-file": "Large file"}
 CORPUS = {
-    "parse/index": "DOM parsing · index and tape",
-    "parse/tree": "DOM parsing · owning trees",
-    "extract-dom/index": "Parse and look up a field · index and tape",
-    "extract-dom/tree": "Parse and look up a field · owning trees",
-    "serialize/index": "Serialization · index and tape",
-    "serialize/tree": "Serialization · owning trees",
+    "parse/index": "DOM parsing - index and tape",
+    "parse/tree": "DOM parsing - owning trees",
+    "extract-dom/index": "Parse and look up a field - index and tape",
+    "extract-dom/tree": "Parse and look up a field - owning trees",
+    "serialize/index": "Serialization - index and tape",
+    "serialize/tree": "Serialization - owning trees",
 }
 LAZY = {
     "cjson-ondemand": ("cjson pointer", "cjson", "o"),
@@ -105,27 +106,101 @@ class Chart:
         plt.close(self.fig)
 
 
+def parser_columns(fig, parsers, values, x, baseline, pitch, height, limit, metric="gbps"):
+    best = (max if metric == "gbps" else min)(values.values())
+    for i, impl in enumerate(parsers):
+        cx = x + (i + .5) * pitch
+        value = values[impl]
+        h = height * value / limit if limit else 0
+        color = RECORD_COLORS.get(impl) or colour_for(impl, fig.mode, parsers)
+        fig.box(cx - pitch * .44, baseline - h, pitch * .88, h, color)
+        if value == best:
+            shade = "#aceebb" if fig.mode == "light" else "#125239"
+            fig.box(cx - pitch * .48, baseline + 5, pitch * .96, 24, shade)
+        label = (f"{value:.2f}" if value else "<0.005") if metric == "gbps" else compact(value)
+        fig.text(cx, baseline + 17, label, 15, align="center", bold=value == best)
+
+
+def parser_legend(fig, parsers):
+    for i, impl in enumerate(parsers):
+        x = 68 + i * 230
+        fig.box(x, 101, 22, 16, colour_for(impl, fig.mode, parsers))
+        fig.text(x + 32, 109, LABELS[impl], 17, bold=True)
+
+
 def headline(mode, dest, host, name, rows):
     entries = [r for r in rows if r["corpus"] == name and r["op"] == "parse/index"]
-    entries.sort(key=lambda r: -r["gbps"])
-    fig = Chart(mode, 145 + 46 * len(entries), HEADLINES[name] + "   /   DOM parsing",
-                f"{entries[0]['size']:,} input bytes  ·  user-space cycles and instructions", host)
-    fig.text(24, 108, "Parser", bold=True)
-    for i, row in enumerate(entries):
-        y = 150 + 46 * i
-        fig.text(24, y, LABELS.get(row["impl"], row["impl"]), 16, bold=True)
-        if i:
-            fig.rule(y - 23)
-    for col, (metric, label) in enumerate([("gbps", "GB/s  ↑"), ("cyc", "Cycles  ↓"), ("ins", "Instructions  ↓")]):
-        x = 209 + col * 260
-        fig.text(x, 108, label, bold=True)
-        limit = max(r[metric] for r in entries)
-        for i, row in enumerate(entries):
-            value = row[metric]
-            y = 150 + 46 * i
-            fig.bar(x, y, 150, value, limit, colour_for(row["impl"], mode, []), 17)
-            fig.text(x + 238, y, f"{value:.2f}" if metric == "gbps" else compact(value), 16, align="right")
+    parsers = [r["impl"] for r in entries]
+    fig = Chart(mode, 364, HEADLINES[name] + " - DOM parsing",
+                f"{entries[0]['size']:,} input bytes - user-space cycles and instructions", host)
+    parser_legend(fig, parsers)
+    for i, (metric, label) in enumerate([("gbps", "GB/s  ↑"), ("cyc", "Cycles  ↓"), ("ins", "Instructions  ↓")]):
+        x = 44 + i * 320
+        values = {r["impl"]: r[metric] for r in entries}
+        fig.text(x + 136, 158, label, 17, bold=True, align="center")
+        fig.box(x, 311, 272, 1, GRID[mode])
+        parser_columns(fig, parsers, values, x, 311, 68, 128, max(values.values()), metric)
     fig.save(dest, f"headline-{name}-parse_index")
+
+
+def dom_chart(mode, dest, host, op, rows):
+    entries = [r for r in rows if r["op"] == op]
+    data = columns(entries, "corpus", "gbps")
+    sizes = {r["corpus"]: r["size"] for r in entries}
+    names = sorted(data, key=sizes.get)
+    parsers = list(data[names[0]])
+    # keep the bar labels horizontal and distribute the inputs evenly
+    strips = math.ceil(len(names) / 5)
+    count, extra = divmod(len(names), strips)
+    peak = max(r["gbps"] for r in entries) or 1
+    scale = 10 ** math.floor(math.log10(peak / 3))
+    tick = next(n * scale for n in (1, 2, 2.5, 5, 10) if 3 * n * scale >= peak)
+    fig = Chart(mode, 140 + 195 * strips, CORPUS[op],
+                "Input GB/s - higher is better - best rate highlighted", host)
+    parser_legend(fig, parsers)
+    offset = 0
+    for i in range(strips):
+        length = count + (i < extra)
+        width = 930 / length
+        top = 135 + i * 195
+        baseline = top + 152
+        for n in range(4):
+            y = baseline - n * 32
+            fig.box(50, y, 930, 1, GRID[mode], .65 if n else 1)
+            fig.text(40, y, f"{n * tick:g}", 13, color=fig.muted, align="right")
+        for j, name in enumerate(names[offset:offset + length]):
+            cx = 50 + (j + .5) * width
+            fig.text(cx, top + 14, name, 16, align="center", bold=True)
+            fig.text(cx, top + 35, size_label(sizes[name]), 14, color=fig.muted, align="center")
+            parser_columns(fig, parsers, data[name], cx - 84, baseline, 42, 96, 3 * tick)
+        offset += length
+    fig.save(dest, "op-" + op.replace("/", "_") + ".gbps")
+
+
+def records_chart(mode, dest, host, rows):
+    data = columns(rows, "corpus", "gbps")
+    parsers = list(data[SHAPES[0]])
+    sizes = {r["corpus"]: r["size"] for r in rows}
+    fig = Chart(mode, 158 + 98 * len(SHAPES), "Generated documents - Full DOM parsing",
+                "Input GB/s - higher is better - each row has its own scale", host)
+    left = 108
+    pitch = (990 - left) / len(parsers)
+    split = {"cjson-reuse": "cjson\nreuse", "simdjson-dom": "simdjson\nDOM",
+             "glaze": "Glaze\ngeneric", "nlohmann": "nlohmann/\njson"}
+    fig.text(24, 114, "Input", 15, bold=True)
+    for j, impl in enumerate(parsers):
+        cx = left + pitch * (j + .5)
+        if j % 2:
+            fig.box(cx - pitch / 2, 84, pitch, fig.height - 96, GRID[mode], .16)
+        fig.text(cx, 114, split.get(impl, LABELS.get(impl, impl)), 13.5, align="center")
+    fig.rule(143)
+    for i, name in enumerate(SHAPES):
+        top = 147 + i * 98
+        fig.text(24, top + 34, name, 16, bold=True)
+        fig.text(24, top + 56, size_label(sizes[name]), 14, color=fig.muted)
+        fig.box(left, top + 61, 990 - left, 1, GRID[mode])
+        parser_columns(fig, parsers, data[name], left, top + 61, pitch, 54, max(data[name].values()))
+    fig.save(dest, "records-parse.gbps")
 
 
 def corpus_chart(mode, dest, host, op, rows):
@@ -136,7 +211,7 @@ def corpus_chart(mode, dest, host, op, rows):
     limit = max(values.values())
     unit = "Minified output" if op.startswith("serialize/") else "Input"
     fig = Chart(mode, 141 + 30 * len(sizes), CORPUS[op],
-                f"{unit} GB/s  ·  higher is better  ·  shared scale", host)
+                f"{unit} GB/s - higher is better - shared scale", host)
     fig.text(24, 108, "Document", bold=True)
     fig.text(264, 108, "Size", bold=True, align="right")
     step = 700 / len(series)
@@ -159,8 +234,8 @@ def corpus_chart(mode, dest, host, op, rows):
 
 
 def lazy_chart(mode, dest, host, rows):
-    fig = Chart(mode, 548, "Twitter   /   Field extraction",
-                "Cycles per document  ·  logarithmic scale  ·  lower is better", host)
+    fig = Chart(mode, 548, "Twitter - Field extraction",
+                "Cycles per document - logarithmic scale - lower is better", host)
     limits = [10 ** fn(math.log10(select(r["cyc"] for r in rows)))
               for fn, select in [(math.floor, min), (math.ceil, max)]]
     for i, (layout, title) in enumerate([("head", "Adjacent records"), ("spread", "Spread across the document")]):
@@ -195,24 +270,24 @@ def columns(rows, key, metric):
 
 def heatmaps(dest, corpus, lazy, records):
     for metric, suffix, units in [
-        ("cyc", "-cycles", "Core cycles per document · lower is better"),
-        ("ins", "-instructions", "Instructions per document · lower is better"),
-        ("gbps", "", "Input GB/s · higher is better"),
+        ("cyc", "-cycles", "Core cycles per document - lower is better"),
+        ("ins", "-instructions", "Instructions per document - lower is better"),
+        ("gbps", "", "Input GB/s - higher is better"),
     ]:
         data = columns(records, "corpus", metric)
         group = [(name, data[name]) for name in SHAPES]
-        table(dest / f"records-parse{suffix}.svg", "Generated documents · Full DOM parsing",
+        table(dest / f"records-parse{suffix}.svg", "Generated documents - Full DOM parsing",
               units, [("Input shape", group)], LABELS, throughput=metric == "gbps")
 
-    cycles = "Core cycles per document · lower is better"
+    cycles = "Core cycles per document - lower is better"
     queries = columns(lazy, "op", "cyc")
     groups = []
     for layout, title in [("head", "Adjacent records"), ("spread", "Spread across the document")]:
         group = [(str(n), queries[f"n{n}-{layout}"]) for n in (1, 2, 4, 8, 16, 32, 64)]
-        groups.append((title + " · fields requested", group))
-    table(dest / "lazy-twitter-cycles.svg", "Twitter · Field extraction", cycles, groups, LABELS)
+        groups.append((title + " - fields requested", group))
+    table(dest / "lazy-twitter-cycles.svg", "Twitter - Field extraction", cycles, groups, LABELS)
 
-    for op, title in {**CORPUS, "extract-lazy": "On-demand lookup · One field"}.items():
+    for op, title in {**CORPUS, "extract-lazy": "On-demand lookup - One field"}.items():
         entries = [r for r in corpus if r["op"] == op]
         sizes = {r["corpus"]: r["size"] for r in entries}
         data = columns(entries, "corpus", "cyc")
@@ -223,12 +298,12 @@ def heatmaps(dest, corpus, lazy, records):
         groups = []
         for i in range(0, len(names), step):
             batch = names[i:i + step]
-            heading = f"Input size · {size_label(sizes[batch[0]])} to {size_label(sizes[batch[-1]])}"
+            heading = f"Input size - {size_label(sizes[batch[0]])} to {size_label(sizes[batch[-1]])}"
             groups.append((heading, [(name, data[name]) for name in batch]))
         table(dest / (op.replace("/", "-") + "-cycles.svg"), title, cycles, groups, LABELS)
 
 
-def update_summary(readme, host, meta, corpus, lazy, records):
+def update_summary(readme, meta, corpus, lazy, records):
     def replace(name, value):
         nonlocal readme
         start, end = f"<!-- bench:{name} -->", f"<!-- /bench:{name} -->"
@@ -237,14 +312,32 @@ def update_summary(readme, host, meta, corpus, lazy, records):
         old = readme.split(start)[1].split(end)[0]
         readme = readme.replace(start + old + end, f"{start}\n\n{value}\n\n{end}")
 
-    replace("host", f"**{host}**  ·  GCC {meta['compilers']['g++']}  ·  Linux {meta['kernel'].split('-')[0]}")
-    data = columns(records, "corpus", "cyc")
-    digits = data["digits"]
-    replace("digits", f"On 30,000 single-digit integers, cjson took **{digits['cjson']:,.0f}** cycles per document\n"
-            f"with an owning result and **{digits['cjson-reuse']:,.0f}** with scratch reuse. "
-            f"yyjson took {digits['yyjson']:,.0f}\n"
-            f"and simdjson DOM took {digits['simdjson-dom']:,.0f}.")
-    data = columns([r for r in corpus if r["op"] == "parse/index"], "corpus", "gbps")
+    replace("host", f"**{cpu_model(meta)}** - **GB/s and core cycles per document** - [Measurement method](#measurement-method)")
+    replace("build", f"cjson `{meta['revision'][:7]}` - GCC {meta['compilers']['g++']} - "
+            f"Linux {meta['kernel'].split('-')[0]} - logical CPU {meta['logical_cpu']}")
+    rates = columns(records, "corpus", "gbps")
+    digits, floats = rates["digits"], rates["floats"]
+    replace("digits",
+            f"On **digits**, `parse_reuse` processes **{digits['cjson-reuse']:.2f} GB/s**, "
+            f"yyjson {digits['yyjson']:.2f} and simdjson DOM {digits['simdjson-dom']:.2f}. "
+            f"On **floats**, simdjson DOM processes **{floats['simdjson-dom']:.2f} GB/s**, "
+            f"yyjson {floats['yyjson']:.2f} and `parse_reuse` {floats['cjson-reuse']:.2f}.")
+    cycles = columns(records, "corpus", "cyc")["digits"]
+    replace("digit-cycles",
+            f"Parsing **30,000 single-digit integers** takes **{cycles['cjson']:,.0f} core cycles** with `parse`, "
+            f"{cycles['cjson-reuse']:,.0f} with `parse_reuse`, {cycles['yyjson']:,.0f} with yyjson "
+            f"and {cycles['simdjson-dom']:,.0f} with simdjson DOM.")
+
+    def corpus_rates(op):
+        return columns([r for r in corpus if r["op"] == op], "corpus", "gbps")
+
+    data = corpus_rates("parse/index")
+    events, twitter = data["github_events"], data["twitter"]
+    replace("index",
+            f"On **github_events**, `parse_reuse` reaches **{events['cjson-reuse']:.2f} GB/s**, "
+            f"simdjson DOM {events['simdjson-dom(warm)']:.2f} and yyjson {events['yyjson']:.2f}. "
+            f"On **twitter**, simdjson DOM reaches **{twitter['simdjson-dom(warm)']:.2f} GB/s**, "
+            f"`parse` {twitter['cjson']:.2f} and `parse_reuse` {twitter['cjson-reuse']:.2f}.")
     names = ["github_events", "twitter", "1MB", "canada", "large-file"]
     rows = ["| Input | cjson | cjson reuse | yyjson | simdjson DOM |", "| --- | ---: | ---: | ---: | ---: |"]
     for name in names:
@@ -252,12 +345,26 @@ def update_summary(readme, host, meta, corpus, lazy, records):
         cells = [f"{values[impl]:.2f}" for impl in ("cjson", "cjson-reuse", "yyjson", "simdjson-dom(warm)")]
         rows.append(f"| `{name}` | " + " | ".join(cells) + " |")
     replace("corpus", "\n".join(rows))
+    tree = corpus_rates("parse/tree")["twitter"]
+    replace("tree",
+            f"On **twitter**, RapidJSON parses **{tree['rapidjson']:.2f} GB/s**, "
+            f"Glaze {tree['glz::generic']:.2f}, Boost.JSON {tree['boost.json']:.2f} and nlohmann/json {tree['nlohmann']:.2f}.")
+    lookup = corpus_rates("extract-dom/index")["twitter"]
+    replace("lookup",
+            f"Parsing **twitter** and resolving `/statuses/0/user/screen_name` yields "
+            f"**{lookup['cjson-dom']:.2f} GB/s** with `parse_reuse` and {lookup['yyjson']:.2f} GB/s with yyjson.")
+    output = corpus_rates("serialize/index")["twitter"]
+    replace("write",
+            f"On **twitter**, `write_into` emits **{output['cjson-reuse']:.2f} GB/s**, "
+            f"`write` {output['cjson']:.2f} and `yyjson_write` {output['yyjson']:.2f}.")
+
     data = columns(lazy, "op", "cyc")
     first, spread = data["n1-head"], data["n64-spread"]
-    replace("lazy", f"Glaze `lazy_json` took **{first['glaze-lazyjson']:,.0f} cycles** to read the first field.\n"
-            f"For 64 fields spread across the document, a single cjson cursor took\n"
-            f"**{spread['cjson-cursor']:,.0f} cycles**. Resolving each pointer from the root took "
-            f"{spread['cjson-ondemand']:,.0f}.")
+    replace("lazy",
+            f"Reading **the first status ID** takes **{first['glaze-lazyjson']:,.0f} core cycles** with Glaze `lazy_json` "
+            f"and {first['cjson-ondemand']:,.0f} with a cjson pointer. "
+            f"For **64 fields across 64 records**, cjson averages **{spread['cjson-cursor']:,.0f} core cycles** "
+            f"with a forward cursor and {spread['cjson-ondemand']:,.0f} with independent pointers.")
     return readme
 
 
@@ -279,13 +386,17 @@ def render(dest, readme):
     if len(records) != len(SHAPES) * 11 or len(lazy) != 14 * len(LAZY):
         raise ValueError("expected all generated inputs and both field layouts")
     host = subtitle_for(results / "corpus_vs.bbench")
-    updated = update_summary(readme, host, meta, corpus, lazy, records)
+    updated = update_summary(readme, meta, corpus, lazy, records)
     heatmaps(dest, corpus, lazy, records)
     for mode in ("light", "github"):
         for name in HEADLINES:
             headline(mode, dest, host, name, corpus)
+        records_chart(mode, dest, host, records)
         for op in CORPUS:
-            corpus_chart(mode, dest, host, op, corpus)
+            if op.startswith("parse/"):
+                dom_chart(mode, dest, host, op, corpus)
+            else:
+                corpus_chart(mode, dest, host, op, corpus)
         lazy_chart(mode, dest, host, lazy)
     return updated
 

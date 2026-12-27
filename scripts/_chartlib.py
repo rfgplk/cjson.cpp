@@ -52,11 +52,11 @@ GLUED = re.compile(r"^(.*?[A-Za-z_.])([0-9]+\.[0-9]+)$")
 
 METRICS = OrderedDict(
     [
-        ("gbps", ("GB/s", "throughput (GB/s) — higher is better", False)),
-        ("cyc", ("cyc/op", "cycles per op — lower is better", True)),
-        ("ins", ("ins/op", "instructions per op — lower is better", True)),
-        ("ipc", ("IPC", "instructions per cycle — higher is better", False)),
-        ("bmiss", ("bmiss%", "branch misprediction rate (%) — lower is better", True)),
+        ("gbps", ("GB/s", "throughput (GB/s) - higher is better", False)),
+        ("cyc", ("cyc/op", "cycles per op - lower is better", True)),
+        ("ins", ("ins/op", "instructions per op - lower is better", True)),
+        ("ipc", ("IPC", "instructions per cycle - higher is better", False)),
+        ("bmiss", ("bmiss%", "branch misprediction rate (%) - lower is better", True)),
     ]
 )
 
@@ -284,7 +284,7 @@ def fmt_size(n):
 # per-segment grouped bars
 
 def draw(groups, key_name, series_name, metric, outdir, prefix, mode, note,
-         title_fmt="cjson corpus benchmark — {group}   ({metric})"):
+         title_fmt="cjson corpus benchmark - {group}   ({metric})"):
     label, ylabel, _lower_better = METRICS[metric]
     primary, secondary = INK[mode]
     written = []
@@ -356,6 +356,11 @@ def draw(groups, key_name, series_name, metric, outdir, prefix, mode, note,
 # %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 # the headline figure
 
+def cpu_model(data):
+    model = data.get("cpu", "").split(" @")[0].replace("(R)", "").replace("(TM)", "")
+    return model.removesuffix(" CPU")
+
+
 def subtitle_for(path):
     """read host information only from the metadata paired with this table."""
     table = Path(path)
@@ -363,20 +368,19 @@ def subtitle_for(path):
     if table.suffix != ".bbench" or not sidecar.is_file():
         return ""
     data = json.loads(sidecar.read_text())
-    cpu = data.get("cpu", "").split(" @")[0].replace("(R)", "").replace("(TM)", "")
-    info = [cpu.removesuffix(" CPU")]
+    info = [cpu_model(data)]
     if "logical_cpu" in data:
         info.append(f"CPU {data['logical_cpu']}")
     if "revision" in data:
         info.append(data["revision"][:7])
-    return "  ·  ".join(s for s in info if s)
+    return " - ".join(s for s in info if s)
 
 
 FOOTNOTE = "Throughput uses elapsed time. Cycle and instruction counters measure user space."
 
 
 def draw_headline(rows, corpus, op, outdir, mode, prefix="",
-                  suptitle_fmt="cjson vs the field — {op} of {corpus}.json  ({size})",
+                  suptitle_fmt="cjson vs the field - {op} of {corpus}.json  ({size})",
                   subtitle="", footnote=FOOTNOTE):
     """Three panels side by side on one PNG: GB/s, cyc/op, ins/op for one corpus.
 
@@ -461,7 +465,7 @@ def draw_headline(rows, corpus, op, outdir, mode, prefix="",
     # one — the tree band is glz::generic, rapidjson, boost.json and nlohmann against each
     # other. Both call sites use this same lead-in, so strip it rather than thread a flag.
     if not any(is_cjson(r["impl"]) for r in sel):
-        title = title.replace("cjson vs the field — ", "")
+        title = title.replace("cjson vs the field - ", "")
     fig.suptitle(title, fontsize=13.5, color=primary, y=1.0 - 0.32 / fig_h)
     fig.text(0.5, 1.0 - 0.60 / fig_h, subtitle, fontsize=8, color=secondary,
              ha="center", va="top", linespacing=1.6)
