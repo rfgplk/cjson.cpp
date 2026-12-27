@@ -1,0 +1,78 @@
+### uarch_probe 64kb  (57683 B)
+   size(B)   op                            impl                            GB/s          cyc/op          ins/op         IPC      bmiss%
+---------------------------------------------------------------------------------------------------------------------------------------
+     57683   parse/reuse                   cjson/baseline                1.399       161697.88       284698.42       1.761      0.4268
+     57683   parse/reuse                   cjson/current                 1.448       155932.94       268304.43       1.721      0.3782
+### uarch_probe twitter  (631659 B)
+   size(B)   op                            impl                            GB/s          cyc/op          ins/op         IPC      bmiss%
+---------------------------------------------------------------------------------------------------------------------------------------
+    631659   parse/reuse                   cjson/baseline                1.571      1582576.69      3413692.31       2.157      2.8134
+    631659   parse/reuse                   cjson/current                 1.842      1348533.19      3236351.25       2.400      2.2603
+### uarch_probe 1MB  (1026294 B)
+   size(B)   op                            impl                            GB/s          cyc/op          ins/op         IPC      bmiss%
+---------------------------------------------------------------------------------------------------------------------------------------
+   1026294   parse/reuse                   cjson/baseline                2.302      1764357.66      4729731.34       2.681      1.6703
+   1026294   parse/reuse                   cjson/current                 2.356      1717842.31      4452887.34       2.592      1.8584
+### uarch_probe 5MB  (5131466 B)
+   size(B)   op                            impl                            GB/s          cyc/op          ins/op         IPC      bmiss%
+---------------------------------------------------------------------------------------------------------------------------------------
+   5131466   parse/reuse                   cjson/baseline                1.902     10634053.00     23648668.88       2.224      1.6964
+   5131466   parse/reuse                   cjson/current                 2.205      9182024.09     22264431.47       2.425      1.8477
+### uarch_probe twitter  (631659 B)
+   size(B)   op                            impl                            GB/s          cyc/op          ins/op         IPC      bmiss%
+---------------------------------------------------------------------------------------------------------------------------------------
+    631659   uarch/validate-fsm            cjson/baseline                4.233       581723.06      1118112.03       1.922      2.6616
+    631659   uarch/validate-fsm            cjson/current                 6.297       395407.66      1027637.97       2.599      0.9221
+    631659   uarch/s1                      cjson/baseline                3.881       636885.91      1609450.19       2.527      4.2169
+    631659   uarch/s1                      cjson/current                 4.016       621150.53      1566955.22       2.523      3.7445
+    631659   uarch/copy+build              cjson/baseline                3.249       764300.00      1734554.31       2.269      1.2917
+    631659   uarch/copy+build              cjson/current                 3.493       703335.44      1620863.28       2.305      0.7893
+### build_bench digits  (60001 B)
+   size(B)   op                            impl                            GB/s          cyc/op          ins/op         IPC      bmiss%
+---------------------------------------------------------------------------------------------------------------------------------------
+     60001   validate/indexes              cjson/baseline                0.187      1275037.62      2700088.87       2.118      0.5309
+     60001   validate/indexes              cjson/current                 0.204      1167299.55      2340120.84       2.005      0.7835
+     60001   build/copy                    cjson/baseline               24.829         8293.26           48.41       0.006      0.1106
+     60001   build/copy                    cjson/current                24.548         8331.52           48.41       0.006      0.1106
+     60001   build/copy+dom                cjson/baseline                0.115      2077898.77      4980115.93       2.397      0.0004
+     60001   build/copy+dom                cjson/current                 0.358       665714.48      1530190.61       2.299      0.0010
+     60001   build/copy+raw                cjson/baseline                0.133      1797938.10      3795187.86       2.111      0.4094
+     60001   build/copy+raw                cjson/current                 0.187      1273057.45      2700193.75       2.121      0.6684
+### parse_vs twitter  (631659 B)
+   size(B)   op                            impl                            GB/s          cyc/op          ins/op         IPC      bmiss%
+---------------------------------------------------------------------------------------------------------------------------------------
+    631659   parse                         cjson/baseline                1.024      2208093.97      3428472.09       1.553      3.3005
+    631659   parse                         cjson/current                 1.132      1947358.56      3212310.97       1.650      2.7942
+    631659   parse                         cjson-reuse/baseline          1.018      2216759.91      3428034.94       1.546      3.2866
+    631659   parse                         cjson-reuse/current           1.204      1963336.38      3211852.81       1.636      2.7870
+    631659   parse                         yyjson/baseline               0.616      2564040.53      2673392.25       1.043      1.8437
+    631659   parse                         yyjson/current                0.614      2564408.66      2673392.25       1.042      1.8293
+    631659   parse                         simdjson-dom/baseline         1.370      1645122.03      2623092.16       1.594      2.6660
+    631659   parse                         simdjson-dom/current          1.338      1657310.75      2623092.16       1.583      2.7514
+    631659   parse+touch-root              simdjson-ondemand/baseline    3.173       770864.16      1301845.19       1.689      5.8208
+    631659   parse+touch-root              simdjson-ondemand/current     3.063       775236.59      1301845.16       1.679      5.9063
+### records_vs digits  (60001 B)
+   size(B)   op                            impl                            GB/s          cyc/op          ins/op         IPC      bmiss%
+---------------------------------------------------------------------------------------------------------------------------------------
+     60001   parse                         cjson/baseline                0.084      2515208.13      5358882.59       2.131      0.0032
+     60001   parse                         cjson/current                 0.250       888032.30      1936599.87       2.181      0.0062
+     60001   parse                         cjson-reuse/baseline          0.089      2563415.88      5358336.52       2.090      0.0035
+     60001   parse                         cjson-reuse/current           0.250       894265.10      1936028.88       2.165      0.0046
+     60001   parse                         yyjson/baseline               0.220      1029791.39      1696611.68       1.648      0.0116
+     60001   parse                         yyjson/current                0.222       992809.94      1696611.68       1.709      0.0116
+     60001   parse                         simdjson-dom/baseline         0.159      1393173.54      2804418.54       2.013      0.1792
+     60001   parse                         simdjson-dom/current          0.161      1358946.36      2804418.51       2.064      0.1228
+     60001   parse                         glaze/baseline                0.050      4344238.09      7559184.78       1.740      0.0066
+     60001   parse                         glaze/current                 0.052      4276861.33      7559184.57       1.767      0.0070
+     60001   parse                         rapidjson/baseline            0.062      3438691.90      6401113.52       1.861      0.3039
+     60001   parse                         rapidjson/current             0.061      3649559.93      6401113.62       1.754      0.2904
+     60001   parse                         boost.json/baseline           0.034      3463510.01      5239973.62       1.513      0.2750
+     60001   parse                         boost.json/current            0.036      3591099.77      5239973.70       1.459      0.2757
+     60001   parse                         nlohmann/baseline             0.022      9281788.42     14735589.88       1.588      0.0905
+     60001   parse                         nlohmann/current              0.024      9186999.41     14735590.04       1.604      0.0908
+     60001   parse                         jsoncpp/baseline              0.007     31841882.67     38852386.10       1.220      0.6168
+     60001   parse                         jsoncpp/current               0.007     32559225.35     38854679.77       1.193      0.6322
+     60001   parse                         parson/baseline               0.014     15210030.57     22828727.46       1.501      0.1678
+     60001   parse                         parson/current                0.013     15843097.91     22829125.41       1.441      0.1687
+     60001   parse                         cJSON/baseline                0.009     23036043.20     31599773.23       1.372      0.2827
+     60001   parse                         cJSON/current                 0.010     22517455.48     31636129.12       1.405      0.3139

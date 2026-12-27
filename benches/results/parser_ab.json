@@ -1,0 +1,778 @@
+{
+  "baseline": "100c585d28f9d89aa92fee5a34c94d9bbe8a471e",
+  "current": "4fd3e88213afc5de0cf1b151a308ec1d7a7e3b2c",
+  "cpu": "Intel Core i7-5960X",
+  "logical_cpu": 2,
+  "kernel": "7.3.11-300.fc45.x86_64",
+  "gcc": "16.2.1",
+  "rounds": 7,
+  "flags": {
+    "native": "duckfiles/benches.duck",
+    "comparison": "scripts/build_vs.py"
+  },
+  "comparison_commits": {
+    "boostjson": "64db9b700d5030f39c4f0cc466c14745c48b990c",
+    "cJSON": "c859b25da02955fef659d658b8f324b5cde87be3",
+    "glaze": "94d3ed55493e2328fd0a08a526b38e07adae3fed",
+    "jsoncpp": "89e2973c754a9c02a49974d839779b151e95afd6",
+    "nlohmann": "55f93686c01528224f448c19128836e7df245f72",
+    "parson": "ec53fb6528b45811df9db0db22cab96a94a96a11",
+    "rapidjson": "297637bc0a0f00dc504dbc1a47ebdaa577f8ae19",
+    "simdjson": "ebe5e1bf3c06f3ab3fdf352d70f541fb820aa7a0",
+    "yyjson": "9365ddc7061033df656578bf86040048b5b5531a"
+  },
+  "bbench": {
+    "uarch_probe": [
+      {
+        "section": "64kb",
+        "op": "parse/reuse",
+        "impl": "cjson",
+        "N": 57683,
+        "baseline": {
+          "cyc/op": 161697.875,
+          "IPC": 1.760682,
+          "bmiss%": 0.42682,
+          "ins/op": 284698.416667,
+          "GB/s": 1.399348
+        },
+        "current": {
+          "cyc/op": 155932.944444,
+          "IPC": 1.72064,
+          "bmiss%": 0.378152,
+          "ins/op": 268304.430556,
+          "GB/s": 1.448105
+        }
+      },
+      {
+        "section": "twitter",
+        "op": "parse/reuse",
+        "impl": "cjson",
+        "N": 631659,
+        "baseline": {
+          "cyc/op": 1582576.6875,
+          "IPC": 2.157047,
+          "bmiss%": 2.813437,
+          "ins/op": 3413692.3125,
+          "GB/s": 1.570777
+        },
+        "current": {
+          "cyc/op": 1348533.1875,
+          "IPC": 2.399905,
+          "bmiss%": 2.260286,
+          "ins/op": 3236351.25,
+          "GB/s": 1.841524
+        }
+      },
+      {
+        "section": "1MB",
+        "op": "parse/reuse",
+        "impl": "cjson",
+        "N": 1026294,
+        "baseline": {
+          "cyc/op": 1764357.65625,
+          "IPC": 2.68071,
+          "bmiss%": 1.670312,
+          "ins/op": 4729731.34375,
+          "GB/s": 2.302441
+        },
+        "current": {
+          "cyc/op": 1717842.3125,
+          "IPC": 2.59214,
+          "bmiss%": 1.858426,
+          "ins/op": 4452887.34375,
+          "GB/s": 2.355655
+        }
+      },
+      {
+        "section": "5MB",
+        "op": "parse/reuse",
+        "impl": "cjson",
+        "N": 5131466,
+        "baseline": {
+          "cyc/op": 10634053.0,
+          "IPC": 2.223862,
+          "bmiss%": 1.696431,
+          "ins/op": 23648668.875,
+          "GB/s": 1.901563
+        },
+        "current": {
+          "cyc/op": 9182024.09375,
+          "IPC": 2.424785,
+          "bmiss%": 1.847746,
+          "ins/op": 22264431.46875,
+          "GB/s": 2.205224
+        }
+      },
+      {
+        "section": "twitter",
+        "op": "uarch/validate-fsm",
+        "impl": "cjson",
+        "N": 631659,
+        "baseline": {
+          "cyc/op": 581723.0625,
+          "IPC": 1.922069,
+          "bmiss%": 2.661598,
+          "ins/op": 1118112.03125,
+          "GB/s": 4.233337
+        },
+        "current": {
+          "cyc/op": 395407.65625,
+          "IPC": 2.598933,
+          "bmiss%": 0.922052,
+          "ins/op": 1027637.96875,
+          "GB/s": 6.297255
+        }
+      },
+      {
+        "section": "twitter",
+        "op": "uarch/s1",
+        "impl": "cjson",
+        "N": 631659,
+        "baseline": {
+          "cyc/op": 636885.90625,
+          "IPC": 2.527062,
+          "bmiss%": 4.216945,
+          "ins/op": 1609450.1875,
+          "GB/s": 3.881337
+        },
+        "current": {
+          "cyc/op": 621150.53125,
+          "IPC": 2.522666,
+          "bmiss%": 3.744504,
+          "ins/op": 1566955.21875,
+          "GB/s": 4.015779
+        }
+      },
+      {
+        "section": "twitter",
+        "op": "uarch/copy+build",
+        "impl": "cjson",
+        "N": 631659,
+        "baseline": {
+          "cyc/op": 764300.0,
+          "IPC": 2.269468,
+          "bmiss%": 1.291703,
+          "ins/op": 1734554.3125,
+          "GB/s": 3.248894
+        },
+        "current": {
+          "cyc/op": 703335.4375,
+          "IPC": 2.304538,
+          "bmiss%": 0.789257,
+          "ins/op": 1620863.28125,
+          "GB/s": 3.493128
+        }
+      }
+    ],
+    "build_bench": [
+      {
+        "section": "digits",
+        "op": "validate/indexes",
+        "impl": "cjson",
+        "N": 60001,
+        "baseline": {
+          "cyc/op": 1275037.623188,
+          "IPC": 2.117654,
+          "bmiss%": 0.530908,
+          "ins/op": 2700088.869565,
+          "GB/s": 0.187136
+        },
+        "current": {
+          "cyc/op": 1167299.550725,
+          "IPC": 2.00473,
+          "bmiss%": 0.783509,
+          "ins/op": 2340120.84058,
+          "GB/s": 0.204381
+        }
+      },
+      {
+        "section": "digits",
+        "op": "build/copy",
+        "impl": "cjson",
+        "N": 60001,
+        "baseline": {
+          "cyc/op": 8293.26087,
+          "IPC": 0.005839,
+          "bmiss%": 0.110619,
+          "ins/op": 48.405797,
+          "GB/s": 24.829489
+        },
+        "current": {
+          "cyc/op": 8331.521739,
+          "IPC": 0.005812,
+          "bmiss%": 0.110619,
+          "ins/op": 48.405797,
+          "GB/s": 24.547853
+        }
+      },
+      {
+        "section": "digits",
+        "op": "build/copy+dom",
+        "impl": "cjson",
+        "N": 60001,
+        "baseline": {
+          "cyc/op": 2077898.768116,
+          "IPC": 2.396708,
+          "bmiss%": 0.00041,
+          "ins/op": 4980115.927536,
+          "GB/s": 0.114882
+        },
+        "current": {
+          "cyc/op": 665714.478261,
+          "IPC": 2.298569,
+          "bmiss%": 0.001026,
+          "ins/op": 1530190.608696,
+          "GB/s": 0.357828
+        }
+      },
+      {
+        "section": "digits",
+        "op": "build/copy+raw",
+        "impl": "cjson",
+        "N": 60001,
+        "baseline": {
+          "cyc/op": 1797938.101449,
+          "IPC": 2.110856,
+          "bmiss%": 0.409411,
+          "ins/op": 3795187.855072,
+          "GB/s": 0.132763
+        },
+        "current": {
+          "cyc/op": 1273057.449275,
+          "IPC": 2.121031,
+          "bmiss%": 0.668427,
+          "ins/op": 2700193.753623,
+          "GB/s": 0.187343
+        }
+      }
+    ],
+    "parse_vs": [
+      {
+        "section": "twitter",
+        "op": "parse",
+        "impl": "cjson",
+        "N": 631659,
+        "baseline": {
+          "cyc/op": 2208093.96875,
+          "IPC": 1.552684,
+          "bmiss%": 3.300523,
+          "ins/op": 3428472.09375,
+          "GB/s": 1.023792
+        },
+        "current": {
+          "cyc/op": 1947358.5625,
+          "IPC": 1.649573,
+          "bmiss%": 2.794206,
+          "ins/op": 3212310.96875,
+          "GB/s": 1.132019
+        }
+      },
+      {
+        "section": "twitter",
+        "op": "parse",
+        "impl": "cjson-reuse",
+        "N": 631659,
+        "baseline": {
+          "cyc/op": 2216759.90625,
+          "IPC": 1.546417,
+          "bmiss%": 3.286602,
+          "ins/op": 3428034.9375,
+          "GB/s": 1.018138
+        },
+        "current": {
+          "cyc/op": 1963336.375,
+          "IPC": 1.635916,
+          "bmiss%": 2.786962,
+          "ins/op": 3211852.8125,
+          "GB/s": 1.203964
+        }
+      },
+      {
+        "section": "twitter",
+        "op": "parse",
+        "impl": "yyjson",
+        "N": 631659,
+        "baseline": {
+          "cyc/op": 2564040.53125,
+          "IPC": 1.04265,
+          "bmiss%": 1.843653,
+          "ins/op": 2673392.25,
+          "GB/s": 0.61626
+        },
+        "current": {
+          "cyc/op": 2564408.65625,
+          "IPC": 1.042493,
+          "bmiss%": 1.829281,
+          "ins/op": 2673392.25,
+          "GB/s": 0.614324
+        }
+      },
+      {
+        "section": "twitter",
+        "op": "parse",
+        "impl": "simdjson-dom",
+        "N": 631659,
+        "baseline": {
+          "cyc/op": 1645122.03125,
+          "IPC": 1.594467,
+          "bmiss%": 2.665988,
+          "ins/op": 2623092.15625,
+          "GB/s": 1.370132
+        },
+        "current": {
+          "cyc/op": 1657310.75,
+          "IPC": 1.58274,
+          "bmiss%": 2.751414,
+          "ins/op": 2623092.15625,
+          "GB/s": 1.337956
+        }
+      },
+      {
+        "section": "twitter",
+        "op": "parse+touch-root",
+        "impl": "simdjson-ondemand",
+        "N": 631659,
+        "baseline": {
+          "cyc/op": 770864.15625,
+          "IPC": 1.688813,
+          "bmiss%": 5.820843,
+          "ins/op": 1301845.1875,
+          "GB/s": 3.172723
+        },
+        "current": {
+          "cyc/op": 775236.59375,
+          "IPC": 1.679288,
+          "bmiss%": 5.906268,
+          "ins/op": 1301845.15625,
+          "GB/s": 3.062753
+        }
+      }
+    ],
+    "records_vs": [
+      {
+        "section": "digits",
+        "op": "parse",
+        "impl": "cjson",
+        "N": 60001,
+        "baseline": {
+          "cyc/op": 2515208.130435,
+          "IPC": 2.130592,
+          "bmiss%": 0.003227,
+          "ins/op": 5358882.594203,
+          "GB/s": 0.084082
+        },
+        "current": {
+          "cyc/op": 888032.304348,
+          "IPC": 2.180776,
+          "bmiss%": 0.00624,
+          "ins/op": 1936599.869565,
+          "GB/s": 0.250198
+        }
+      },
+      {
+        "section": "digits",
+        "op": "parse",
+        "impl": "cjson-reuse",
+        "N": 60001,
+        "baseline": {
+          "cyc/op": 2563415.884058,
+          "IPC": 2.090311,
+          "bmiss%": 0.003541,
+          "ins/op": 5358336.521739,
+          "GB/s": 0.08945
+        },
+        "current": {
+          "cyc/op": 894265.101449,
+          "IPC": 2.164938,
+          "bmiss%": 0.004583,
+          "ins/op": 1936028.884058,
+          "GB/s": 0.249638
+        }
+      },
+      {
+        "section": "digits",
+        "op": "parse",
+        "impl": "yyjson",
+        "N": 60001,
+        "baseline": {
+          "cyc/op": 1029791.391304,
+          "IPC": 1.647523,
+          "bmiss%": 0.011581,
+          "ins/op": 1696611.681159,
+          "GB/s": 0.220178
+        },
+        "current": {
+          "cyc/op": 992809.942029,
+          "IPC": 1.7089,
+          "bmiss%": 0.011594,
+          "ins/op": 1696611.681159,
+          "GB/s": 0.22171
+        }
+      },
+      {
+        "section": "digits",
+        "op": "parse",
+        "impl": "simdjson-dom",
+        "N": 60001,
+        "baseline": {
+          "cyc/op": 1393173.536232,
+          "IPC": 2.012971,
+          "bmiss%": 0.179207,
+          "ins/op": 2804418.536232,
+          "GB/s": 0.159272
+        },
+        "current": {
+          "cyc/op": 1358946.362319,
+          "IPC": 2.063671,
+          "bmiss%": 0.122833,
+          "ins/op": 2804418.507246,
+          "GB/s": 0.160762
+        }
+      },
+      {
+        "section": "digits",
+        "op": "parse",
+        "impl": "glaze",
+        "N": 60001,
+        "baseline": {
+          "cyc/op": 4344238.086957,
+          "IPC": 1.740049,
+          "bmiss%": 0.00655,
+          "ins/op": 7559184.782609,
+          "GB/s": 0.050187
+        },
+        "current": {
+          "cyc/op": 4276861.333333,
+          "IPC": 1.767461,
+          "bmiss%": 0.00705,
+          "ins/op": 7559184.565217,
+          "GB/s": 0.052151
+        }
+      },
+      {
+        "section": "digits",
+        "op": "parse",
+        "impl": "rapidjson",
+        "N": 60001,
+        "baseline": {
+          "cyc/op": 3438691.898551,
+          "IPC": 1.861497,
+          "bmiss%": 0.303868,
+          "ins/op": 6401113.521739,
+          "GB/s": 0.061892
+        },
+        "current": {
+          "cyc/op": 3649559.927536,
+          "IPC": 1.75395,
+          "bmiss%": 0.290427,
+          "ins/op": 6401113.623188,
+          "GB/s": 0.061144
+        }
+      },
+      {
+        "section": "digits",
+        "op": "parse",
+        "impl": "boost.json",
+        "N": 60001,
+        "baseline": {
+          "cyc/op": 3463510.014493,
+          "IPC": 1.512908,
+          "bmiss%": 0.27504,
+          "ins/op": 5239973.623188,
+          "GB/s": 0.034403
+        },
+        "current": {
+          "cyc/op": 3591099.768116,
+          "IPC": 1.459156,
+          "bmiss%": 0.275727,
+          "ins/op": 5239973.695652,
+          "GB/s": 0.036168
+        }
+      },
+      {
+        "section": "digits",
+        "op": "parse",
+        "impl": "nlohmann",
+        "N": 60001,
+        "baseline": {
+          "cyc/op": 9281788.42029,
+          "IPC": 1.587581,
+          "bmiss%": 0.09047,
+          "ins/op": 14735589.884058,
+          "GB/s": 0.021905
+        },
+        "current": {
+          "cyc/op": 9186999.405797,
+          "IPC": 1.603961,
+          "bmiss%": 0.090792,
+          "ins/op": 14735590.043478,
+          "GB/s": 0.023966
+        }
+      },
+      {
+        "section": "digits",
+        "op": "parse",
+        "impl": "jsoncpp",
+        "N": 60001,
+        "baseline": {
+          "cyc/op": 31841882.666667,
+          "IPC": 1.220166,
+          "bmiss%": 0.616837,
+          "ins/op": 38852386.101449,
+          "GB/s": 0.006718
+        },
+        "current": {
+          "cyc/op": 32559225.347826,
+          "IPC": 1.193354,
+          "bmiss%": 0.632178,
+          "ins/op": 38854679.768116,
+          "GB/s": 0.007028
+        }
+      },
+      {
+        "section": "digits",
+        "op": "parse",
+        "impl": "parson",
+        "N": 60001,
+        "baseline": {
+          "cyc/op": 15210030.565217,
+          "IPC": 1.500889,
+          "bmiss%": 0.167754,
+          "ins/op": 22828727.463768,
+          "GB/s": 0.013503
+        },
+        "current": {
+          "cyc/op": 15843097.913043,
+          "IPC": 1.440943,
+          "bmiss%": 0.168719,
+          "ins/op": 22829125.405797,
+          "GB/s": 0.013097
+        }
+      },
+      {
+        "section": "digits",
+        "op": "parse",
+        "impl": "cJSON",
+        "N": 60001,
+        "baseline": {
+          "cyc/op": 23036043.202899,
+          "IPC": 1.371807,
+          "bmiss%": 0.282745,
+          "ins/op": 31599773.231884,
+          "GB/s": 0.009419
+        },
+        "current": {
+          "cyc/op": 22517455.478261,
+          "IPC": 1.40496,
+          "bmiss%": 0.313868,
+          "ins/op": 31636129.115942,
+          "GB/s": 0.009893
+        }
+      }
+    ]
+  },
+  "perf_stat": {
+    "twitter-reuse-1": {
+      "baseline": [
+        {
+          "cycles": 441700602,
+          "instructions": 784741260,
+          "branches": 96608200,
+          "branch-misses": 2572081,
+          "page-faults": 749,
+          "major-faults": 0
+        },
+        {
+          "cycles": 305388089,
+          "L1-dcache-load-misses": 10401501,
+          "dTLB-load-misses": 4634,
+          "cache-misses": 14935
+        },
+        {
+          "cycles": 342801768,
+          "idq_uops_not_delivered.core": 115396178,
+          "uops_retired.retire_slots": 753771868,
+          "resource_stalls.any": 21052719
+        },
+        {
+          "cycles": 318324045,
+          "idq.mite_uops": 40364428,
+          "idq.dsb_uops": 838357164,
+          "icache.ifetch_stall": 870227
+        },
+        {
+          "cycles": 332592679,
+          "cycle_activity.stalls_l1d_pending": 2447933,
+          "cycle_activity.stalls_l2_pending": 21691355
+        }
+      ],
+      "current": [
+        {
+          "cycles": 456682900,
+          "instructions": 744307694,
+          "branches": 89226730,
+          "branch-misses": 1909244,
+          "page-faults": 748,
+          "major-faults": 0
+        },
+        {
+          "cycles": 284686014,
+          "L1-dcache-load-misses": 10390746,
+          "dTLB-load-misses": 4566,
+          "cache-misses": 15039
+        },
+        {
+          "cycles": 323861803,
+          "idq_uops_not_delivered.core": 123967368,
+          "uops_retired.retire_slots": 719597375,
+          "resource_stalls.any": 21869468
+        },
+        {
+          "cycles": 290694843,
+          "idq.mite_uops": 50021132,
+          "idq.dsb_uops": 783322609,
+          "icache.ifetch_stall": 826863
+        },
+        {
+          "cycles": 407018594,
+          "cycle_activity.stalls_l1d_pending": 2799086,
+          "cycle_activity.stalls_l2_pending": 49068720
+        }
+      ]
+    },
+    "twitter-reuse-2": {
+      "baseline": [
+        {
+          "cycles": 366053441,
+          "instructions": 784741302,
+          "branches": 96608207,
+          "branch-misses": 2473198,
+          "page-faults": 749,
+          "major-faults": 0
+        },
+        {
+          "cycles": 364557930,
+          "L1-dcache-load-misses": 10377788,
+          "dTLB-load-misses": 1929,
+          "cache-misses": 14757
+        },
+        {
+          "cycles": 366972777,
+          "idq_uops_not_delivered.core": 410147851,
+          "uops_retired.retire_slots": 753670001,
+          "resource_stalls.any": 23247193
+        },
+        {
+          "cycles": 489868779,
+          "idq.mite_uops": 330440902,
+          "idq.dsb_uops": 494748299,
+          "icache.ifetch_stall": 3486156
+        },
+        {
+          "cycles": 375727523,
+          "cycle_activity.stalls_l1d_pending": 3280241,
+          "cycle_activity.stalls_l2_pending": 47976310
+        }
+      ],
+      "current": [
+        {
+          "cycles": 340604208,
+          "instructions": 744307719,
+          "branches": 89226723,
+          "branch-misses": 1831791,
+          "page-faults": 749,
+          "major-faults": 0
+        },
+        {
+          "cycles": 340673218,
+          "L1-dcache-load-misses": 10370909,
+          "dTLB-load-misses": 1820,
+          "cache-misses": 14141
+        },
+        {
+          "cycles": 340450052,
+          "idq_uops_not_delivered.core": 385447721,
+          "uops_retired.retire_slots": 719505830,
+          "resource_stalls.any": 22822840
+        },
+        {
+          "cycles": 452056847,
+          "idq.mite_uops": 339442487,
+          "idq.dsb_uops": 436724107,
+          "icache.ifetch_stall": 3042738
+        },
+        {
+          "cycles": 357303006,
+          "cycle_activity.stalls_l1d_pending": 3523830,
+          "cycle_activity.stalls_l2_pending": 49359405
+        }
+      ]
+    },
+    "1MB-reuse": {
+      "baseline": [
+        {
+          "cycles": 496644722,
+          "instructions": 1086969036,
+          "branches": 129123689,
+          "branch-misses": 2176868,
+          "page-faults": 994,
+          "major-faults": 0
+        }
+      ],
+      "current": [
+        {
+          "cycles": 499218914,
+          "instructions": 1023848858,
+          "branches": 118289205,
+          "branch-misses": 2223228,
+          "page-faults": 994,
+          "major-faults": 0
+        }
+      ]
+    },
+    "5MB-reuse": {
+      "baseline": [
+        {
+          "cycles": 2700964646,
+          "instructions": 5423070044,
+          "branches": 643445003,
+          "branch-misses": 10924107,
+          "page-faults": 3926,
+          "major-faults": 0
+        }
+      ],
+      "current": [
+        {
+          "cycles": 2246215673,
+          "instructions": 5107463653,
+          "branches": 589271959,
+          "branch-misses": 10859908,
+          "page-faults": 3927,
+          "major-faults": 0
+        }
+      ]
+    },
+    "5MB-owning": {
+      "baseline": [
+        {
+          "cycles": 2824829896,
+          "instructions": 5423458914,
+          "branches": 643655160,
+          "branch-misses": 11056222,
+          "page-faults": 158512,
+          "major-faults": 0
+        }
+      ],
+      "current": [
+        {
+          "cycles": 2180358849,
+          "instructions": 5107621493,
+          "branches": 589315073,
+          "branch-misses": 10738194,
+          "page-faults": 3927,
+          "major-faults": 0
+        }
+      ]
+    }
+  }
+}

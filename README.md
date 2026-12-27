@@ -3,11 +3,11 @@
 
 ### *cjson* 🧙‍♂️
 
-#### the fastest header-only C++26 JSON parsing library
+#### header-only C++26 JSON parsing
 
 <div align="left">
 
-**cjson** is the fastest header-only C++26 JSON library: providing SIMD structural **parsing,
+**cjson** provides SIMD structural **parsing,
 validation, minification, serialization, and writing**, a **lazy functional layer**, and a native
 **compile-time (constexpr) mode**. Every function is `constexpr` qualified.
 
@@ -149,7 +149,7 @@ Ranking all eight parsers in one list is dubious, as such for correctness the tw
   <img alt="cjson corpus benchmark -- serialize, owning-tree band (GB/s)" src="benches/charts/op-serialize_tree.gbps.github.png">
 </picture>
 
-Throughput, **GB/s, higher is better**. AMD Ryzen 7 3700U, kernel 7.1.7, GCC 16.1.1,
+Historical throughput, **GB/s, higher is better**. AMD Ryzen 7 3700U, kernel 7.1.7, GCC 16.1.1,
 `taskset -c 0`, medians of 7. Contender versions are recorded in the header of
 `research/baselines/corpus_vs.txt`, which is committed alongside the charts so any figure
 here can be re-derived and diffed. Every contender parses the same bytes in copy mode, and every
@@ -164,8 +164,10 @@ boost.json allocate and free per op.
 tree, which its own documentation notes carries an allocation cost, and **not** its
 compile-time-reflected fast path. See the lazy chart below and `benches/vs/lazy_vs.cpp`.
 
-Reproduce with `scripts/fetch_corpus.sh && scripts/vsbuild.sh benches/vs/corpus_vs.cpp &&
-taskset -c 0 ./bin/vs/corpus_vs --legacy`, and graph it with `scripts/chart_corpus.py` (`--mode github`
+For a current run, use `scripts/fetch_corpus.sh` and
+`python3 scripts/run_vs.py --fetch corpus --cpu 0`. Current comparisons disable
+LTO for every implementation. See [parser measurements](docs/PERFORMANCE.md)
+for the compiler options and a comparison with the previous parser.
 
 ##### Lazy extraction
 
@@ -182,8 +184,9 @@ Each x position is **N fields resolved from one document handle** on `benches/co
 At **N=1** `glz::lazy_json` touches **204 of 631,659 bytes (0.03%)** and returns, whereas cjson's `iterate` 
 reads and validates all of them.
 
-Reproduce with `scripts/vsbuild.sh benches/vs/lazy_vs.cpp && taskset -c 0 ./bin/vs/lazy_vs --legacy`, and
-graph it with `scripts/chart_vs.py research/baselines/lazy_vs.txt --metric cyc --mode github`.
+Build with `python3 scripts/run_vs.py --fetch --build-only lazy` and record
+a table with `scripts/snapshot.sh lazy_vs`. Generate the chart with
+`scripts/chart_vs.py benches/results/lazy_vs.bbench --metric cyc --mode github`.
 
 ------
 
@@ -483,15 +486,13 @@ scripts/ctbuild.sh                       # comptime stress tier (raised constexp
 duck batch parallel duckfiles/benches.duck          # benches
 # or scripts/build_benches.sh
 scripts/fetch_corpus.sh                     # wide-net corpus into benches/corpora/web/
-scripts/vsbuild.sh benches/vs/corpus_vs.cpp    # head-to-head against six libraries
-mkdir -p benches/results
-taskset -c 0 ./bin/vs/corpus_vs --legacy > benches/results/corpus_vs.bbench
+python3 scripts/run_vs.py --fetch --build-only corpus parse write
+scripts/snapshot.sh corpus_vs parse_vs write_vs
 scripts/chart_corpus.py benches/results/corpus_vs.bbench --headline
 scripts/chart_corpus.py benches/results/corpus_vs.bbench --all-metrics
 scripts/chart_corpus.py benches/results/corpus_vs.bbench --headline --mode github
 scripts/chart_vs.py benches/results/parse_vs.bbench            # same style, parse_vs/write_vs
 scripts/chart_vs.py benches/results/write_vs.bbench --mode github
-scripts/snapshot.sh <bench>
 ```
 
 A full `corpus_vs` sweep is long, nlohmann and boost.json are two orders of magnitude
@@ -522,25 +523,32 @@ MIT License — see LICENSE.
 
 ## Running benchmarks
 
-From the repository root, use `python3 scripts/run_benches.py --list` to
-see the available targets. Omit the target to run the suite. For example,
+The native suite includes two microbenchmarks that use the same inputs as
+`records_vs`. Use `--quick` for smoke tests and omit it for measurements.
+Run these commands from the repository root.
 
 ```sh
-python3 scripts/run_benches.py TARGET
-python3 scripts/run_benches.py TARGET --no-build --json --output results.jsonl
+python3 scripts/run_benches.py --list
+python3 scripts/run_benches.py --suite micro --quick
+python3 scripts/run_benches.py memory --json -- 5MB
+python3 scripts/run_benches.py uarch_probe --perf-stat --cpu 2 -- reuse twitter
+python3 scripts/fetch_vs.py --dir /code/Git
+python3 scripts/run_vs.py --list
+python3 scripts/run_vs.py records --json -- digits
+python3 scripts/run_vs.py records --json -- 64kb
+python3 scripts/run_vs.py parse --cpu 2 -- twitter
 ```
 
-Replace `TARGET` with a listed name. The default `--human` format groups
-aligned rows by section. With `--json`, each line is an object containing
-the operation (`op`), implementation (`impl`), size or count (`N`) and
-workload metrics. Use `--build-only` to compile without running. Pass
-workload arguments after `--` when selecting a single target.
+Omit target names to run the whole suite. Both runners accept `--build-only`,
+`--no-build`, `--output PATH` and `--cpu N`. The default output is a table.
+`--json` emits one object per row with the benchmark, section, operation, implementation,
+size or count and metrics. Pass workload arguments after `--` for one target.
+`--perf-stat` sends process counters to stderr and disables the nested bbench counters.
 
-Use `python3 scripts/fetch_vs.py` to fetch comparison sources under
-`/code/Git`. Run `python3 scripts/run_vs.py --list` to list comparisons
-and `python3 scripts/run_vs.py TARGET --json` to measure one. Both scripts
-accept `--dir PATH` for a different checkout parent.
+The comparison runner accepts `--dir PATH` and `--fetch` to prepare just the
+selected libraries. It skips `huge_vs` by default until
+`scripts/fetch_corpus.sh --gen-1g` creates the 1 GB file. `flash_bench` requires
+io_uring. Use `scripts/snapshot.sh NAME` to save a chart table and its metadata.
 
-The `huge_vs` comparison requires the 1 GB corpus generated by
-`scripts/fetch_corpus.sh --gen-1g`. The `flash_bench` target requires
-io_uring. Use `--legacy` on a binary when preparing input for the chart scripts.
+See [parser performance](docs/PERFORMANCE.md) for workload selection, scratch
+lifetimes, fast paths, A/B commands and measured tradeoffs.

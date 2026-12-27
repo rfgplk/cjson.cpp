@@ -29,3 +29,4 @@ __pycache__/
 /include/micron/
 !/README.md
 !/docs/COMPLIANCE.md
+!/docs/PERFORMANCE.md

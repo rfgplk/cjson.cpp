@@ -36,8 +36,9 @@ iterate / minify / write / build) with a native comptime mode. Perf bar: ≥ yyj
   `parse_insitu_reuse` (doc) BORROW — valid until the next parse on that scratch, a
   failed one included, or until `sc.release()`. Plain `parse` / `parse_insitu` still
   return an OWNING doc that may outlive the scratch. One scratch per thread/shard,
-  never shared. A warm scratch retains idx (4×len) + pool (len+64) + vals (16×nidx),
-  so a shard that once saw a 26MB doc holds ~180MB until `release()`.
+  never shared. A warm scratch retains idx, pool and the value capacity estimated
+  by `__parse::value_slots`. A fresh scratch holds about 152 MiB after the 26 MB
+  large-file corpus until `release()`.
 - cjson `__store16` writes 2 bytes (bit-named, unlike czlib's byte-named 16-byte
   `__store16`); 16-byte block ops here are `__copy16`/`__move16`.
 - **micron's Ryū is WRONG for some doubles** (verified: `double_to_string` of bits
@@ -47,9 +48,9 @@ iterate / minify / write / build) with a native comptime mode. Perf bar: ≥ yyj
   literals (tests/rigor/number.cpp).
 - Corpus reality: `benches/corpora/sample.json` is BROKEN json (pre-existing working-tree damage;
   kept as a reject-case) and `benches/corpora/flowers.json` is NDJSON (parses only with
-  `stop_when_done`). Valid corpus: 64kb/128KB/512KB/1MB/5MB/twitter/large-file.
+  `stop_when_done`). Valid corpus: 64kb/128KB/256KB/512KB/1MB/5MB/twitter/large-file.
 - This box ships uutils coreutils: `cp -u` SILENTLY SKIPS copies GNU cp would make —
-  scripts must use explicit `[ -nt ]` tests (bit vsbuild's libs/ population).
+  scripts must use explicit `[ -nt ]` tests.
 - `research/comparison/yy_xvalidate.cpp` MUST be built FP-safe (`--perf`, never duck's default
   -Ofast): its strtod-overflow oracle detects inf via compares that
   -ffinite-math-only folds away, yielding phantom "unexpected reject" failures.
@@ -63,7 +64,7 @@ iterate / minify / write / build) with a native comptime mode. Perf bar: ≥ yyj
 `src/cjson/` flat one-concern headers (umbrella `cjson.hpp`, `ct.hpp` last) ·
 `tests/` snowball TUs (one binary each) · `examples/` narrated per-layer programs ·
 `research/comparison/` yyjson differential + one `*_shim.cpp` per competitor ·
-`benches/` bbench TUs + `results/` baselines · `benches/support/` sample generator ·
+`benches/` bbench TUs + `micro/` stage probes + `results/` snapshots · `benches/support/` sample generator ·
 `benches/corpora/` corpus (628B → 208MB) + gitignored `web/` (scripts/fetch_corpus.sh) ·
 `scripts/` format.sh · ctbuild · vsbuild · fetch_corpus · ab · snapshot ·
 install_local.py · gen.py.
