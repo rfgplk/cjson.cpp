@@ -2,11 +2,11 @@
 """Turn parse_vs / write_vs / lazy_vs output into charts, in the same style as chart_corpus.
 
     scripts/vsbuild.sh benches/vs/parse_vs.cpp
-    taskset -c 0 ./bin/vs/parse_vs --legacy > benches/results/parse_vs.txt
-    scripts/chart_vs.py benches/results/parse_vs.txt                  # one per op group
-    scripts/chart_vs.py benches/results/write_vs.txt --mode github
-    scripts/chart_vs.py benches/results/parse_vs.txt --headline twitter
-    scripts/chart_vs.py benches/results/lazy_vs.txt --metric cyc --mode github
+    taskset -c 0 ./bin/vs/parse_vs --legacy > benches/results/parse_vs.bbench
+    scripts/chart_vs.py benches/results/parse_vs.bbench                  # one per op group
+    scripts/chart_vs.py research/baselines/write_vs.txt --mode github
+    scripts/chart_vs.py benches/results/parse_vs.bbench --headline twitter
+    scripts/chart_vs.py research/baselines/lazy_vs.txt --metric cyc --mode github
 
 Same row layout as corpus_vs, different axes: these benches sweep one op vocabulary
 across a handful of documents rather than a wide corpus. So the default figure is one

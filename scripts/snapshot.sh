@@ -1,38 +1,43 @@
 #!/bin/sh
-# Record baseline tables + perf-stat blocks + hotspot notes for built benches into
-# benches/results/<bench>.txt (gitignored *.txt is deliberate: results are per-box
-# measurements and the house rule is never-commit; git add -f to pin one).
-#
-#   scripts/snapshot.sh [bench...]        default: every executable in bin/
-set -e
+# keep the table and counters from the same run
+set -eu
 cd "$(dirname "$0")/.."
 mkdir -p benches/results
-
-if [ $# -gt 0 ]; then
-  list="$*"
-else
-  list=$(find bin/benches bin/vs -maxdepth 1 -type f -perm -111 2>/dev/null | sed 's|^.*/||' | sort)
+if [ "$#" -eq 0 ]; then
+  set -- bin/benches/* bin/vs/*
 fi
+for target do
+  name=$(basename "$target")
+  case "$name" in
+    *_vs) binary=bin/vs/$name ;;
+    *) binary=bin/benches/$name ;;
+  esac
+  [ "$name" != '*' ] || continue
+  [ -x "$binary" ] && [ -f "$binary" ] || { echo "missing $binary" >&2; exit 1; }
+  out="benches/results/$name"
+  echo "snapshot $binary -> $out"
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  taskset -c 0 perf stat -j -o "$tmp/stat" -e cycles:u,instructions:u,branches:u,branch-misses:u,page-faults \
+    -- "$binary" --legacy > "$tmp/table"
+  test -s "$tmp/table"
+  python3 - "$tmp/stat" "$tmp/metadata" "$name" <<'PY'
+import json
+import platform
+import subprocess
+import sys
+from pathlib import Path
 
-CPU=$(lscpu | sed -n 's/^Model name: *//p' | head -1)
-KERN=$(uname -r)
-TREE=$(git rev-parse --short HEAD 2>/dev/null || echo '?')
-DIRTY=$(git status --porcelain 2>/dev/null | wc -l)
-
-for b in $list; do
-  dir=bin/benches
-  case "$b" in *_vs) dir=bin/vs;; esac
-  [ -x "$dir/$b" ] || { echo "snapshot: bin/$b missing, skipping"; continue; }
-  out="benches/results/$b.txt"
-  echo "snapshot: $b -> $out"
-  # || true: test binaries exit 1 as their PASS sentinel — never let set -e abort the
-  # sweep on one (prefer passing explicit bench names; the no-arg glob picks tests up)
-  {
-    echo "# $b  $(date +%F)  host: $CPU  kernel $KERN"
-    echo "# tree: $TREE (+$DIRTY dirty files)  build: duck/vsbuild --perf --fp --no-ssp --no-lto (vs TUs: -Ofast)"
-    echo ""
-    taskset -c 0 "./$dir/$b" --legacy || true
-    echo ""
-    scripts/perfscan.sh "$dir/$b" || true
-  } > "$out" 2>&1
+stats, output, name = sys.argv[1:]
+data = {"benchmark": name, "kernel": platform.release(),
+        "cpu": next(s.split(":", 1)[1].strip() for s in Path("/proc/cpuinfo").read_text().splitlines() if s.startswith("model name")),
+        "revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        "perf": [json.loads(s) for s in Path(stats).read_text().splitlines() if s.strip()]}
+Path(output).write_text(json.dumps(data, indent=2) + "\n")
+PY
+  mv "$tmp/metadata" "$out.json"
+  mv "$tmp/table" "$out.bbench"
+  rm "$tmp/stat"
+  rmdir "$tmp"
+  trap - EXIT
 done

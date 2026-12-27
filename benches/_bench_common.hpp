@@ -23,7 +23,7 @@ constexpr u64 MAX_REPS = 1ULL << 18;
 using mem_events = bbench::event_group<bbench::hardware_cycles, bbench::hardware_instructions, bbench::branches, bbench::branch_misses>;
 
 // row/header column layout (end-columns). Single source of truth for print_header(),
-// print_row(), and the separator line — widths sized against benches/results/*.txt:
+// print_row(), and the separator line — widths sized against research/baselines/*.txt:
 // max impl "simdjson-ondemand" (17 ch), max cyc/op "87968231.78" (11 ch, 26MB corpus),
 // max size(B) 208923441 (benches/corpora/random.json, 9 ch).
 //

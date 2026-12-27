@@ -151,7 +151,7 @@ Ranking all eight parsers in one list is dubious, as such for correctness the tw
 
 Throughput, **GB/s, higher is better**. AMD Ryzen 7 3700U, kernel 7.1.7, GCC 16.1.1,
 `taskset -c 0`, medians of 7. Contender versions are recorded in the header of
-`benches/results/corpus_vs.txt`, which is committed alongside the charts so any figure
+`research/baselines/corpus_vs.txt`, which is committed alongside the charts so any figure
 here can be re-derived and diffed. Every contender parses the same bytes in copy mode, and every
 contender's object is compiled equivalently
 `-O3 -march=native -flto -ffat-lto-objects`.
@@ -183,7 +183,7 @@ At **N=1** `glz::lazy_json` touches **204 of 631,659 bytes (0.03%)** and returns
 reads and validates all of them.
 
 Reproduce with `scripts/vsbuild.sh benches/vs/lazy_vs.cpp && taskset -c 0 ./bin/vs/lazy_vs --legacy`, and
-graph it with `scripts/chart_vs.py benches/results/lazy_vs.txt --metric cyc --mode github`.
+graph it with `scripts/chart_vs.py research/baselines/lazy_vs.txt --metric cyc --mode github`.
 
 ------
 
@@ -485,12 +485,12 @@ duck batch parallel duckfiles/benches.duck          # benches
 scripts/fetch_corpus.sh                     # wide-net corpus into benches/corpora/web/
 scripts/vsbuild.sh benches/vs/corpus_vs.cpp    # head-to-head against six libraries
 mkdir -p benches/results
-taskset -c 0 ./bin/vs/corpus_vs --legacy > benches/results/corpus_vs.txt
-scripts/chart_corpus.py benches/results/corpus_vs.txt --headline
-scripts/chart_corpus.py benches/results/corpus_vs.txt --all-metrics
-scripts/chart_corpus.py benches/results/corpus_vs.txt --headline --mode github
-scripts/chart_vs.py benches/results/parse_vs.txt            # same style, parse_vs/write_vs
-scripts/chart_vs.py benches/results/write_vs.txt --mode github
+taskset -c 0 ./bin/vs/corpus_vs --legacy > benches/results/corpus_vs.bbench
+scripts/chart_corpus.py benches/results/corpus_vs.bbench --headline
+scripts/chart_corpus.py benches/results/corpus_vs.bbench --all-metrics
+scripts/chart_corpus.py benches/results/corpus_vs.bbench --headline --mode github
+scripts/chart_vs.py benches/results/parse_vs.bbench            # same style, parse_vs/write_vs
+scripts/chart_vs.py benches/results/write_vs.bbench --mode github
 scripts/snapshot.sh <bench>
 ```
 

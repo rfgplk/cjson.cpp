@@ -12,7 +12,7 @@ worst adjacent normal-vision ΔE 19.6 / 19.3 (floor ≥ 15).
 
 On the LIGHT surface three slots sit under 3:1 contrast, which obliges a non-colour
 relief: every bar carries a black outline, and the numbers themselves live in
-benches/results/*.txt and the README table. The dark surfaces clear 3:1 outright, so
+research/baselines/*.txt and the README table. The dark surfaces clear 3:1 outright, so
 prefer a dark mode for anything embedded on a dark page.
 
 Eight slots do not stretch to eleven contenders, because a slot is pinned to the

@@ -2,9 +2,9 @@
 """Turn corpus_vs / corpus_bench output into charts.
 
     scripts/vsbuild.sh benches/vs/corpus_vs.cpp
-    taskset -c 0 ./bin/vs/corpus_vs --legacy > benches/results/corpus_vs.txt
-    scripts/chart_corpus.py benches/results/corpus_vs.txt              # one per segment
-    scripts/chart_corpus.py benches/results/corpus_vs.txt --headline    # the hero figure
+    taskset -c 0 ./bin/vs/corpus_vs --legacy > benches/results/corpus_vs.bbench
+    scripts/chart_corpus.py benches/results/corpus_vs.bbench              # one per segment
+    scripts/chart_corpus.py benches/results/corpus_vs.bbench --headline    # the hero figure
 
 Two outputs:
 

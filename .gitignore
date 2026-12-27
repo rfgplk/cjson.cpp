@@ -7,7 +7,8 @@
 .clangd
 *.md
 *.txt
-!/benches/results/*.txt
+!/research/baselines/
+!/research/baselines/*.txt
 *.o
 *.log
 *.tmp
