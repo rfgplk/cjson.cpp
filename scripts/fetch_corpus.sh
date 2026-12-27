@@ -57,7 +57,7 @@ twitterescaped.json|562408|2a288b5af4691c55b6f40fa534225b3e08b8d8b7f7ca4ed29bc5c
 update-center.json|533178|e7b6a037bfdb5abdf122fa3445ddfacea78522a23df31c4799884c4ebf4c01fa|SJ|string heavy
 semanticscholar-corpus.json|8593351|fd3a31c604da2529c51f0124fa74e186781185d3f4aeb49c0af2f740ffb63db3|SJ|large record array
 countries.geo.json|256950|bc2356a26a2976f98e4aaf1b24c5693d5a4dc9b6178aeb952dbafbcd42c73bcd|https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json|geojson, deep coordinate arrays
-api.github.com.json|12920264|80850db290cde4eb487e0efb587cf27f305e77b6bef96933ed8a09b5169d5b1d|https://raw.githubusercontent.com/github/rest-api-description/main/descriptions/api.github.com/api.github.com.json|deep nesting, huge openapi object
+api.github.com.json|14695085|4dce9e1717057156657c7206ad42bff60f6ca1e6982a4525d75ad5fcc2f1ceb3|https://raw.githubusercontent.com/github/rest-api-description/969698b2f8d0d511d3ed208a3868d0772d4f5df6/descriptions/api.github.com/api.github.com.json|deep nesting, huge openapi object
 EOF
 )
 

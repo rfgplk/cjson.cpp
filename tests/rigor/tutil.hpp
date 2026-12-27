@@ -20,13 +20,14 @@ namespace tutil
 {
 
 inline micron::vector<u8>
-slurp(const char *path)
+slurp(const char *path, bool *complete = nullptr)
 {
+  if ( complete ) *complete = false;
   micron::vector<u8> out;
   micron::posix::fd_t fd = micron::posix::open_read(path);
   if ( !fd.open() ) return out;
   micron::stat_t st{};
-  if ( micron::fstat(fd, st) < 0 or st.st_size <= 0 ) {
+  if ( micron::fstat(fd, st) < 0 or st.st_size < 0 ) {
     micron::posix::close_fd(fd);
     return out;
   }
@@ -38,6 +39,7 @@ slurp(const char *path)
     for ( max_t i = 0; i < n; i++ ) out.push_back(buf[i]);
   }
   micron::posix::close_fd(fd);
+  if ( complete ) *complete = out.size() == usize(st.st_size);
   return out;
 }
 

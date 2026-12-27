@@ -76,7 +76,7 @@ main()
   u32 y_total = 0, y_fail = 0;
   u32 n_total = 0, n_fail = 0;
   u32 i_total = 0, i_accept = 0;
-  u32 skipped = 0;
+  u32 unreadable = 0;
 
   micron::posix::readdir_ctx ctx{};
   for ( ;; ) {
@@ -86,29 +86,30 @@ main()
 
     char path[512];
     join(path, sizeof(path), e.d_name.c_str());
-    auto data = tutil::slurp(path);
-    if ( data.size() == 0 ) {
-      // a genuinely empty file is a legitimate case (n_structure_no_data.json); an
-      // unreadable one is not, but slurp cannot tell us which, so count it and move on
-      ++skipped;
+    bool complete = false;
+    auto data = tutil::slurp(path, &complete);
+    if ( !complete ) {
+      snowball::print("could not read ", path);
+      ++unreadable;
       continue;
     }
 
-    const cjson::error err = cjson::validate(tutil::view(data));
-    const bool accepted = (err == cjson::error::ok);
+    const auto input = tutil::view(data);
+    const auto err = cjson::validate(input);
+    const bool accepted = err == cjson::error::ok;
+    const bool parsed = cjson::parse(input).is_first();
 
-    // parse must agree with validate on everything except the documented F3 range cases,
-    // which live under i_number_* in this corpus
+    // the open cases include numeric ranges where validation and conversion may differ
     if ( starts_with(e.d_name.c_str(), "y_") ) {
       ++y_total;
-      if ( !accepted ) {
+      if ( !accepted or !parsed ) {
         ++y_fail;
         snowball::print("y_ case REJECTED (must accept): ", e.d_name.c_str());
-        snowball::print("   error ", cjson::error_name(err));
+        snowball::print("   validate ", cjson::error_name(err), " parse ", u32(parsed));
       }
     } else if ( starts_with(e.d_name.c_str(), "n_") ) {
       ++n_total;
-      if ( accepted ) {
+      if ( accepted or parsed ) {
         ++n_fail;
         snowball::print("n_ case ACCEPTED (must reject): ", e.d_name.c_str());
       }
@@ -124,7 +125,9 @@ main()
   snowball::print("  y_ (must accept) : ", y_total, "   failures: ", y_fail);
   snowball::print("  n_ (must reject) : ", n_total, "   failures: ", n_fail);
   snowball::print("  i_ (open)        : ", i_total, "   accepted: ", i_accept);
-  if ( skipped ) snowball::print("  empty/unreadable : ", skipped);
+  sb::test_case("all external json files were read in full");
+  sb::require(unreadable, u32(0));
+  sb::end_test_case();
 
   {
     sb::test_case("nst/JSONTestSuite: every y_ case is accepted");
