@@ -121,6 +121,21 @@ main()
     sb::end_test_case();
   }
   {
+    sb::test_case("shortest formatting preserves rounding at decimal and binary boundaries");
+    sb::require_true(text_is("-0.00e5", "-0.0"));
+    sb::require_true(text_is("-2.4e-324", "-0.0"));
+    sb::require_true(text_is("2.5e-324", "5e-324"));
+    sb::require_true(text_is("2.2250738585072014e-308", "2.2250738585072014e-308"));
+    sb::require_true(text_is("1.7976931348623157e308", "1.7976931348623157e308"));
+    sb::require_true(text_is("1e-6", "0.000001"));
+    sb::require_true(text_is("1e21", "1e21"));
+    sb::require_true(text_is("9007199254740993.0", "9007199254740992.0"));
+    sb::require_true(text_is("9007199254740995.0", "9007199254740996.0"));
+    sb::require_true(text_is("1.00000000000000011102230246251565404236316680908203125", "1.0"));
+    sb::require_true(text_is("1.000000000000000111022302462515654042363166809082031251", "1.0000000000000002"));
+    sb::end_test_case();
+  }
+  {
     sb::test_case("random doubles round-trip bit-identically through write then parse");
     tutil::rng rg;
     u32 tested = 0;

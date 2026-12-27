@@ -26,37 +26,14 @@
 #include "tables.hpp"
 #include "value.hpp"
 
+#include <micron/math/__precision.hpp>
+#include <micron/string/conversions/decimal_prefix.hpp>
 #include <micron/types.hpp>
 
-// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-// number reader
-//
-//  ..integers   digit accumulation, u64/i64 encode, 20-digit checked edge
-//  ..doubles    clinger exact fast path -> eisel-lemire 128-bit path (with the
-//              mushtak-lemire second multiply) -> for truncated significands the
-//              w/w+1 agreement trick -> exact stack-bigint boundary compare
-// swar 8-digit gulps accelerate long fractions;
-// grammar is validated as a side effect
+// NOTE: keep nineteen significant digits and resolve ambiguous tails by exact comparison
 
 namespace cjson::__num
 {
-
-// %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-// swar: probe and parse 8 ascii digits at once
-
-constexpr bool
-is_eight_digits(u64 v) noexcept
-{
-  return ((v & 0xf0f0f0f0f0f0f0f0ull) | (((v + 0x0606060606060606ull) & 0xf0f0f0f0f0f0f0f0ull) >> 4)) == 0x3333333333333333ull;
-}
-
-constexpr u32
-parse_eight_digits(u64 v) noexcept
-{
-  v = (v & 0x0f0f0f0f0f0f0f0full) * 2561 >> 8;
-  v = (v & 0x00ff00ff00ff00ffull) * 6553601 >> 16;
-  return u32((v & 0x0000ffff0000ffffull) * 42949672960001ull >> 32);
-}
 
 // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 // eisel-lemire: sig * 10^power -> correctly rounded f64 bits
@@ -274,180 +251,163 @@ __exact_boundary(const u8 *p, usize len, usize start, i64 exp_lit, f64 cand, f64
     out_raw += 1;
   else if ( cmp == 0 )
     out_raw += out_raw & 1;
-  if ( ((out_raw >> 52) & 0x7ff) == 0x7ff ) return false;      // rounded up into infinity
+  if ( ((out_raw >> 52) & 0x7ff) == 0x7ff ) return false;
   out = __builtin_bit_cast(f64, out_raw);
   return true;
 }
 
-constexpr max_t
+inline constexpr u32 digit_scale[9] = { 1, 10, 100, 1000, 10000, 100000, 1000000, 10000000, 100000000 };
+
+__micron_math_precise_begin constexpr max_t
 read_number(const u8 *p, usize len, usize start, value &out) noexcept
 {
+  if ( start >= len ) [[unlikely]]
+    return fail(error::bad_number);
   usize i = start;
   const bool neg = p[i] == u8('-');
   if ( neg ) ++i;
-  if ( i >= len or !is_digit(p[i]) ) [[unlikely]]
+  const usize begin = i;
+  if ( i == len or !is_digit(p[i]) ) [[unlikely]]
     return fail(error::bad_number);
-
-  // 0 | [1-9][0-9]*
-  u64 sig = 0;
-  u32 sig_digits = 0;
-  i64 dropped_int = 0;      // int digits beyond the first 19 significant
+  u64 sig = p[i++] - '0';
+  if ( i < len and is_digit(p[i]) ) {
+    if ( !sig ) [[unlikely]]
+      return fail(error::bad_number);
+    sig = sig * 10 + u32(p[i++] - '0');
+    if ( i < len and is_digit(p[i]) ) sig = sig * 10 + u32(p[i++] - '0');
+  }
+  i64 dropped_int = 0;
   bool truncated = false;
-  if ( p[i] == u8('0') ) {
-    ++i;
-    if ( i < len and is_digit(p[i]) ) [[unlikely]]
-      return fail(error::bad_number);      // leading zero
-  } else {
-    u64 acc = u64(p[i] - u8('0'));
-    usize j = i + 1;
-    while ( j + 8 <= len and (j - i) + 8 <= 19 ) {
-      const u64 v = __load64(p + j);
-      if ( !is_eight_digits(v) ) break;
-      acc = acc * 100000000ull + parse_eight_digits(v);
-      j += 8;
+  // NOTE: three scalar digits and two blocks fit in the significand
+  if ( i < len and is_digit(p[i]) ) {
+    for ( u32 j = 0; j < 2; ++j ) {
+      const auto part = micron::read_decimal_digits8(p + i, len - i);
+      sig = sig * digit_scale[part.count] + part.value;
+      i += part.count;
+      if ( part.count < 8 ) break;
     }
-    while ( j < len ) {
-      const u32 d = u32(p[j]) - u32('0');
-      if ( d > 9 ) break;
-      acc = acc * 10 + d;
-      ++j;
+    const usize limit = i;
+    while ( i < len and is_digit(p[i]) ) {
+      if ( p[i++] != '0' ) truncated = true;
     }
-    const usize nd = j - i;
-    if ( nd <= 19 ) [[likely]] {
-      sig = acc;
-      sig_digits = u32(nd);
-    } else {
-      for ( usize t = i; t < i + 19; ++t ) sig = sig * 10 + u64(p[t] - u8('0'));
-      sig_digits = 19;
-      dropped_int = i64(nd - 19);
-      for ( usize t = i + 19; t < j; ++t ) {
-        if ( p[t] != u8('0') ) {
-          truncated = true;
-          break;
-        }
-      }
-    }
-    i = j;
+    dropped_int = i64(i - limit);
   }
 
-  // fraction
-  i64 exp_adjust = dropped_int;
-  bool is_float = false;
-  if ( i < len and p[i] == u8('.') ) {
-    is_float = true;
-    ++i;
-    if ( i >= len or !is_digit(p[i]) ) [[unlikely]]
+  if ( i == len or p[i] != '.' ) {
+    if ( i == len or is_num_end(p[i]) ) {
+      if ( dropped_int == 0 ) {
+        if ( neg ) {
+          if ( sig <= (u64(1) << 63) ) {
+            out.tag = make_tag(kind::number, s_sint, 0);
+            out.pay.i = i64(~sig + 1);
+            return max_t(i - start);
+          }
+        } else {
+          out.tag = make_tag(kind::number, s_uint, 0);
+          out.pay.u = sig;
+          return max_t(i - start);
+        }
+      } else if ( dropped_int == 1 and !neg ) {
+        const u64 d20 = u64(p[i - 1] - u8('0'));
+        if ( sig < 1844674407370955161ull or (sig == 1844674407370955161ull and d20 <= 5) ) {
+          out.tag = make_tag(kind::number, s_uint, 0);
+          out.pay.u = sig * 10 + d20;
+          return max_t(i - start);
+        }
+      }
+    } else if ( (p[i] | 32) != 'e' )
       return fail(error::bad_number);
-    if ( sig == 0 ) {
-      while ( i < len and p[i] == u8('0') ) {
-        --exp_adjust;      // leading fractional zeros
-        ++i;
+  }
+
+  i64 exp_adjust = dropped_int;
+  if ( i < len and p[i] == '.' ) {
+    u32 sig_digits = dropped_int ? 19 : u32(i - begin);
+    const usize fraction = ++i;
+    if ( i == len or !is_digit(p[i]) ) [[unlikely]]
+      return fail(error::bad_number);
+    // NOTE: consume two fractional digits without probing another word
+    if ( len - i >= 3 and sig_digits <= 17 and is_digit(p[i + 1]) and !is_digit(p[i + 2]) ) {
+      sig = sig * 100 + 10 * u32(p[i] - '0') + u32(p[i + 1] - '0');
+      i += 2;
+      exp_adjust -= 2;
+    } else {
+      if ( sig == 0 ) {
+        sig_digits = 0;
+        while ( i < len and p[i] == '0' ) ++i;
       }
-      if ( i < len and u32(p[i]) - u32('0') <= 9 ) {
-        sig = u64(p[i] - u8('0'));
-        sig_digits = 1;
-        --exp_adjust;
-        ++i;
+      while ( sig_digits <= 11 and len - i >= 8 ) {
+        const auto part = micron::read_decimal_digits8(p + i, 8);
+        sig = sig * digit_scale[part.count] + part.value;
+        i += part.count;
+        sig_digits += part.count;
+        if ( part.count < 8 ) break;
       }
-    }
-    while ( sig != 0 and i + 8 <= len and sig_digits + 8 <= 19 ) {
-      const u64 v = __load64(p + i);
-      if ( !is_eight_digits(v) ) break;
-      sig = sig * 100000000ull + parse_eight_digits(v);
-      sig_digits += 8;
-      exp_adjust -= 8;
-      i += 8;
-    }
-    while ( i < len ) {
-      const u32 d = u32(p[i]) - u32('0');
-      if ( d > 9 ) break;
-      if ( sig_digits < 19 ) {
-        sig = sig * 10 + u64(d);
+      while ( i < len and sig_digits < 19 and is_digit(p[i]) ) {
+        sig = sig * 10 + u32(p[i++] - '0');
         ++sig_digits;
-        --exp_adjust;
-      } else {
-        truncated = truncated or d != 0;
       }
-      ++i;
+      exp_adjust -= i64(i - fraction);
+      if ( sig_digits == 19 ) {
+        while ( i < len and is_digit(p[i]) ) {
+          if ( p[i++] != '0' ) truncated = true;
+        }
+      }
     }
   }
 
   i64 exp_lit = 0;
-  if ( i < len and (p[i] | 0x20) == u8('e') ) {
-    is_float = true;
+  if ( i < len and (p[i] | 32) == 'e' ) {
     ++i;
-    bool eneg = false;
-    if ( i < len and (p[i] == u8('+') or p[i] == u8('-')) ) {
-      eneg = p[i] == u8('-');
-      ++i;
-    }
+    const bool eneg = i < len and p[i] == '-';
+    if ( eneg or (i < len and p[i] == '+') ) ++i;
     if ( i >= len or !is_digit(p[i]) ) [[unlikely]]
       return fail(error::bad_number);
-    while ( i < len ) {
-      const u32 d = u32(p[i]) - u32('0');
-      if ( d > 9 ) break;
-      if ( exp_lit < 100000000 ) exp_lit = exp_lit * 10 + i64(d);
-      ++i;
+    exp_lit = p[i++] - '0';
+    if ( i < len and is_digit(p[i]) ) {
+      exp_lit = exp_lit * 10 + (p[i++] - '0');
+      while ( i < len and is_digit(p[i]) ) {
+        if ( exp_lit < 100000000000000000ll ) exp_lit = exp_lit * 10 + (p[i] - '0');
+        ++i;
+      }
     }
     if ( eneg ) exp_lit = -exp_lit;
   }
   if ( i < len and !is_num_end(p[i]) ) [[unlikely]]
     return fail(error::bad_number);
 
-  if ( !is_float ) {
-    if ( dropped_int == 0 ) {
-      if ( neg ) {
-        if ( sig <= (u64(1) << 63) ) {
-          out.tag = make_tag(kind::number, s_sint, 0);
-          out.pay.i = i64(~sig + 1);      // modular u64->i64: exact for int64_min too
-          return max_t(i - start);
-        }
-      } else {
-        out.tag = make_tag(kind::number, s_uint, 0);
-        out.pay.u = sig;
-        return max_t(i - start);
-      }
-    } else if ( dropped_int == 1 and !neg ) {
-      const u64 d20 = u64(p[i - 1] - u8('0'));
-      if ( sig < 1844674407370955161ull or (sig == 1844674407370955161ull and d20 <= 5) ) {
-        out.tag = make_tag(kind::number, s_uint, 0);
-        out.pay.u = sig * 10 + d20;
-        return max_t(i - start);
-      }
-    }
-    // integer wider than 64 bits: represented as a double, exactly rounded
-  }
-
   const i64 exp10 = exp_lit + exp_adjust;
   f64 d = 0;
 
-  if ( sig == 0 or exp10 < -342 - 19 ) {
-    d = 0.0;
-  } else if ( exp10 > 308 ) {
-    return fail(error::bad_number);      // guaranteed beyond dbl_max
-  } else if ( !truncated and sig < (u64(1) << 53) and exp10 >= -22 and exp10 <= 22 ) {
-    // clinger: one exact ieee op
-    d = f64(sig);
+#if defined(__micron_flt_eval_method) && __micron_flt_eval_method != 0
+  constexpr bool narrow = false;
+#else
+  constexpr bool narrow = true;
+#endif
+  if ( narrow and !truncated and sig <= (u64(1) << 53) and exp10 >= -22 and exp10 <= 22 ) {
+    // NOTE: both operands are exact in binary64
+    d = f64(i64(sig));
     d = exp10 < 0 ? d / pow10_exact.v[-exp10] : d * pow10_exact.v[exp10];
   } else if ( !truncated ) {
     if ( !compute_f64(exp10, sig, d) ) return fail(error::bad_number);
   } else {
-    // truncated significand: if w and w+1 agree the tail cannot matter
+    // NOTE: matching interval endpoints determine the rounded value
     f64 d1 = 0, d2 = 0;
     const bool o1 = compute_f64(exp10, sig, d1);
     const bool o2 = compute_f64(exp10, sig + 1, d2);
     if ( o1 and o2 and __builtin_bit_cast(u64, d1) == __builtin_bit_cast(u64, d2) ) {
       d = d1;
     } else if ( !o1 ) {
-      return fail(error::bad_number);      // even the lower bound is infinite
+      return fail(error::bad_number);
     } else if ( !__exact_boundary(p, len, start, exp_lit, d1, d) ) [[unlikely]] {
-      return fail(error::bad_number);      // rounded up into infinity
+      return fail(error::bad_number);
     }
   }
 
   out.tag = make_tag(kind::number, s_real, 0);
-  out.pay.f = neg ? -d : d;
+  out.pay.f = __builtin_bit_cast(f64, __builtin_bit_cast(u64, d) | (u64(neg) << 63));
   return max_t(i - start);
 }
+
+__micron_math_precise_end
 
 };      // namespace cjson::__num

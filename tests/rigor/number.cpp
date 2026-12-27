@@ -14,37 +14,31 @@
 #include <micron/types.hpp>
 #include <micron/vector.hpp>
 
-// number torture. two oracles, both independent of cjson's converter:
-//   1. c++ literals — the compiler's own decimal->double conversion is correctly
-//      rounded, so parse("<text>") must reproduce bit_cast(<same text as a literal>)
-//   2. micron's ryu — shortest-round-trip output of a random double must parse back to
-//      the identical bit pattern
-
 namespace
 {
-
-cjson::value
-num_of(const char *s)
+template<usize N>
+void
+packed(const char (&token)[N], f64 expected)
 {
-  cjson::value v{};
-  usize n = 0;
-  while ( s[n] ) ++n;
-  // parse through the whole pipeline so the number path sees real index-fed tokens
-  auto r = cjson::parse(s, n);
-  if ( r.is_second() ) {
-    v.tag = 0;
-    return v;
+  for ( usize offset = 0; offset < 16; ++offset ) {
+    for ( usize tail : { 0u, 1u, 7u, 8u, 16u } ) {
+      const usize end = offset + N - 1;
+      const usize len = end + tail;
+      auto *text = new u8[len];
+      for ( usize i = 0; i < len; ++i ) text[i] = '7';
+      for ( usize i = 0; i < N - 1; ++i ) text[offset + i] = token[i];
+      if ( tail ) text[end] = ',';
+      cjson::value v{};
+      sb::require(cjson::__num::read_number(text, len, offset, v), max_t(N - 1));
+      sb::require(v.tag, cjson::make_tag(cjson::kind::number, cjson::s_real, 0));
+      sb::require(__builtin_bit_cast(u64, v.pay.f), __builtin_bit_cast(u64, expected));
+      if ( tail ) {
+        text[end] = 0xff;
+        sb::require_true(cjson::__num::read_number(text, len, offset, v) < 0);
+      }
+      delete[] text;
+    }
   }
-  const cjson::doc &d = r.cast<cjson::doc>();
-  const auto root = d.root();
-  if ( root.type() != cjson::kind::number ) {
-    v.tag = 0;
-    return v;
-  }
-  v.tag = cjson::make_tag(cjson::kind::number, 0, 0);
-  v.pay.f = root.f64_or(0);
-  // stash exact subtype info through separate getters
-  return v;
 }
 
 bool
@@ -96,6 +90,28 @@ rejects(const char *s)
 int
 main()
 {
+  {
+    sb::test_case("packed decimal tokens stop at their own delimiter at every alignment");
+    cjson::value v{};
+    sb::require_true(cjson::__num::read_number(nullptr, 0, 0, v) < 0);
+    packed("0.00", 0.0);
+    packed("-0.00e+999", -0.0);
+    packed("1.2500000", 1.25);
+    packed("-372.96", -372.96);
+    packed("0.000000000000000000123456789012345678901", 1.23456789012345678901e-19);
+    packed("12.34567890", 12.34567890);
+    packed("-65.613616999999977", -65.613616999999977);
+    packed("123.4567890123456789", 123.4567890123456789);
+    packed("12345678901234567.89", 12345678901234567.89);
+    packed("123456789012345678.95", 123456789012345678.95);
+    packed("123456789012345678901.25e-20", 1.2345678901234567890125);
+    packed("1.00000000000000011102230246251565404236316680908203125", 1.0);
+    packed("1.000000000000000111022302462515654042363166809082031251", 1.0000000000000002);
+    packed("0.49E-0323", 5e-324);
+    packed("-0.24E-323", -0.0);
+    packed("1.7976931348623157E+0308", 1.7976931348623157e308);
+    sb::end_test_case();
+  }
   {
     sb::test_case("integers land exactly across the full 64-bit range");
     sb::require_true(i64_is("0", 0));
@@ -222,6 +238,8 @@ main()
       delete[] tmp;
       return r > 0 ? __builtin_bit_cast(u64, v.pay.f) : 0;
     };
+    static_assert(ct("123.4567890123456789", 20) == __builtin_bit_cast(u64, 123.4567890123456789));
+    static_assert(ct("-372.96", 7) == __builtin_bit_cast(u64, -372.96));
     static_assert(ct("1e23", 4) == __builtin_bit_cast(u64, 1e23));
     static_assert(ct("0.1", 3) == __builtin_bit_cast(u64, 0.1));
     static_assert(ct("5e-324", 6) == __builtin_bit_cast(u64, 5e-324));
