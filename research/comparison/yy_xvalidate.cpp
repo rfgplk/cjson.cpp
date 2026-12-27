@@ -4,17 +4,9 @@
 //  See accompanying file LICENSE or copy at
 //  http://www.boost.org/LICENSE_1_0.txt
 
-// differential validation against yyjson (0.12.x, built by scripts/vsbuild.sh into
-// research/comparison/.yyjson-build + libs/) and libc strtod. this tu is deliberately outside
-// the micron-only rule (research/comparison/ is the exemption): it exists to disagree with
-// cjson as loudly as possible.
-//   build: duck build research/comparison/yy_xvalidate.cpp -i ../micron/tests -i ../micron \
-//              -i ../micron/src -i research/comparison/.yyjson-build --lib yyjson --perf
-//   (or:   g++ -std=c++26 -O2 -march=native -fext-numeric-literals -I../micron -I../micron/src \
-//              -Icomparison/.yyjson-build research/comparison/yy_xvalidate.cpp libs/libyyjson.a -lpthread -o bin/yy_xvalidate)
-// MUST be FP-safe (--perf / -O2/-O3, never duck's default -Ofast): the strtod oracle
-// detects overflow via inf compares, which -ffinite-math-only folds to false.
-// exit 1 == pass (duck test contract)
+// compare with yyjson and strtod using scripts/vsbuild.sh research/comparison/yy_xvalidate.cpp
+// keep finite math disabled so the strtod overflow check can detect infinity
+// exit 1 means pass
 
 #include "../../src/cjson/cjson.hpp"
 

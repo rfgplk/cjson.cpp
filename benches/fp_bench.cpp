@@ -60,9 +60,10 @@ main(int argc, char **argv)
   const usize count = statuses.size();
 
   const u64 per_op = count ? count : 1;
-  constexpr u64 REPS = 2000;
+  // on-demand indexed traversal rescans a prefix on every lookup
+  const u64 reps = bench_output::quick ? 2 : 2000;
 
-  auto run = [&](const char *op, const char *impl, u64 per, auto &&f) { return mb::bench_one(op, impl, n, per, f, REPS); };
+  auto run = [&](const char *op, const char *impl, u64 per, auto &&f) { return mb::bench_one(op, impl, n, per, f, reps); };
 
   {
 

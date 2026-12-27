@@ -10,6 +10,7 @@
 namespace bench_output
 {
 inline bool json = false, legacy = false;
+inline bool quick = false, external = false;
 inline const char *section = "";
 inline const char *previous = nullptr;
 
@@ -32,7 +33,11 @@ parse(int &argc, char **argv, const char *title)
   const char *format = nullptr;
   for ( int i = 1; i < argc; ++i ) {
     auto arg = argv[i];
-    if ( equal(arg, "--json") || equal(arg, "--human") || equal(arg, "--legacy") ) {
+    if ( equal(arg, "--quick") ) {
+      quick = true;
+    } else if ( equal(arg, "--stat") ) {
+      external = true;
+    } else if ( equal(arg, "--json") || equal(arg, "--human") || equal(arg, "--legacy") ) {
       if ( format && !equal(arg, format) ) return false;
       format = arg;
       json = equal(arg, "--json");

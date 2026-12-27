@@ -259,9 +259,13 @@ print_header()
 print_row(const row &r)
 {
   if ( !bench_output::legacy ) {
-    bench_output::row(
-        r.op, r.impl, r.size,
-        { { "cyc/op", r.cyc_per_op }, { "IPC", r.ipc }, { "bmiss%", r.bmiss_rate * 100 }, { "ins/op", r.ins_per_op }, { "GB/s", r.gbps } });
+    const bool counted = r.cyc_per_op > 0;
+    bench_output::row(r.op, r.impl, r.size,
+                      { { "cyc/op", r.cyc_per_op, counted },
+                        { "IPC", r.ipc, counted },
+                        { "bmiss%", r.bmiss_rate * 100, counted },
+                        { "ins/op", r.ins_per_op, counted },
+                        { "GB/s", r.gbps } });
     return;
   }
   fmt2 gbs = to_fmt2(r.gbps);
@@ -388,6 +392,14 @@ template<typename Fn>
 [[gnu::noinline]] sample
 measure_once(Fn &&fn, u64 reps) noexcept
 {
+  // external perf groups need exclusive use of the hardware counters
+  if ( bench_output::external ) {
+    bbench::time_clock_mono clock{};
+    clock.begin();
+    for ( u64 i = 0; i < reps; ++i ) fn();
+    clock.end();
+    return { 0, 0, 0, 0, clock.template elapsed<bbench::time_resolution::ns>() };
+  }
   mem_events evs{ bbench::quiet{} };
   evs.open();
   bbench::time_clock_mono ck{};
@@ -409,6 +421,7 @@ bench_one(const char *op, const char *impl, u64 size, u64 bytes_per_op, Fn &&fn,
 
   u64 reps = TARGET_BYTES_PER_MEAS / (bytes_per_op == 0 ? 1 : bytes_per_op);
   if ( reps < MIN_REPS ) reps = MIN_REPS;
+  if ( bench_output::quick ) reps = 1 + (1u << 16) / (bytes_per_op ? bytes_per_op : 1);
   if ( reps > max_reps_override ) reps = max_reps_override;
 
   f64 cpo_samples[K_MEASUREMENTS];
@@ -442,6 +455,7 @@ inline void
 pin_cpu0()
 {
   micron::posix::cpu_set_t set;
+  if ( micron::posix::sched_getaffinity(0, sizeof(set), set) < 0 or !set.cpu_isset(0) ) return;
   set.cpu_zero();
   set.cpu_set(0);
   micron::posix::sched_setaffinity(0, sizeof(set), set);

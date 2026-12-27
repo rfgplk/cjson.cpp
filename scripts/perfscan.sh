@@ -1,22 +1,16 @@
 #!/bin/sh
-# perf-stat + hotspot sweep for one bench binary (user-space events only;
-# perf_event_paranoid=2 on this box permits them).
-#
-#   scripts/perfscan.sh bin/<bench> [args...]
-#
-# Note: 9 stat events > 6 Zen+ PMCs => perf multiplexes and scales; numbers are for
-# ranking pressure sources, exact ins/op comes from the bench's own bbench counters.
-set -e
-BIN="$1"
-shift || true
-EV=cycles:u,instructions:u,branches:u,branch-misses:u,cache-references:u,cache-misses:u,L1-dcache-load-misses:u,dTLB-load-misses:u,page-faults
+# keep hardware event sets small and disable the nested bbench counters
+set -eu
+binary=$1
+shift
+cpu=${CPU:-0}
+for events in cycles:u,instructions:u,branches:u,branch-misses:u,page-faults \
+              cycles:u,cache-misses:u,L1-dcache-load-misses:u,dTLB-load-misses:u
+do
+  taskset -c "$cpu" perf stat -e "$events" -- "$binary" --stat "$@" >/dev/null
+done
 
-echo "## perf stat ($BIN $*)"
-taskset -c 0 perf stat -e "$EV" -- "$BIN" "$@" 2>&1 >/dev/null | sed -n '/Performance counter/,$p'
-
-D=$(mktemp -d)
-trap 'rm -rf "$D"' EXIT
-taskset -c 0 perf record -q -g --call-graph fp -F 997 -o "$D/perf.data" -- "$BIN" "$@" >/dev/null 2>&1
-echo ""
-echo "## hotspots (flat self%, --call-graph fp, -F 997)"
-perf report --stdio --no-children --percent-limit 1 --sort symbol -i "$D/perf.data" 2>/dev/null | grep -vE '^#|^$|^\s*\|' | head -40
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+taskset -c "$cpu" perf record -q -e cycles:u -F 997 -o "$tmp/perf.data" -- "$binary" --stat "$@" >/dev/null
+perf report --stdio --no-children --percent-limit 1 --sort symbol -i "$tmp/perf.data" | head -60

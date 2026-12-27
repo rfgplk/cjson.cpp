@@ -12,6 +12,15 @@ library (installed at /usr/include/micron or as a sibling ../micron dev tree). N
 no STL, no other dependencies.
 
 Tests and benchmarks use the sibling ../micron tree for Snowball and bbench.
-Run python3 scripts/fetch_vs.py for the comparison checkouts. The comparison
-build also uses system headers for nlohmann, RapidJSON and Boost.JSON.
-Use python3 scripts/run_vs.py --list to list the comparison targets.
+Use Python 3.12 or later for the runners. The native runner uses duck when
+available and otherwise invokes g++ directly. CPU profiling requires Linux
+perf, taskset and access to user-space counters.
+
+For comparisons, install Git, gcc, g++, ar and the Boost development headers
+used by Boost.JSON. Run python3 scripts/fetch_vs.py to fetch all nine source
+trees and build their archives under /code/Git/cjson-vs-build. Use --dir PATH
+to change the checkout parent. Existing checkouts are left in place.
+
+Run python3 scripts/run_vs.py --list to list the comparison targets.
+Run python3 scripts/run_vs.py --fetch parse -- twitter to prepare just
+yyjson and simdjson and compare full document parsing.

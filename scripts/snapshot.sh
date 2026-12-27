@@ -4,7 +4,7 @@ set -eu
 cd "$(dirname "$0")/.."
 mkdir -p benches/results
 if [ "$#" -eq 0 ]; then
-  set -- bin/benches/* bin/vs/*
+  set -- bin/benches/* bin/vs/*_vs
 fi
 for target do
   name=$(basename "$target")
@@ -12,13 +12,16 @@ for target do
     *_vs) binary=bin/vs/$name ;;
     *) binary=bin/benches/$name ;;
   esac
-  [ "$name" != '*' ] || continue
+  case "$name" in
+    '*'|'*_vs') continue ;;
+    huge_vs) [ -f benches/corpora/web/1GB.json ] || continue ;;
+  esac
   [ -x "$binary" ] && [ -f "$binary" ] || { echo "missing $binary" >&2; exit 1; }
   out="benches/results/$name"
   echo "snapshot $binary -> $out"
   tmp=$(mktemp -d)
   trap 'rm -rf "$tmp"' EXIT
-  taskset -c 0 perf stat -j -o "$tmp/stat" -e cycles:u,instructions:u,branches:u,branch-misses:u,page-faults \
+  taskset -c "${CPU:-0}" perf stat -j -o "$tmp/stat" -e context-switches,minor-faults,major-faults,page-faults \
     -- "$binary" --legacy > "$tmp/table"
   test -s "$tmp/table"
   python3 - "$tmp/stat" "$tmp/metadata" "$name" <<'PY'

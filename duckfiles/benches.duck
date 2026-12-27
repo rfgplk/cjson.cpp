@@ -1,13 +1,14 @@
-# cjson benches
-# measurement builds: append  --perf --fp --no-ssp --no-lto  per line when profiling
-# comparison benches (yyjson/simdjson) are scripts/vsbuild.sh targets, not duck targets
-build benches/parse_bench.cpp -i ../micron -i ../micron/src -o bin/benches
-build benches/pipeline_bench.cpp -i ../micron -i ../micron/src -o bin/benches
-build benches/number_bench.cpp -i ../micron -i ../micron/src -o bin/benches
-build benches/minify_bench.cpp -i ../micron -i ../micron/src -o bin/benches
-build benches/utf8_bench.cpp -i ../micron -i ../micron/src -o bin/benches
-build benches/write_bench.cpp -i ../micron -i ../micron/src -o bin/benches
-build benches/corpus_bench.cpp -i ../micron -i ../micron/src -o bin/benches
-build benches/fp_bench.cpp -i ../micron -i ../micron/src -o bin/benches
-build benches/flash_bench.cpp --std c++26 -i ../micron -i ../micron/src -o bin/benches
-build benches/uarch_probe.cpp --std c++26 -i ../micron -i ../micron/src -o bin/benches
+# build comparison binaries with scripts/vsbuild.sh
+build benches/parse_bench.cpp --std c++26 -i ../micron -i ../micron/src --perf --fp --no-ssp --no-lto -f -o bin/benches
+build benches/pipeline_bench.cpp --std c++26 -i ../micron -i ../micron/src --perf --fp --no-ssp --no-lto -f -o bin/benches
+build benches/number_bench.cpp --std c++26 -i ../micron -i ../micron/src --perf --fp --no-ssp --no-lto -f -o bin/benches
+build benches/minify_bench.cpp --std c++26 -i ../micron -i ../micron/src --perf --fp --no-ssp --no-lto -f -o bin/benches
+build benches/utf8_bench.cpp --std c++26 -i ../micron -i ../micron/src --perf --fp --no-ssp --no-lto -f -o bin/benches
+build benches/write_bench.cpp --std c++26 -i ../micron -i ../micron/src --perf --fp --no-ssp --no-lto -f -o bin/benches
+build benches/corpus_bench.cpp --std c++26 -i ../micron -i ../micron/src --perf --fp --no-ssp --no-lto -f -o bin/benches
+build benches/fp_bench.cpp --std c++26 -i ../micron -i ../micron/src --perf --fp --no-ssp --no-lto -f -o bin/benches
+build benches/flash_bench.cpp --std c++26 -i ../micron -i ../micron/src --perf --fp --no-ssp --no-lto -f -o bin/benches
+build benches/uarch_probe.cpp --std c++26 -i ../micron -i ../micron/src --perf --fp --no-ssp --no-lto -f -o bin/benches
+build benches/memory_bench.cpp --std c++26 -i ../micron -i ../micron/src --perf --fp --no-ssp --no-lto -f -o bin/benches
+build benches/micro/scan_bench.cpp --std c++26 -i ../micron -i ../micron/src --perf --fp --no-ssp --no-lto -f -o bin/benches
+build benches/micro/build_bench.cpp --std c++26 -i ../micron -i ../micron/src --perf --fp --no-ssp --no-lto -f -o bin/benches
