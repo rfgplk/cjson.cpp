@@ -130,7 +130,7 @@ struct line {
     else {
       u64 vv = v;
       while ( vv ) {
-        tmp[n++] = '0' + (vv % 10);
+        tmp[n++] = static_cast<char>('0' + vv % 10);
         vv /= 10;
       }
     }
@@ -148,7 +148,7 @@ struct line {
       tmp[n++] = '0';
     else
       while ( w ) {
-        tmp[n++] = '0' + (w % 10);
+        tmp[n++] = static_cast<char>('0' + w % 10);
         w /= 10;
       }
     pad_to(end_col, n + 3);
@@ -168,7 +168,7 @@ struct line {
       tmp[n++] = '0';
     else
       while ( w ) {
-        tmp[n++] = '0' + (w % 10);
+        tmp[n++] = static_cast<char>('0' + w % 10);
         w /= 10;
       }
     while ( n ) buf[pos++] = tmp[--n];
@@ -196,7 +196,7 @@ struct line {
       tmp[n++] = '0';
     else
       while ( w ) {
-        tmp[n++] = '0' + (w % 10);
+        tmp[n++] = static_cast<char>('0' + w % 10);
         w /= 10;
       }
     while ( n ) buf[pos++] = tmp[--n];

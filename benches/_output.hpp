@@ -81,7 +81,7 @@ struct line {
         add(hex[c & 15]);
       } else {
         if ( c == '"' || c == '\\' ) add('\\');
-        add(c);
+        add(static_cast<char>(c));
       }
     }
     add('"');
@@ -112,7 +112,7 @@ struct line {
     }
     u64 whole = u64(x);
     const u64 scale = json ? 1000000 : 100;
-    u64 fraction = u64((x - f64(whole)) * scale + 0.5);
+    u64 fraction = u64((x - f64(whole)) * f64(scale) + 0.5);
     if ( fraction == scale ) {
       ++whole;
       fraction = 0;
