@@ -172,6 +172,12 @@ main()
   }
   {
     sb::test_case("the stage-2 bound accumulators equal the bound walks exactly");
+    auto walk = [](const cjson::doc &d, u8 ind) -> usize {
+      const auto *root = d.root().__raw();
+      sb::require_true(root != nullptr);
+      if ( !root ) return 0;
+      return cjson::__write::bound_slots(root, d.size()) + cjson::__write::pretty_extra(root, ind);
+    };
     const char *files[] = { "benches/corpora/64kb.json", "benches/corpora/128KB.json", "benches/corpora/twitter.json", "benches/corpora/1MB.json" };
     for ( const char *f : files ) {
       auto data = tutil::slurp(f);
@@ -179,23 +185,14 @@ main()
       auto r = cjson::parse(data.cbegin(), data.size(), cjson::opts{ .with_write_bound = true });
       sb::require_true(r.is_first());
       const cjson::doc &d = r.cast<cjson::doc>();
-      const auto *root = d.root().__raw();
-      if ( !root ) {
-        sb::require_true(false);
-        continue;
-      }
       const u8 indents[] = { 0, 2, 4 };
-      for ( const u8 ind : indents ) {
-        const usize walk = cjson::__write::bound_slots(root, d.size()) + cjson::__write::pretty_extra(root, ind);
-        sb::require(cjson::write_bound(d, cjson::style{ .indent = ind }), walk);
-      }
+      for ( const u8 ind : indents ) sb::require(cjson::write_bound(d, cjson::style{ .indent = ind }), walk(d, ind));
       // without the opt-in the doc carries no parts and write_bound falls back to the
       // walks — same value either way
       auto r2 = cjson::parse(data.cbegin(), data.size());
       sb::require_true(r2.is_first());
       const cjson::doc &d2 = r2.cast<cjson::doc>();
-      sb::require(cjson::write_bound(d2, cjson::style{}),
-                  cjson::__write::bound_slots(d2.root().__raw(), d2.size()) + cjson::__write::pretty_extra(d2.root().__raw(), 0));
+      sb::require(cjson::write_bound(d2, cjson::style{}), walk(d2, 0));
     }
     // raw-numbers docs land in bound_slots' default arm — pin that mirror too
     {
@@ -203,8 +200,7 @@ main()
       auto r = cjson::parse(j, 27, cjson::opts{ .numbers_as_raw = true, .with_write_bound = true });
       sb::require_true(r.is_first());
       const cjson::doc &d = r.cast<cjson::doc>();
-      const usize walk = cjson::__write::bound_slots(d.root().__raw(), d.size()) + cjson::__write::pretty_extra(d.root().__raw(), 2);
-      sb::require(cjson::write_bound(d, cjson::style{ .indent = 2 }), walk);
+      sb::require(cjson::write_bound(d, cjson::style{ .indent = 2 }), walk(d, 2));
     }
     sb::end_test_case();
   }

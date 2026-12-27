@@ -624,7 +624,7 @@ build_t(u8 *__restrict pool, usize len, const u32 *__restrict idx, const max_t n
         ci = none;
         break;
       }
-      ci -= back / sizeof(value);
+      ci -= static_cast<usize>(back / sizeof(value));
       ctn_len = get_len(vs[ci]);
       object = get_kind(vs[ci]) == kind::object;
     }
