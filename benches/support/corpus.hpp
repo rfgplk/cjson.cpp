@@ -47,6 +47,8 @@ inline constexpr const char *cases[] = { "64kb", "128KB", "256KB", "512KB", "twi
 inline const char *
 corpus_path(const char *name) noexcept
 {
+  if ( streq(name, "canada") ) return "benches/corpora/web/canada.json";
+  if ( streq(name, "countries.geo") ) return "benches/corpora/web/countries.geo.json";
   if ( streq(name, "64kb") ) return "benches/corpora/64kb.json";
   if ( streq(name, "128KB") ) return "benches/corpora/128KB.json";
   if ( streq(name, "256KB") ) return "benches/corpora/256KB.json";

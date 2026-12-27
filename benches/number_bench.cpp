@@ -62,7 +62,7 @@ rn_row(const char *op, const tok &t)
     cjson::value v{};
     const max_t r = cjson::__num::read_number(t.buf, t.len + 2, 0, v);
     mb::sink_bool(r >= 0);
-    mb::sink_u64 += v.pay.u;
+    mb::clobber(&v);
   }));
 }
 
@@ -104,6 +104,7 @@ main(int argc, char **argv)
       for ( u32 i = 0; i < 1024; i++ ) {
         cjson::value v{};
         mb::sink_bool(cjson::__num::read_number(mixbuf, w + 2, offs[i], v) >= 0);
+        mb::clobber(&v);
       }
     }));
   }
@@ -119,19 +120,7 @@ main(int argc, char **argv)
     }
   }
 
-  // ------------------------------------- read_number: the shapes the CORPUS actually has
-  //
-  // Every fraction row above starts from a 1-digit integer part, which is not what the
-  // corpora that lose to simdjson look like. These three are taken from the measured
-  // distributions (see the ins/B table in docs/ARCHITECTURE.md's cross-library findings):
-  //
-  //   canada.json   98% of fractions >= 8 digits, mean 14.6, 2-digit signed int part
-  //   countries.geo mean 5.7 fraction digits, only 0.8% >= 8 — SHORT fractions, and the
-  //                 regime where cjson is relatively worst (2.16x simdjson ins/B)
-  //   1GB.json      mean 5.2, 0% >= 8
-  //
-  // The short-fraction rows matter most: no 8-digit lane can fire there, so they isolate
-  // the per-digit and fixed-overhead cost from the SWAR gulp entirely.
+  // NOTE: short fractions and long coordinates exercise different digit counts
   {
     const char *fr[] = { "-65.613616999999977", "-5.716667", "-122.4194", "45.0", "-0.123456" };
     const char *fr_ops[] = { "rn/frac-canada", "rn/frac-geo6", "rn/frac-geo4", "rn/frac-geo1", "rn/frac-geo6z" };
@@ -167,6 +156,35 @@ main(int argc, char **argv)
       for ( u32 i = 0; i < 1024; i++ ) {
         cjson::value v{};
         mb::sink_bool(cjson::__num::read_number(fmixbuf, w + 2, foffs[i], v) >= 0);
+        mb::clobber(&v);
+      }
+    }));
+  }
+
+  // NOTE: measure short signed fractions with adjacent delimiters and exponents
+  {
+    static u8 text[32768];
+    static u32 offset[1024];
+    rng rg;
+    usize w = 0;
+    for ( u32 i = 0; i < 1024; ++i ) {
+      offset[i] = u32(w);
+      if ( rg.below(2) ) text[w++] = '-';
+      text[w++] = u8('0' + rg.below(10));
+      text[w++] = '.';
+      const u32 n = 1 + u32(rg.below(7));
+      for ( u32 j = 0; j < n; ++j ) text[w++] = u8('0' + rg.below(10));
+      text[w++] = 'e';
+      text[w++] = rg.below(2) ? '+' : '-';
+      text[w++] = u8('0' + rg.below(3));
+      text[w++] = u8('0' + rg.below(10));
+      text[w++] = ',';
+    }
+    mb::print_row(mb::bench_one("rn/exp-mixed1024", "cjson", w, w, [&] {
+      for ( u32 i = 0; i < 1024; ++i ) {
+        cjson::value v{};
+        mb::sink_bool(cjson::__num::read_number(text, w, offset[i], v) >= 0);
+        mb::clobber(&v);
       }
     }));
   }
