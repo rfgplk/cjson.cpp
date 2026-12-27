@@ -1,0 +1,159 @@
+### records_vs floats  (46081 B)
+   size(B)   op                            impl                            GB/s          cyc/op          ins/op         IPC      bmiss%
+---------------------------------------------------------------------------------------------------------------------------------------
+     46081   parse                         cjson/baseline                0.181       995849.82      1768836.98       1.776      0.2431
+     46081   parse                         cjson/current                 0.217       832117.65      1543807.95       1.855      0.0385
+     46081   parse                         cjson-reuse/baseline          0.178      1013136.51      1768330.64       1.745      0.2416
+     46081   parse                         cjson-reuse/current           0.220       827345.41      1543301.59       1.865      0.0347
+### uarch_probe canada  (2251051 B)
+   size(B)   op                            impl                            GB/s          cyc/op          ins/op         IPC      bmiss%
+---------------------------------------------------------------------------------------------------------------------------------------
+   2251051   parse/reuse                   cjson/baseline                0.504     17739077.50     58967590.31       3.324      0.2009
+   2251051   parse/reuse                   cjson/current                 0.559     16000221.88     50795356.88       3.175      0.2237
+### uarch_probe countries.geo  (256950 B)
+   size(B)   op                            impl                            GB/s          cyc/op          ins/op         IPC      bmiss%
+---------------------------------------------------------------------------------------------------------------------------------------
+    256950   parse/reuse                   cjson/baseline                0.357      2854003.47      8762327.59       3.070      0.8931
+    256950   parse/reuse                   cjson/current                 0.403      2528178.41      7559190.50       2.990      0.7218
+### build_bench floats  (46081 B)
+   size(B)   op                            impl                            GB/s          cyc/op          ins/op         IPC      bmiss%
+---------------------------------------------------------------------------------------------------------------------------------------
+     46081   validate/indexes              cjson/baseline                0.452       402769.44       798456.52       1.982      0.0058
+     46081   validate/indexes              cjson/current                 0.486       372094.22       798456.51       2.146      0.0053
+     46081   build/copy                    cjson/baseline               22.223         7144.15           48.31       0.007      0.0840
+     46081   build/copy                    cjson/current                21.955         7372.89           48.31       0.007      0.0840
+     46081   build/copy+dom                cjson/baseline                0.265       688982.99      1619625.51       2.351      0.2535
+     46081   build/copy+dom                cjson/current                 0.279       654957.95      1391803.49       2.125      0.0018
+     46081   build/copy+raw                cjson/baseline                0.687       265047.79       884545.40       3.337      0.0044
+     46081   build/copy+raw                cjson/current                 0.648       280856.04       884545.41       3.149      0.0044
+### build_bench countries.geo  (256950 B)
+   size(B)   op                            impl                            GB/s          cyc/op          ins/op         IPC      bmiss%
+---------------------------------------------------------------------------------------------------------------------------------------
+    256950   validate/indexes              cjson/baseline                0.571      1784314.03      3985108.69       2.233      1.3987
+    256950   validate/indexes              cjson/current                 0.455      2235888.41      3985108.81       1.782      1.4329
+    256950   build/copy                    cjson/baseline               18.339        53317.81           48.88       0.001      0.2364
+    256950   build/copy                    cjson/current                17.029        56411.94           48.91       0.001      0.2364
+    256950   build/copy+dom                cjson/baseline                0.294      3464476.44      7886126.81       2.276      0.7432
+    256950   build/copy+dom                cjson/current                 0.347      2927836.16      6682989.69       2.283      0.5216
+    256950   build/copy+raw                cjson/baseline                0.459      2216288.06      4554779.50       2.055      1.4220
+    256950   build/copy+raw                cjson/current                 0.431      2360705.47      4554779.53       1.929      1.4112
+### build_bench canada  (2251051 B)
+   size(B)   op                            impl                            GB/s          cyc/op          ins/op         IPC      bmiss%
+---------------------------------------------------------------------------------------------------------------------------------------
+   2251051   validate/indexes              cjson/baseline                0.633     13915250.56     24822370.69       1.784      0.2502
+   2251051   validate/indexes              cjson/current                 0.639     13957809.16     24822370.19       1.778      0.2483
+   2251051   build/copy                    cjson/baseline               15.820       552031.28           49.03       0.000      2.3419
+   2251051   build/copy                    cjson/current                15.694       560805.53           49.03       0.000      3.9627
+   2251051   build/copy+dom                cjson/baseline                0.263     32330030.69     53380802.84       1.651      0.1824
+   2251051   build/copy+dom                cjson/current                 0.318     27761661.50     45208567.75       1.628      0.1713
+   2251051   build/copy+raw                cjson/baseline                0.548     15951799.59     27501272.44       1.724      0.2547
+   2251051   build/copy+raw                cjson/current                 0.554     16001480.81     27501272.12       1.719      0.2577
+### build_bench digits  (60001 B)
+   size(B)   op                            impl                            GB/s          cyc/op          ins/op         IPC      bmiss%
+---------------------------------------------------------------------------------------------------------------------------------------
+     60001   validate/indexes              cjson/baseline                0.180      1319930.45      2340120.88       1.773      0.5835
+     60001   validate/indexes              cjson/current                 0.179      1323565.94      2340120.88       1.768      0.5858
+     60001   build/copy                    cjson/baseline               21.815         9564.26           48.41       0.005      0.3319
+     60001   build/copy                    cjson/current                21.991         9464.90           48.41       0.005      0.3315
+     60001   build/copy+dom                cjson/baseline                0.329       720586.58      1530190.62       2.124      0.0020
+     60001   build/copy+dom                cjson/current                 0.325       730195.25      1530190.62       2.096      0.0019
+     60001   build/copy+raw                cjson/baseline                0.162      1462961.64      2700193.81       1.846      0.6723
+     60001   build/copy+raw                cjson/current                 0.162      1466488.23      2700193.81       1.841      0.6721
+### build_bench objects  (45569 B)
+   size(B)   op                            impl                            GB/s          cyc/op          ins/op         IPC      bmiss%
+---------------------------------------------------------------------------------------------------------------------------------------
+     45569   validate/indexes              cjson/baseline                0.914       195889.59       408056.48       2.083      0.0048
+     45569   validate/indexes              cjson/current                 0.905       197697.18       408056.48       2.064      0.0055
+     45569   build/copy                    cjson/baseline               22.427         7088.59           48.30       0.007      0.1663
+     45569   build/copy                    cjson/current                22.289         7083.68           48.30       0.007      0.2494
+     45569   build/copy+dom                cjson/baseline                0.527       341233.40       637118.41       1.867      0.0060
+     45569   build/copy+dom                cjson/current                 0.564       318429.87       608446.40       1.911      0.0048
+     45569   build/copy+raw                cjson/baseline                0.643       279487.99       549441.39       1.966      0.0061
+     45569   build/copy+raw                cjson/current                 0.625       287818.76       549441.40       1.909      0.0058
+### number_bench
+   size(B)   op                            impl                            GB/s          cyc/op          ins/op         IPC      bmiss%
+---------------------------------------------------------------------------------------------------------------------------------------
+         1   rn/int-1                      cjson/baseline                0.083           46.26          103.00       2.227      0.0001
+         1   rn/int-1                      cjson/current                 0.112           34.38           73.00       2.124      0.0001
+         2   rn/int-2                      cjson/baseline                0.156           49.58          111.00       2.239      0.0002
+         2   rn/int-2                      cjson/current                 0.194           40.23           87.00       2.162      0.0002
+         4   rn/int-4                      cjson/baseline                0.279           54.25          125.00       2.304      0.0002
+         4   rn/int-4                      cjson/current                 0.245           63.97          138.00       2.157      0.0001
+         8   rn/int-8                      cjson/baseline                0.412           75.48          173.00       2.292      0.0003
+         8   rn/int-8                      cjson/current                 0.428           73.85          170.00       2.302      0.0001
+        12   rn/int-12                     cjson/baseline                0.614           74.66          161.00       2.156      0.0002
+        12   rn/int-12                     cjson/current                 0.549           85.88          175.00       2.038      0.0002
+        16   rn/int-16                     cjson/baseline                0.640           98.58          205.00       2.080      0.0005
+        16   rn/int-16                     cjson/current                 0.634           99.77          207.00       2.075      0.0003
+        19   rn/int-19                     cjson/baseline                0.825           90.54          182.00       2.010      0.0004
+        19   rn/int-19                     cjson/current                 0.809           92.20          182.00       1.974      0.0003
+        20   rn/int-20                     cjson/baseline                0.438          179.58          336.00       1.871      0.0008
+        20   rn/int-20                     cjson/current                 0.760          103.56          210.00       2.028      0.0003
+     11795   rn/int-mixed1024              cjson/baseline                0.536        86369.74       171494.11       1.986      0.2375
+     11795   rn/int-mixed1024              cjson/current                 0.517        89276.41       171978.11       1.926      0.1949
+         7   rn/frac-short                 cjson/baseline                0.258          106.13          229.00       2.158      0.0002
+         7   rn/frac-short                 cjson/current                 0.259          106.97          217.00       2.029      0.0002
+        10   rn/frac-8                     cjson/baseline                0.322          121.78          268.00       2.201      0.0003
+        10   rn/frac-8                     cjson/current                 0.344          115.00          211.00       1.835      0.0001
+        18   rn/frac-17                    cjson/baseline                0.425          167.74          317.00       1.890      0.0009
+        18   rn/frac-17                    cjson/current                 0.480          147.83          294.00       1.989      0.0002
+        25   rn/frac-24                    cjson/baseline                0.386          253.51          484.00       1.909      0.0008
+        25   rn/frac-24                    cjson/current                 0.416          236.91          454.00       1.916      0.0002
+        12   rn/leadzero                   cjson/baseline                0.406          116.14          255.00       2.196      0.0004
+        12   rn/leadzero                   cjson/current                 0.363          130.59          266.00       2.037      0.0002
+        19   rn/frac-canada                cjson/baseline                0.360          206.78          399.00       1.930      0.0005
+        19   rn/frac-canada                cjson/current                 0.450          166.87          321.00       1.924      0.0002
+         9   rn/frac-geo6                  cjson/baseline                0.285          124.43          260.00       2.089      0.0003
+         9   rn/frac-geo6                  cjson/current                 0.340          104.46          199.00       1.905      0.0001
+         9   rn/frac-geo4                  cjson/baseline                0.325          109.39          238.00       2.176      0.0001
+         9   rn/frac-geo4                  cjson/current                 0.312          114.04          238.00       2.087      0.0002
+         4   rn/frac-geo1                  cjson/baseline                0.196           80.54          175.00       2.173      0.0001
+         4   rn/frac-geo1                  cjson/current                 0.175           90.08          179.00       1.987      0.0001
+         9   rn/frac-geo6z                 cjson/baseline                0.326          109.19          235.00       2.152      0.0002
+         9   rn/frac-geo6z                 cjson/current                 0.303          117.22          220.00       1.877      0.0001
+     13629   rn/frac-mixed1024             cjson/baseline                0.278       194094.15       283004.15       1.458      3.7677
+     13629   rn/frac-mixed1024             cjson/current                 0.347       153308.18       246154.14       1.606      1.6328
+     11745   rn/exp-mixed1024              cjson/baseline                0.205       227035.75       318356.14       1.402      3.2216
+     11745   rn/exp-mixed1024              cjson/current                 0.276       168685.31       263978.13       1.565      2.2426
+         7   rn/exp+300                    cjson/baseline                0.179          155.11          308.00       1.986      0.0003
+         7   rn/exp+300                    cjson/current                 0.197          140.69          292.00       2.076      0.0002
+        23   rn/exp-308                    cjson/baseline                0.453          197.33          378.00       1.916      0.0004
+        23   rn/exp-308                    cjson/current                 0.475          191.38          362.00       1.891      0.0004
+        55   rn/bigint-halfway             cjson/baseline                0.123         1776.69         2841.00       1.599      0.6787
+        55   rn/bigint-halfway             cjson/current                 0.125         1732.19         2798.00       1.615      0.4202
+         1   itoa/u1                       cjson/baseline                0.222           17.29           33.00       1.909      0.0001
+         1   itoa/u1                       cjson/current                 0.235           16.41           33.00       2.011      0.0001
+         2   itoa/u2                       cjson/baseline                0.449           17.16           33.00       1.923      0.0001
+         2   itoa/u2                       cjson/current                 0.452           17.05           33.00       1.936      0.0001
+         4   itoa/u4                       cjson/baseline                0.637           24.43           47.00       1.924      0.0001
+         4   itoa/u4                       cjson/current                 0.650           23.83           47.00       1.972      0.0001
+         8   itoa/u8                       cjson/baseline                0.835           36.90           73.00       1.978      0.0001
+         8   itoa/u8                       cjson/current                 0.845           37.15           73.00       1.965      0.0001
+        16   itoa/u16                      cjson/baseline                0.915           68.66          132.00       1.923      0.0001
+        16   itoa/u16                      cjson/current                 0.923           68.08          132.00       1.939      0.0001
+        20   itoa/u20                      cjson/baseline                0.977           80.29          152.00       1.893      0.0002
+        20   itoa/u20                      cjson/current                 0.985           79.85          152.00       1.903      0.0001
+     10240   itoa/mixed1024                cjson/baseline                0.980        41049.68        76865.09       1.872      0.0547
+     10240   itoa/mixed1024                cjson/current                 0.976        41376.80        76865.09       1.858      0.0487
+        24   dtoa/0.0                      cjson/baseline                3.927           23.34           39.75       1.703      0.0004
+        24   dtoa/0.0                      cjson/current                 3.995           23.23           39.75       1.711      0.0005
+        24   dtoa/1.0                      cjson/baseline                2.223           40.41           82.75       2.048      0.0002
+        24   dtoa/1.0                      cjson/current                 2.366           39.70           82.75       2.085      0.0001
+        24   dtoa/0.1                      cjson/baseline                0.430          216.85          377.75       1.742      0.0014
+        24   dtoa/0.1                      cjson/current                 0.427          221.80          377.75       1.703      0.0009
+        24   dtoa/pi                       cjson/baseline                0.426          216.43          376.75       1.741      0.0009
+        24   dtoa/pi                       cjson/current                 0.437          215.66          376.75       1.747      0.0006
+        24   dtoa/1e-7                     cjson/baseline                0.439          214.41          379.75       1.771      0.0008
+        24   dtoa/1e-7                     cjson/current                 0.439          214.64          379.75       1.769      0.0007
+        24   dtoa/1e-4                     cjson/baseline                0.413          225.40          402.75       1.787      0.0012
+        24   dtoa/1e-4                     cjson/current                 0.409          230.97          402.75       1.744      0.0010
+        24   dtoa/1.5e300                  cjson/baseline                0.388          228.25          425.75       1.865      0.0010
+        24   dtoa/1.5e300                  cjson/current                 0.389          244.55          425.75       1.741      0.0014
+        24   dtoa/denorm                   cjson/baseline                0.896          105.10          194.75       1.853      0.0004
+        24   dtoa/denorm                   cjson/current                 0.944          100.33          194.75       1.941      0.0003
+        24   dtoa/dblmax                   cjson/baseline                0.422          221.65          388.75       1.754      0.0007
+        24   dtoa/dblmax                   cjson/current                 0.432          219.08          388.75       1.774      0.0006
+        24   dtoa/21digit                  cjson/baseline                0.431          219.04          391.75       1.789      0.0005
+        24   dtoa/21digit                  cjson/current                 0.442          214.69          391.75       1.825      0.0006
+      6144   dtoa/random256                cjson/baseline                0.446        54181.06        93171.06       1.720      0.2057
+      6144   dtoa/random256                cjson/current                 0.453        53539.56        93171.06       1.740      0.2444

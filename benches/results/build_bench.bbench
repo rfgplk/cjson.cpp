@@ -1,0 +1,47 @@
+   size(B)   op                            impl                            GB/s          cyc/op          ins/op         IPC      bmiss%
+---------------------------------------------------------------------------------------------------------------------------------------
+### tiny  (32 B)
+        32   validate/indexes              cjson                           1.17          107.57          402.00        3.74        0.00
+        32   build/copy                    cjson                          15.51            7.81           28.00        3.58        0.00
+        32   build/copy+dom                cjson                           0.84          150.69          533.00        3.54        0.00
+        32   build/copy+raw                cjson                           0.76          166.62          576.00        3.46        0.00
+### objects  (45569 B)
+     45569   validate/indexes              cjson                           1.61       111401.30       408056.46        3.66        0.00
+     45569   build/copy                    cjson                          27.47         5972.05           48.30        0.01        0.08
+     45569   build/copy+dom                cjson                           1.05       171384.37       608446.37        3.55        0.00
+     45569   build/copy+raw                cjson                           1.16       155079.46       549441.37        3.54        0.00
+### digits  (60001 B)
+     60001   validate/indexes              cjson                           0.28       859620.42      2340120.77        2.72        0.90
+     60001   build/copy                    cjson                          27.11         7971.54           48.41        0.01        0.11
+     60001   build/copy+dom                cjson                           0.65       367553.28      1530190.52        4.16        0.00
+     60001   build/copy+raw                cjson                           0.27       886637.26      2700193.65        3.05        0.51
+### dense  (33793 B)
+     33793   validate/indexes              cjson                           0.78       172516.64       618616.36        3.59        0.00
+     33793   build/copy                    cjson                          27.99         4355.60           48.23        0.01        0.06
+     33793   build/copy+dom                cjson                           0.69       193156.77       714942.29        3.70        0.00
+     33793   build/copy+raw                cjson                           0.61       220735.52       793793.30        3.60        0.00
+### floats  (46081 B)
+     46081   validate/indexes              cjson                           0.80       226579.58       798456.47        3.52        0.00
+     46081   build/copy                    cjson                          27.46         6004.36           48.31        0.01        0.08
+     46081   build/copy+dom                cjson                           0.45       410737.05      1391803.43        3.39        0.00
+     46081   build/copy+raw                cjson                           0.73       250345.53       884545.40        3.53        0.00
+### escapes  (38913 B)
+     38913   validate/indexes              cjson                           1.00       153049.48       296568.39        1.94        0.00
+     38913   build/copy                    cjson                          22.86         5822.83           48.26        0.01        0.07
+     38913   build/copy+dom                cjson                           0.85       180157.45       319678.33        1.77        0.00
+     38913   build/copy+raw                cjson                           0.86       178352.15       319681.33        1.79        0.00
+### spans  (59137 B)
+     59137   validate/indexes              cjson                           0.93       251771.57       503928.61        2.00        0.00
+     59137   build/copy                    cjson                          23.54         8740.13           48.40        0.01        0.11
+     59137   build/copy+dom                cjson                           0.58       400164.64       761278.53        1.90        0.00
+     59137   build/copy+raw                cjson                           0.60       390691.89       761281.53        1.95        0.00
+### utf8  (40961 B)
+     40961   validate/indexes              cjson                           3.18        49696.54       110200.39        2.22        0.01
+     40961   build/copy                    cjson                          21.73         6574.84           48.27        0.01        0.08
+     40961   build/copy+dom                cjson                           1.75        91196.56       167102.31        1.83        0.02
+     40961   build/copy+raw                cjson                           1.89        84832.04       167105.31        1.97        0.01
+### sparse  (33537 B)
+     33537   validate/indexes              cjson                          35.47         2949.30         7544.30        2.56        0.06
+     33537   build/copy                    cjson                          21.88         5326.85           48.22        0.01        0.12
+     33537   build/copy+dom                cjson                          11.35        10941.47        11708.24        1.07        0.06
+     33537   build/copy+raw                cjson                          11.72        10575.54        11711.24        1.11        0.05

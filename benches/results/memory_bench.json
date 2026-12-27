@@ -1,35 +1,36 @@
 {
   "benchmark": "memory_bench",
+  "logical_cpu": 2,
   "kernel": "7.3.11-300.fc45.x86_64",
   "cpu": "Intel(R) Core(TM) i7-5960X CPU @ 3.00GHz",
-  "revision": "4fd3e88213afc5de0cf1b151a308ec1d7a7e3b2c",
+  "revision": "8f5029eb193be6eba98d647d864a0fb63dfdfb73",
   "perf": [
     {
       "counter-value": "0.000000",
       "unit": "",
       "event": "context-switches:u",
-      "event-runtime": 1501003500,
+      "event-runtime": 1399203040,
       "pcnt-running": 100.0
     },
     {
-      "counter-value": "31444.000000",
+      "counter-value": "31445.000000",
       "unit": "",
       "event": "minor-faults:u",
-      "event-runtime": 1501003500,
+      "event-runtime": 1399203040,
       "pcnt-running": 100.0
     },
     {
       "counter-value": "0.000000",
       "unit": "",
       "event": "major-faults:u",
-      "event-runtime": 1501003500,
+      "event-runtime": 1399203040,
       "pcnt-running": 100.0
     },
     {
-      "counter-value": "31444.000000",
+      "counter-value": "31445.000000",
       "unit": "",
       "event": "page-faults:u",
-      "event-runtime": 1501003500,
+      "event-runtime": 1399203040,
       "pcnt-running": 100.0
     }
   ]

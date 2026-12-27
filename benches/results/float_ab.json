@@ -1,0 +1,1406 @@
+{
+  "baseline": "784bc61ad369419b02f2e59fb8f524417b55e1e5",
+  "current": "8f5029eb193be6eba98d647d864a0fb63dfdfb73",
+  "micron_parser": "1cd5ec0509179aa1371a597e2a09a86f6bb66f28",
+  "cpu": "Intel(R) Core(TM) i7-5960X CPU @ 3.00GHz",
+  "logical_cpu": 2,
+  "kernel": "7.3.11-300.fc45.x86_64",
+  "gcc": "16.2.1",
+  "rounds": 7,
+  "flags": {
+    "native": "duckfiles/benches.duck",
+    "comparison_driver": "chef --std c++26 --perf --fp --no-ssp --no-lto --def NDEBUG",
+    "comparison_libraries": [
+      "-O3",
+      "-march=native",
+      "-fno-lto",
+      "-fno-stack-protector",
+      "-fno-omit-frame-pointer",
+      "-funroll-loops",
+      "-DNDEBUG"
+    ]
+  },
+  "comparison_commits": {
+    "simdjson": "ebe5e1bf3c06f3ab3fdf352d70f541fb820aa7a0",
+    "yyjson": "9365ddc7061033df656578bf86040048b5b5531a",
+    "glaze": "94d3ed55493e2328fd0a08a526b38e07adae3fed",
+    "nlohmann": "55f93686c01528224f448c19128836e7df245f72",
+    "rapidjson": "297637bc0a0f00dc504dbc1a47ebdaa577f8ae19",
+    "boostjson": "64db9b700d5030f39c4f0cc466c14745c48b990c",
+    "jsoncpp": "89e2973c754a9c02a49974d839779b151e95afd6",
+    "parson": "ec53fb6528b45811df9db0db22cab96a94a96a11",
+    "cJSON": "c859b25da02955fef659d658b8f324b5cde87be3"
+  },
+  "bbench": {
+    "records_vs": [
+      {
+        "section": "floats",
+        "op": "parse",
+        "impl": "cjson",
+        "N": 46081,
+        "baseline": {
+          "cyc/op": 995849.824176,
+          "IPC": 1.776209,
+          "bmiss%": 0.243148,
+          "ins/op": 1768836.978022,
+          "GB/s": 0.181284
+        },
+        "current": {
+          "cyc/op": 832117.648352,
+          "IPC": 1.855276,
+          "bmiss%": 0.038462,
+          "ins/op": 1543807.945055,
+          "GB/s": 0.217343
+        }
+      },
+      {
+        "section": "floats",
+        "op": "parse",
+        "impl": "cjson-reuse",
+        "N": 46081,
+        "baseline": {
+          "cyc/op": 1013136.505495,
+          "IPC": 1.745402,
+          "bmiss%": 0.241573,
+          "ins/op": 1768330.637363,
+          "GB/s": 0.178018
+        },
+        "current": {
+          "cyc/op": 827345.406593,
+          "IPC": 1.865366,
+          "bmiss%": 0.034713,
+          "ins/op": 1543301.593407,
+          "GB/s": 0.219554
+        }
+      }
+    ],
+    "uarch_probe": [
+      {
+        "section": "canada",
+        "op": "parse/reuse",
+        "impl": "cjson",
+        "N": 2251051,
+        "baseline": {
+          "cyc/op": 17739077.5,
+          "IPC": 3.324163,
+          "bmiss%": 0.200941,
+          "ins/op": 58967590.3125,
+          "GB/s": 0.504335
+        },
+        "current": {
+          "cyc/op": 16000221.875,
+          "IPC": 3.174666,
+          "bmiss%": 0.223741,
+          "ins/op": 50795356.875,
+          "GB/s": 0.558613
+        }
+      },
+      {
+        "section": "countries.geo",
+        "op": "parse/reuse",
+        "impl": "cjson",
+        "N": 256950,
+        "baseline": {
+          "cyc/op": 2854003.46875,
+          "IPC": 3.070188,
+          "bmiss%": 0.893134,
+          "ins/op": 8762327.59375,
+          "GB/s": 0.357076
+        },
+        "current": {
+          "cyc/op": 2528178.40625,
+          "IPC": 2.989975,
+          "bmiss%": 0.721797,
+          "ins/op": 7559190.5,
+          "GB/s": 0.403427
+        }
+      }
+    ],
+    "build_bench": [
+      {
+        "section": "floats",
+        "op": "validate/indexes",
+        "impl": "cjson",
+        "N": 46081,
+        "baseline": {
+          "cyc/op": 402769.43956,
+          "IPC": 1.982416,
+          "bmiss%": 0.005832,
+          "ins/op": 798456.516484,
+          "GB/s": 0.451675
+        },
+        "current": {
+          "cyc/op": 372094.21978,
+          "IPC": 2.145845,
+          "bmiss%": 0.005314,
+          "ins/op": 798456.505495,
+          "GB/s": 0.486242
+        }
+      },
+      {
+        "section": "floats",
+        "op": "build/copy",
+        "impl": "cjson",
+        "N": 46081,
+        "baseline": {
+          "cyc/op": 7144.153846,
+          "IPC": 0.006762,
+          "bmiss%": 0.084034,
+          "ins/op": 48.307692,
+          "GB/s": 22.223011
+        },
+        "current": {
+          "cyc/op": 7372.89011,
+          "IPC": 0.006552,
+          "bmiss%": 0.084034,
+          "ins/op": 48.307692,
+          "GB/s": 21.954707
+        }
+      },
+      {
+        "section": "floats",
+        "op": "build/copy+dom",
+        "impl": "cjson",
+        "N": 46081,
+        "baseline": {
+          "cyc/op": 688982.989011,
+          "IPC": 2.350748,
+          "bmiss%": 0.253479,
+          "ins/op": 1619625.505495,
+          "GB/s": 0.264943
+        },
+        "current": {
+          "cyc/op": 654957.945055,
+          "IPC": 2.125027,
+          "bmiss%": 0.001815,
+          "ins/op": 1391803.494505,
+          "GB/s": 0.278607
+        }
+      },
+      {
+        "section": "floats",
+        "op": "build/copy+raw",
+        "impl": "cjson",
+        "N": 46081,
+        "baseline": {
+          "cyc/op": 265047.791209,
+          "IPC": 3.337305,
+          "bmiss%": 0.004356,
+          "ins/op": 884545.395604,
+          "GB/s": 0.686914
+        },
+        "current": {
+          "cyc/op": 280856.043956,
+          "IPC": 3.149462,
+          "bmiss%": 0.004384,
+          "ins/op": 884545.406593,
+          "GB/s": 0.647781
+        }
+      },
+      {
+        "section": "countries.geo",
+        "op": "validate/indexes",
+        "impl": "cjson",
+        "N": 256950,
+        "baseline": {
+          "cyc/op": 1784314.03125,
+          "IPC": 2.233412,
+          "bmiss%": 1.398717,
+          "ins/op": 3985108.6875,
+          "GB/s": 0.570853
+        },
+        "current": {
+          "cyc/op": 2235888.40625,
+          "IPC": 1.782338,
+          "bmiss%": 1.432933,
+          "ins/op": 3985108.8125,
+          "GB/s": 0.455078
+        }
+      },
+      {
+        "section": "countries.geo",
+        "op": "build/copy",
+        "impl": "cjson",
+        "N": 256950,
+        "baseline": {
+          "cyc/op": 53317.8125,
+          "IPC": 0.000917,
+          "bmiss%": 0.236407,
+          "ins/op": 48.875,
+          "GB/s": 18.338917
+        },
+        "current": {
+          "cyc/op": 56411.9375,
+          "IPC": 0.000867,
+          "bmiss%": 0.236407,
+          "ins/op": 48.90625,
+          "GB/s": 17.029067
+        }
+      },
+      {
+        "section": "countries.geo",
+        "op": "build/copy+dom",
+        "impl": "cjson",
+        "N": 256950,
+        "baseline": {
+          "cyc/op": 3464476.4375,
+          "IPC": 2.276282,
+          "bmiss%": 0.743207,
+          "ins/op": 7886126.8125,
+          "GB/s": 0.293984
+        },
+        "current": {
+          "cyc/op": 2927836.15625,
+          "IPC": 2.28257,
+          "bmiss%": 0.521551,
+          "ins/op": 6682989.6875,
+          "GB/s": 0.347419
+        }
+      },
+      {
+        "section": "countries.geo",
+        "op": "build/copy+raw",
+        "impl": "cjson",
+        "N": 256950,
+        "baseline": {
+          "cyc/op": 2216288.0625,
+          "IPC": 2.055139,
+          "bmiss%": 1.422033,
+          "ins/op": 4554779.5,
+          "GB/s": 0.45887
+        },
+        "current": {
+          "cyc/op": 2360705.46875,
+          "IPC": 1.929415,
+          "bmiss%": 1.411244,
+          "ins/op": 4554779.53125,
+          "GB/s": 0.430936
+        }
+      },
+      {
+        "section": "canada",
+        "op": "validate/indexes",
+        "impl": "cjson",
+        "N": 2251051,
+        "baseline": {
+          "cyc/op": 13915250.5625,
+          "IPC": 1.783825,
+          "bmiss%": 0.250235,
+          "ins/op": 24822370.6875,
+          "GB/s": 0.632791
+        },
+        "current": {
+          "cyc/op": 13957809.15625,
+          "IPC": 1.778386,
+          "bmiss%": 0.248256,
+          "ins/op": 24822370.1875,
+          "GB/s": 0.639175
+        }
+      },
+      {
+        "section": "canada",
+        "op": "build/copy",
+        "impl": "cjson",
+        "N": 2251051,
+        "baseline": {
+          "cyc/op": 552031.28125,
+          "IPC": 8.9e-05,
+          "bmiss%": 2.34192,
+          "ins/op": 49.03125,
+          "GB/s": 15.819843
+        },
+        "current": {
+          "cyc/op": 560805.53125,
+          "IPC": 8.7e-05,
+          "bmiss%": 3.962704,
+          "ins/op": 49.03125,
+          "GB/s": 15.693937
+        }
+      },
+      {
+        "section": "canada",
+        "op": "build/copy+dom",
+        "impl": "cjson",
+        "N": 2251051,
+        "baseline": {
+          "cyc/op": 32330030.6875,
+          "IPC": 1.651121,
+          "bmiss%": 0.182354,
+          "ins/op": 53380802.84375,
+          "GB/s": 0.262754
+        },
+        "current": {
+          "cyc/op": 27761661.5,
+          "IPC": 1.628453,
+          "bmiss%": 0.171331,
+          "ins/op": 45208567.75,
+          "GB/s": 0.318398
+        }
+      },
+      {
+        "section": "canada",
+        "op": "build/copy+raw",
+        "impl": "cjson",
+        "N": 2251051,
+        "baseline": {
+          "cyc/op": 15951799.59375,
+          "IPC": 1.724023,
+          "bmiss%": 0.254669,
+          "ins/op": 27501272.4375,
+          "GB/s": 0.54819
+        },
+        "current": {
+          "cyc/op": 16001480.8125,
+          "IPC": 1.71867,
+          "bmiss%": 0.257715,
+          "ins/op": 27501272.125,
+          "GB/s": 0.553979
+        }
+      },
+      {
+        "section": "digits",
+        "op": "validate/indexes",
+        "impl": "cjson",
+        "N": 60001,
+        "baseline": {
+          "cyc/op": 1319930.449275,
+          "IPC": 1.772912,
+          "bmiss%": 0.583503,
+          "ins/op": 2340120.884058,
+          "GB/s": 0.179586
+        },
+        "current": {
+          "cyc/op": 1323565.942029,
+          "IPC": 1.768043,
+          "bmiss%": 0.585831,
+          "ins/op": 2340120.884058,
+          "GB/s": 0.179329
+        }
+      },
+      {
+        "section": "digits",
+        "op": "build/copy",
+        "impl": "cjson",
+        "N": 60001,
+        "baseline": {
+          "cyc/op": 9564.26087,
+          "IPC": 0.005063,
+          "bmiss%": 0.331858,
+          "ins/op": 48.405797,
+          "GB/s": 21.815326
+        },
+        "current": {
+          "cyc/op": 9464.898551,
+          "IPC": 0.005114,
+          "bmiss%": 0.331492,
+          "ins/op": 48.405797,
+          "GB/s": 21.990646
+        }
+      },
+      {
+        "section": "digits",
+        "op": "build/copy+dom",
+        "impl": "cjson",
+        "N": 60001,
+        "baseline": {
+          "cyc/op": 720586.57971,
+          "IPC": 2.123535,
+          "bmiss%": 0.002003,
+          "ins/op": 1530190.623188,
+          "GB/s": 0.328996
+        },
+        "current": {
+          "cyc/op": 730195.246377,
+          "IPC": 2.095591,
+          "bmiss%": 0.001936,
+          "ins/op": 1530190.623188,
+          "GB/s": 0.324753
+        }
+      },
+      {
+        "section": "digits",
+        "op": "build/copy+raw",
+        "impl": "cjson",
+        "N": 60001,
+        "baseline": {
+          "cyc/op": 1462961.637681,
+          "IPC": 1.845704,
+          "bmiss%": 0.672345,
+          "ins/op": 2700193.811594,
+          "GB/s": 0.162223
+        },
+        "current": {
+          "cyc/op": 1466488.231884,
+          "IPC": 1.841265,
+          "bmiss%": 0.672091,
+          "ins/op": 2700193.811594,
+          "GB/s": 0.162044
+        }
+      },
+      {
+        "section": "objects",
+        "op": "validate/indexes",
+        "impl": "cjson",
+        "N": 45569,
+        "baseline": {
+          "cyc/op": 195889.586957,
+          "IPC": 2.083094,
+          "bmiss%": 0.004789,
+          "ins/op": 408056.478261,
+          "GB/s": 0.914167
+        },
+        "current": {
+          "cyc/op": 197697.184783,
+          "IPC": 2.064048,
+          "bmiss%": 0.005487,
+          "ins/op": 408056.478261,
+          "GB/s": 0.904969
+        }
+      },
+      {
+        "section": "objects",
+        "op": "build/copy",
+        "impl": "cjson",
+        "N": 45569,
+        "baseline": {
+          "cyc/op": 7088.586957,
+          "IPC": 0.006814,
+          "bmiss%": 0.166251,
+          "ins/op": 48.304348,
+          "GB/s": 22.427129
+        },
+        "current": {
+          "cyc/op": 7083.684783,
+          "IPC": 0.006821,
+          "bmiss%": 0.249377,
+          "ins/op": 48.304348,
+          "GB/s": 22.288698
+        }
+      },
+      {
+        "section": "objects",
+        "op": "build/copy+dom",
+        "impl": "cjson",
+        "N": 45569,
+        "baseline": {
+          "cyc/op": 341233.402174,
+          "IPC": 1.867104,
+          "bmiss%": 0.006004,
+          "ins/op": 637118.413043,
+          "GB/s": 0.526938
+        },
+        "current": {
+          "cyc/op": 318429.869565,
+          "IPC": 1.910771,
+          "bmiss%": 0.004758,
+          "ins/op": 608446.402174,
+          "GB/s": 0.563927
+        }
+      },
+      {
+        "section": "objects",
+        "op": "build/copy+raw",
+        "impl": "cjson",
+        "N": 45569,
+        "baseline": {
+          "cyc/op": 279487.98913,
+          "IPC": 1.965886,
+          "bmiss%": 0.006098,
+          "ins/op": 549441.391304,
+          "GB/s": 0.642716
+        },
+        "current": {
+          "cyc/op": 287818.76087,
+          "IPC": 1.908984,
+          "bmiss%": 0.005812,
+          "ins/op": 549441.402174,
+          "GB/s": 0.624846
+        }
+      }
+    ],
+    "number_bench": [
+      {
+        "section": "number_bench",
+        "op": "rn/int-1",
+        "impl": "cjson",
+        "N": 1,
+        "baseline": {
+          "cyc/op": 46.257751,
+          "IPC": 2.226657,
+          "bmiss%": 0.000139,
+          "ins/op": 103.000137,
+          "GB/s": 0.083013
+        },
+        "current": {
+          "cyc/op": 34.376015,
+          "IPC": 2.123578,
+          "bmiss%": 0.000136,
+          "ins/op": 73.000137,
+          "GB/s": 0.112117
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/int-2",
+        "impl": "cjson",
+        "N": 2,
+        "baseline": {
+          "cyc/op": 49.583588,
+          "IPC": 2.238647,
+          "bmiss%": 0.00018,
+          "ins/op": 111.000137,
+          "GB/s": 0.156459
+        },
+        "current": {
+          "cyc/op": 40.231754,
+          "IPC": 2.162474,
+          "bmiss%": 0.000161,
+          "ins/op": 87.000137,
+          "GB/s": 0.193932
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/int-4",
+        "impl": "cjson",
+        "N": 4,
+        "baseline": {
+          "cyc/op": 54.247715,
+          "IPC": 2.304247,
+          "bmiss%": 0.000189,
+          "ins/op": 125.000141,
+          "GB/s": 0.278587
+        },
+        "current": {
+          "cyc/op": 63.967922,
+          "IPC": 2.157334,
+          "bmiss%": 0.000131,
+          "ins/op": 138.000141,
+          "GB/s": 0.244774
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/int-8",
+        "impl": "cjson",
+        "N": 8,
+        "baseline": {
+          "cyc/op": 75.478195,
+          "IPC": 2.292055,
+          "bmiss%": 0.000326,
+          "ins/op": 173.000145,
+          "GB/s": 0.411622
+        },
+        "current": {
+          "cyc/op": 73.845596,
+          "IPC": 2.302103,
+          "bmiss%": 0.000145,
+          "ins/op": 170.000145,
+          "GB/s": 0.427837
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/int-12",
+        "impl": "cjson",
+        "N": 12,
+        "baseline": {
+          "cyc/op": 74.659058,
+          "IPC": 2.156472,
+          "bmiss%": 0.000218,
+          "ins/op": 161.000145,
+          "GB/s": 0.613771
+        },
+        "current": {
+          "cyc/op": 85.875832,
+          "IPC": 2.037828,
+          "bmiss%": 0.000235,
+          "ins/op": 175.000149,
+          "GB/s": 0.548952
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/int-16",
+        "impl": "cjson",
+        "N": 16,
+        "baseline": {
+          "cyc/op": 98.580044,
+          "IPC": 2.07953,
+          "bmiss%": 0.000532,
+          "ins/op": 205.000153,
+          "GB/s": 0.63962
+        },
+        "current": {
+          "cyc/op": 99.769962,
+          "IPC": 2.074774,
+          "bmiss%": 0.000287,
+          "ins/op": 207.000153,
+          "GB/s": 0.633921
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/int-19",
+        "impl": "cjson",
+        "N": 19,
+        "baseline": {
+          "cyc/op": 90.543732,
+          "IPC": 2.01008,
+          "bmiss%": 0.00038,
+          "ins/op": 182.000172,
+          "GB/s": 0.824512
+        },
+        "current": {
+          "cyc/op": 92.198694,
+          "IPC": 1.974,
+          "bmiss%": 0.000251,
+          "ins/op": 182.000172,
+          "GB/s": 0.809018
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/int-20",
+        "impl": "cjson",
+        "N": 20,
+        "baseline": {
+          "cyc/op": 179.577646,
+          "IPC": 1.871058,
+          "bmiss%": 0.000786,
+          "ins/op": 336.000234,
+          "GB/s": 0.437588
+        },
+        "current": {
+          "cyc/op": 103.560179,
+          "IPC": 2.027809,
+          "bmiss%": 0.000348,
+          "ins/op": 210.000215,
+          "GB/s": 0.760085
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/int-mixed1024",
+        "impl": "cjson",
+        "N": 11795,
+        "baseline": {
+          "cyc/op": 86369.740845,
+          "IPC": 1.985581,
+          "bmiss%": 0.237542,
+          "ins/op": 171494.107042,
+          "GB/s": 0.535602
+        },
+        "current": {
+          "cyc/op": 89276.408451,
+          "IPC": 1.926356,
+          "bmiss%": 0.194934,
+          "ins/op": 171978.107042,
+          "GB/s": 0.51696
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/frac-short",
+        "impl": "cjson",
+        "N": 7,
+        "baseline": {
+          "cyc/op": 106.131599,
+          "IPC": 2.1577,
+          "bmiss%": 0.000153,
+          "ins/op": 229.000153,
+          "GB/s": 0.258063
+        },
+        "current": {
+          "cyc/op": 106.972137,
+          "IPC": 2.028567,
+          "bmiss%": 0.000202,
+          "ins/op": 217.000153,
+          "GB/s": 0.258823
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/frac-8",
+        "impl": "cjson",
+        "N": 10,
+        "baseline": {
+          "cyc/op": 121.778934,
+          "IPC": 2.20071,
+          "bmiss%": 0.00029,
+          "ins/op": 268.000156,
+          "GB/s": 0.32156
+        },
+        "current": {
+          "cyc/op": 115.003986,
+          "IPC": 1.83472,
+          "bmiss%": 0.00012,
+          "ins/op": 211.000156,
+          "GB/s": 0.343867
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/frac-17",
+        "impl": "cjson",
+        "N": 18,
+        "baseline": {
+          "cyc/op": 167.737048,
+          "IPC": 1.889864,
+          "bmiss%": 0.000908,
+          "ins/op": 317.000185,
+          "GB/s": 0.424553
+        },
+        "current": {
+          "cyc/op": 147.833831,
+          "IPC": 1.988721,
+          "bmiss%": 0.000218,
+          "ins/op": 294.00018,
+          "GB/s": 0.480148
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/frac-24",
+        "impl": "cjson",
+        "N": 25,
+        "baseline": {
+          "cyc/op": 253.513393,
+          "IPC": 1.90917,
+          "bmiss%": 0.000832,
+          "ins/op": 484.000262,
+          "GB/s": 0.38594
+        },
+        "current": {
+          "cyc/op": 236.913013,
+          "IPC": 1.916316,
+          "bmiss%": 0.000231,
+          "ins/op": 454.000256,
+          "GB/s": 0.416361
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/leadzero",
+        "impl": "cjson",
+        "N": 12,
+        "baseline": {
+          "cyc/op": 116.140064,
+          "IPC": 2.195626,
+          "bmiss%": 0.000359,
+          "ins/op": 255.000156,
+          "GB/s": 0.405796
+        },
+        "current": {
+          "cyc/op": 130.59269,
+          "IPC": 2.036869,
+          "bmiss%": 0.000174,
+          "ins/op": 266.00016,
+          "GB/s": 0.363058
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/frac-canada",
+        "impl": "cjson",
+        "N": 19,
+        "baseline": {
+          "cyc/op": 206.784056,
+          "IPC": 1.92955,
+          "bmiss%": 0.000524,
+          "ins/op": 399.000204,
+          "GB/s": 0.360301
+        },
+        "current": {
+          "cyc/op": 166.867865,
+          "IPC": 1.923679,
+          "bmiss%": 0.000204,
+          "ins/op": 321.00019,
+          "GB/s": 0.450198
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/frac-geo6",
+        "impl": "cjson",
+        "N": 9,
+        "baseline": {
+          "cyc/op": 124.433121,
+          "IPC": 2.089477,
+          "bmiss%": 0.000275,
+          "ins/op": 260.000156,
+          "GB/s": 0.285473
+        },
+        "current": {
+          "cyc/op": 104.460583,
+          "IPC": 1.905026,
+          "bmiss%": 0.000105,
+          "ins/op": 199.000153,
+          "GB/s": 0.340273
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/frac-geo4",
+        "impl": "cjson",
+        "N": 9,
+        "baseline": {
+          "cyc/op": 109.389263,
+          "IPC": 2.175718,
+          "bmiss%": 9.3e-05,
+          "ins/op": 238.000153,
+          "GB/s": 0.325275
+        },
+        "current": {
+          "cyc/op": 114.044033,
+          "IPC": 2.086915,
+          "bmiss%": 0.000182,
+          "ins/op": 238.000156,
+          "GB/s": 0.311572
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/frac-geo1",
+        "impl": "cjson",
+        "N": 4,
+        "baseline": {
+          "cyc/op": 80.54211,
+          "IPC": 2.172778,
+          "bmiss%": 9.7e-05,
+          "ins/op": 175.000149,
+          "GB/s": 0.196223
+        },
+        "current": {
+          "cyc/op": 90.081242,
+          "IPC": 1.987097,
+          "bmiss%": 9e-05,
+          "ins/op": 179.000149,
+          "GB/s": 0.175223
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/frac-geo6z",
+        "impl": "cjson",
+        "N": 9,
+        "baseline": {
+          "cyc/op": 109.191532,
+          "IPC": 2.152183,
+          "bmiss%": 0.000213,
+          "ins/op": 235.000153,
+          "GB/s": 0.325556
+        },
+        "current": {
+          "cyc/op": 117.219128,
+          "IPC": 1.876828,
+          "bmiss%": 0.000129,
+          "ins/op": 220.000156,
+          "GB/s": 0.302774
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/frac-mixed1024",
+        "impl": "cjson",
+        "N": 13629,
+        "baseline": {
+          "cyc/op": 194094.14658,
+          "IPC": 1.458077,
+          "bmiss%": 3.767708,
+          "ins/op": 283004.14658,
+          "GB/s": 0.278149
+        },
+        "current": {
+          "cyc/op": 153308.18241,
+          "IPC": 1.605617,
+          "bmiss%": 1.632827,
+          "ins/op": 246154.136808,
+          "GB/s": 0.347368
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/exp-mixed1024",
+        "impl": "cjson",
+        "N": 11745,
+        "baseline": {
+          "cyc/op": 227035.745098,
+          "IPC": 1.402229,
+          "bmiss%": 3.221639,
+          "ins/op": 318356.142857,
+          "GB/s": 0.205084
+        },
+        "current": {
+          "cyc/op": 168685.308123,
+          "IPC": 1.564915,
+          "bmiss%": 2.242649,
+          "ins/op": 263978.12605,
+          "GB/s": 0.275954
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/exp+300",
+        "impl": "cjson",
+        "N": 7,
+        "baseline": {
+          "cyc/op": 155.110413,
+          "IPC": 1.985683,
+          "bmiss%": 0.000324,
+          "ins/op": 308.000168,
+          "GB/s": 0.178589
+        },
+        "current": {
+          "cyc/op": 140.686592,
+          "IPC": 2.075537,
+          "bmiss%": 0.000177,
+          "ins/op": 292.00016,
+          "GB/s": 0.196965
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/exp-308",
+        "impl": "cjson",
+        "N": 23,
+        "baseline": {
+          "cyc/op": 197.330937,
+          "IPC": 1.915565,
+          "bmiss%": 0.000404,
+          "ins/op": 378.000252,
+          "GB/s": 0.453215
+        },
+        "current": {
+          "cyc/op": 191.384145,
+          "IPC": 1.891485,
+          "bmiss%": 0.00037,
+          "ins/op": 362.000252,
+          "GB/s": 0.475384
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "rn/bigint-halfway",
+        "impl": "cjson",
+        "N": 55,
+        "baseline": {
+          "cyc/op": 1776.694768,
+          "IPC": 1.599037,
+          "bmiss%": 0.678712,
+          "ins/op": 2841.000905,
+          "GB/s": 0.122874
+        },
+        "current": {
+          "cyc/op": 1732.192001,
+          "IPC": 1.615295,
+          "bmiss%": 0.42022,
+          "ins/op": 2798.000879,
+          "GB/s": 0.125341
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "itoa/u1",
+        "impl": "cjson",
+        "N": 1,
+        "baseline": {
+          "cyc/op": 17.289196,
+          "IPC": 1.908715,
+          "bmiss%": 0.000127,
+          "ins/op": 33.000134,
+          "GB/s": 0.221859
+        },
+        "current": {
+          "cyc/op": 16.413719,
+          "IPC": 2.010521,
+          "bmiss%": 0.000127,
+          "ins/op": 33.000134,
+          "GB/s": 0.234988
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "itoa/u2",
+        "impl": "cjson",
+        "N": 2,
+        "baseline": {
+          "cyc/op": 17.162308,
+          "IPC": 1.922826,
+          "bmiss%": 0.000127,
+          "ins/op": 33.000134,
+          "GB/s": 0.449442
+        },
+        "current": {
+          "cyc/op": 17.047943,
+          "IPC": 1.935726,
+          "bmiss%": 0.000127,
+          "ins/op": 33.000134,
+          "GB/s": 0.451683
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "itoa/u4",
+        "impl": "cjson",
+        "N": 4,
+        "baseline": {
+          "cyc/op": 24.42757,
+          "IPC": 1.924061,
+          "bmiss%": 0.000109,
+          "ins/op": 47.000137,
+          "GB/s": 0.636975
+        },
+        "current": {
+          "cyc/op": 23.834049,
+          "IPC": 1.971974,
+          "bmiss%": 0.000109,
+          "ins/op": 47.000137,
+          "GB/s": 0.649704
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "itoa/u8",
+        "impl": "cjson",
+        "N": 8,
+        "baseline": {
+          "cyc/op": 36.89817,
+          "IPC": 1.978422,
+          "bmiss%": 9.5e-05,
+          "ins/op": 73.000141,
+          "GB/s": 0.835093
+        },
+        "current": {
+          "cyc/op": 37.149231,
+          "IPC": 1.965051,
+          "bmiss%": 9.5e-05,
+          "ins/op": 73.000141,
+          "GB/s": 0.844898
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "itoa/u16",
+        "impl": "cjson",
+        "N": 16,
+        "baseline": {
+          "cyc/op": 68.660038,
+          "IPC": 1.922518,
+          "bmiss%": 0.000143,
+          "ins/op": 132.000149,
+          "GB/s": 0.915063
+        },
+        "current": {
+          "cyc/op": 68.084858,
+          "IPC": 1.938759,
+          "bmiss%": 0.000143,
+          "ins/op": 132.000149,
+          "GB/s": 0.922985
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "itoa/u20",
+        "impl": "cjson",
+        "N": 20,
+        "baseline": {
+          "cyc/op": 80.292702,
+          "IPC": 1.893076,
+          "bmiss%": 0.000179,
+          "ins/op": 152.000181,
+          "GB/s": 0.97711
+        },
+        "current": {
+          "cyc/op": 79.854374,
+          "IPC": 1.903467,
+          "bmiss%": 0.000119,
+          "ins/op": 152.000181,
+          "GB/s": 0.98538
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "itoa/mixed1024",
+        "impl": "cjson",
+        "N": 10240,
+        "baseline": {
+          "cyc/op": 41049.682152,
+          "IPC": 1.872489,
+          "bmiss%": 0.054667,
+          "ins/op": 76865.09291,
+          "GB/s": 0.979957
+        },
+        "current": {
+          "cyc/op": 41376.797066,
+          "IPC": 1.857686,
+          "bmiss%": 0.048659,
+          "ins/op": 76865.09291,
+          "GB/s": 0.975753
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "dtoa/0.0",
+        "impl": "cjson",
+        "N": 24,
+        "baseline": {
+          "cyc/op": 23.342477,
+          "IPC": 1.702914,
+          "bmiss%": 0.000352,
+          "ins/op": 39.750232,
+          "GB/s": 3.927357
+        },
+        "current": {
+          "cyc/op": 23.22914,
+          "IPC": 1.711223,
+          "bmiss%": 0.000528,
+          "ins/op": 39.750232,
+          "GB/s": 3.994651
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "dtoa/1.0",
+        "impl": "cjson",
+        "N": 24,
+        "baseline": {
+          "cyc/op": 40.407343,
+          "IPC": 2.047901,
+          "bmiss%": 0.000234,
+          "ins/op": 82.750237,
+          "GB/s": 2.222855
+        },
+        "current": {
+          "cyc/op": 39.696936,
+          "IPC": 2.08455,
+          "bmiss%": 0.00014,
+          "ins/op": 82.750237,
+          "GB/s": 2.365693
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "dtoa/0.1",
+        "impl": "cjson",
+        "N": 24,
+        "baseline": {
+          "cyc/op": 216.852502,
+          "IPC": 1.741969,
+          "bmiss%": 0.001406,
+          "ins/op": 377.750283,
+          "GB/s": 0.430401
+        },
+        "current": {
+          "cyc/op": 221.798354,
+          "IPC": 1.703125,
+          "bmiss%": 0.000941,
+          "ins/op": 377.750283,
+          "GB/s": 0.426772
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "dtoa/pi",
+        "impl": "cjson",
+        "N": 24,
+        "baseline": {
+          "cyc/op": 216.432411,
+          "IPC": 1.74073,
+          "bmiss%": 0.000891,
+          "ins/op": 376.750283,
+          "GB/s": 0.42633
+        },
+        "current": {
+          "cyc/op": 215.663342,
+          "IPC": 1.746937,
+          "bmiss%": 0.000619,
+          "ins/op": 376.750278,
+          "GB/s": 0.437484
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "dtoa/1e-7",
+        "impl": "cjson",
+        "N": 24,
+        "baseline": {
+          "cyc/op": 214.405288,
+          "IPC": 1.77118,
+          "bmiss%": 0.000781,
+          "ins/op": 379.750283,
+          "GB/s": 0.438939
+        },
+        "current": {
+          "cyc/op": 214.635161,
+          "IPC": 1.769283,
+          "bmiss%": 0.000688,
+          "ins/op": 379.750278,
+          "GB/s": 0.439284
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "dtoa/1e-4",
+        "impl": "cjson",
+        "N": 24,
+        "baseline": {
+          "cyc/op": 225.396568,
+          "IPC": 1.786852,
+          "bmiss%": 0.001232,
+          "ins/op": 402.750283,
+          "GB/s": 0.413113
+        },
+        "current": {
+          "cyc/op": 230.974531,
+          "IPC": 1.7437,
+          "bmiss%": 0.000974,
+          "ins/op": 402.750283,
+          "GB/s": 0.409065
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "dtoa/1.5e300",
+        "impl": "cjson",
+        "N": 24,
+        "baseline": {
+          "cyc/op": 228.245751,
+          "IPC": 1.865315,
+          "bmiss%": 0.001048,
+          "ins/op": 425.750289,
+          "GB/s": 0.388377
+        },
+        "current": {
+          "cyc/op": 244.551682,
+          "IPC": 1.740942,
+          "bmiss%": 0.001363,
+          "ins/op": 425.750289,
+          "GB/s": 0.388736
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "dtoa/denorm",
+        "impl": "cjson",
+        "N": 24,
+        "baseline": {
+          "cyc/op": 105.095147,
+          "IPC": 1.853085,
+          "bmiss%": 0.00036,
+          "ins/op": 194.750255,
+          "GB/s": 0.895783
+        },
+        "current": {
+          "cyc/op": 100.327503,
+          "IPC": 1.941145,
+          "bmiss%": 0.000334,
+          "ins/op": 194.750249,
+          "GB/s": 0.944209
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "dtoa/dblmax",
+        "impl": "cjson",
+        "N": 24,
+        "baseline": {
+          "cyc/op": 221.648911,
+          "IPC": 1.753901,
+          "bmiss%": 0.000682,
+          "ins/op": 388.750283,
+          "GB/s": 0.4219
+        },
+        "current": {
+          "cyc/op": 219.081688,
+          "IPC": 1.774454,
+          "bmiss%": 0.000597,
+          "ins/op": 388.750283,
+          "GB/s": 0.432219
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "dtoa/21digit",
+        "impl": "cjson",
+        "N": 24,
+        "baseline": {
+          "cyc/op": 219.036982,
+          "IPC": 1.788512,
+          "bmiss%": 0.000468,
+          "ins/op": 391.750283,
+          "GB/s": 0.430526
+        },
+        "current": {
+          "cyc/op": 214.687283,
+          "IPC": 1.824748,
+          "bmiss%": 0.000594,
+          "ins/op": 391.750283,
+          "GB/s": 0.441834
+        }
+      },
+      {
+        "section": "number_bench",
+        "op": "dtoa/random256",
+        "impl": "cjson",
+        "N": 6144,
+        "baseline": {
+          "cyc/op": 54181.060117,
+          "IPC": 1.719624,
+          "bmiss%": 0.205651,
+          "ins/op": 93171.057185,
+          "GB/s": 0.446163
+        },
+        "current": {
+          "cyc/op": 53539.560117,
+          "IPC": 1.740228,
+          "bmiss%": 0.244441,
+          "ins/op": 93171.057185,
+          "GB/s": 0.452661
+        }
+      }
+    ]
+  },
+  "perf": [
+    {
+      "corpus": "canada",
+      "region": "reuse",
+      "current": {
+        "cycles": 5303664101.0,
+        "instructions": 11596623076.0,
+        "branches": 1852526976.0,
+        "branch-misses": 4263013.0,
+        "page-faults": 2341.0,
+        "major-faults": 0.0
+      },
+      "baseline": {
+        "cycles": 4778880379.0,
+        "instructions": 13459891892.0,
+        "branches": 2374382975.0,
+        "branch-misses": 4939123.0,
+        "page-faults": 2341.0,
+        "major-faults": 0.0
+      }
+    },
+    {
+      "corpus": "countries.geo",
+      "region": "reuse",
+      "current": {
+        "cycles": 1015914987.0,
+        "instructions": 1727808020.0,
+        "branches": 300913499.0,
+        "branch-misses": 2368544.0,
+        "page-faults": 502.0,
+        "major-faults": 0.0
+      },
+      "baseline": {
+        "cycles": 1173516185.0,
+        "instructions": 2002123295.0,
+        "branches": 375290323.0,
+        "branch-misses": 3791561.0,
+        "page-faults": 503.0,
+        "major-faults": 0.0
+      }
+    }
+  ]
+}

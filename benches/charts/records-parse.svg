@@ -46,218 +46,218 @@ text {font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sa
 <text x="16" y="594" text-anchor="start" font-size="17" font-weight="400" class="text">cJSON</text>
 <text x="321" y="154" text-anchor="end" font-size="16" font-weight="600" class="text">tiny</text>
 <rect x="216" y="168" width="115" height="40" class="slow"/>
-<text x="321" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">0.13</text>
+<text x="321" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">0.20</text>
 <rect x="216" y="208" width="115" height="40" class="near"/>
-<text x="321" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">0.20</text>
+<text x="321" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">0.30</text>
 <rect x="216" y="248" width="115" height="40" class="best"/>
-<text x="321" y="274" text-anchor="end" font-size="17" font-weight="600" class="text">0.22</text>
+<text x="321" y="274" text-anchor="end" font-size="17" font-weight="600" class="text">0.31</text>
 <rect x="216" y="288" width="115" height="40" class="near"/>
-<text x="321" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">0.20</text>
+<text x="321" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">0.30</text>
 <rect x="216" y="328" width="115" height="40" class="last"/>
-<text x="321" y="354" text-anchor="end" font-size="17" font-weight="400" class="text">0.07</text>
+<text x="321" y="354" text-anchor="end" font-size="17" font-weight="400" class="text">0.14</text>
 <rect x="216" y="368" width="115" height="40" class="last"/>
-<text x="321" y="394" text-anchor="end" font-size="17" font-weight="400" class="text">0.05</text>
+<text x="321" y="394" text-anchor="end" font-size="17" font-weight="400" class="text">0.12</text>
 <rect x="216" y="408" width="115" height="40" class="last"/>
-<text x="321" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">0.04</text>
+<text x="321" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">0.10</text>
 <rect x="216" y="448" width="115" height="40" class="last"/>
-<text x="321" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">0.02</text>
+<text x="321" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">0.04</text>
 <rect x="216" y="488" width="115" height="40" class="last"/>
-<text x="321" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">0.02</text>
+<text x="321" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">0.04</text>
 <rect x="216" y="528" width="115" height="40" class="last"/>
-<text x="321" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">0.03</text>
+<text x="321" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">0.06</text>
 <rect x="216" y="568" width="115" height="40" class="last"/>
-<text x="321" y="594" text-anchor="end" font-size="17" font-weight="400" class="text">0.04</text>
+<text x="321" y="594" text-anchor="end" font-size="17" font-weight="400" class="text">0.09</text>
 <rect x="216" y="128" width="1" height="480" class="rule"/>
 <text x="435" y="154" text-anchor="end" font-size="16" font-weight="600" class="text">objects</text>
-<rect x="331" y="168" width="114" height="40" class="best"/>
-<text x="435" y="194" text-anchor="end" font-size="17" font-weight="600" class="text">0.40</text>
-<rect x="331" y="208" width="114" height="40" class="best"/>
-<text x="435" y="234" text-anchor="end" font-size="17" font-weight="600" class="text">0.40</text>
-<rect x="331" y="248" width="114" height="40" class="mid"/>
-<text x="435" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">0.27</text>
-<rect x="331" y="288" width="114" height="40" class="slow"/>
-<text x="435" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">0.21</text>
+<rect x="331" y="168" width="114" height="40" class="mid"/>
+<text x="435" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">0.68</text>
+<rect x="331" y="208" width="114" height="40" class="mid"/>
+<text x="435" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">0.73</text>
+<rect x="331" y="248" width="114" height="40" class="best"/>
+<text x="435" y="274" text-anchor="end" font-size="17" font-weight="600" class="text">0.96</text>
+<rect x="331" y="288" width="114" height="40" class="near"/>
+<text x="435" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">0.87</text>
 <rect x="331" y="328" width="114" height="40" class="last"/>
-<text x="435" y="354" text-anchor="end" font-size="17" font-weight="400" class="text">0.07</text>
+<text x="435" y="354" text-anchor="end" font-size="17" font-weight="400" class="text">0.15</text>
 <rect x="331" y="368" width="114" height="40" class="last"/>
-<text x="435" y="394" text-anchor="end" font-size="17" font-weight="400" class="text">0.09</text>
+<text x="435" y="394" text-anchor="end" font-size="17" font-weight="400" class="text">0.29</text>
 <rect x="331" y="408" width="114" height="40" class="last"/>
-<text x="435" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">0.05</text>
+<text x="435" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">0.15</text>
 <rect x="331" y="448" width="114" height="40" class="last"/>
-<text x="435" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">0.03</text>
+<text x="435" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">0.06</text>
 <rect x="331" y="488" width="114" height="40" class="last"/>
-<text x="435" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">0.01</text>
+<text x="435" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">0.04</text>
 <rect x="331" y="528" width="114" height="40" class="last"/>
-<text x="435" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">0.01</text>
+<text x="435" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">0.06</text>
 <rect x="331" y="568" width="114" height="40" class="last"/>
-<text x="435" y="594" text-anchor="end" font-size="17" font-weight="400" class="text">0.03</text>
+<text x="435" y="594" text-anchor="end" font-size="17" font-weight="400" class="text">0.08</text>
 <rect x="331" y="128" width="1" height="480" class="rule"/>
 <text x="550" y="154" text-anchor="end" font-size="16" font-weight="600" class="text">digits</text>
-<rect x="445" y="168" width="115" height="40" class="mid"/>
-<text x="550" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">0.18</text>
+<rect x="445" y="168" width="115" height="40" class="near"/>
+<text x="550" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">0.47</text>
 <rect x="445" y="208" width="115" height="40" class="best"/>
-<text x="550" y="234" text-anchor="end" font-size="17" font-weight="600" class="text">0.25</text>
-<rect x="445" y="248" width="115" height="40" class="near"/>
-<text x="550" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">0.22</text>
-<rect x="445" y="288" width="115" height="40" class="last"/>
-<text x="550" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">0.12</text>
+<text x="550" y="234" text-anchor="end" font-size="17" font-weight="600" class="text">0.50</text>
+<rect x="445" y="248" width="115" height="40" class="slow"/>
+<text x="550" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">0.33</text>
+<rect x="445" y="288" width="115" height="40" class="slow"/>
+<text x="550" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">0.28</text>
 <rect x="445" y="328" width="115" height="40" class="last"/>
-<text x="550" y="354" text-anchor="end" font-size="17" font-weight="400" class="text">0.04</text>
+<text x="550" y="354" text-anchor="end" font-size="17" font-weight="400" class="text">0.09</text>
 <rect x="445" y="368" width="115" height="40" class="last"/>
-<text x="550" y="394" text-anchor="end" font-size="17" font-weight="400" class="text">0.04</text>
+<text x="550" y="394" text-anchor="end" font-size="17" font-weight="400" class="text">0.11</text>
 <rect x="445" y="408" width="115" height="40" class="last"/>
-<text x="550" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">0.03</text>
+<text x="550" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">0.06</text>
 <rect x="445" y="448" width="115" height="40" class="last"/>
-<text x="550" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">0.02</text>
-<rect x="445" y="488" width="115" height="40" class="layer"/>
-<text x="550" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">&lt;0.005</text>
+<text x="550" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">0.05</text>
+<rect x="445" y="488" width="115" height="40" class="last"/>
+<text x="550" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">0.01</text>
 <rect x="445" y="528" width="115" height="40" class="last"/>
-<text x="550" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">0.01</text>
+<text x="550" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">0.03</text>
 <rect x="445" y="568" width="115" height="40" class="last"/>
 <text x="550" y="594" text-anchor="end" font-size="17" font-weight="400" class="text">0.01</text>
 <rect x="445" y="128" width="1" height="480" class="rule"/>
 <text x="665" y="154" text-anchor="end" font-size="16" font-weight="600" class="text">dense</text>
-<rect x="560" y="168" width="115" height="40" class="near"/>
-<text x="665" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">0.17</text>
-<rect x="560" y="208" width="115" height="40" class="mid"/>
-<text x="665" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">0.15</text>
+<rect x="560" y="168" width="115" height="40" class="best"/>
+<text x="665" y="194" text-anchor="end" font-size="17" font-weight="600" class="text">0.43</text>
+<rect x="560" y="208" width="115" height="40" class="slow"/>
+<text x="665" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">0.27</text>
 <rect x="560" y="248" width="115" height="40" class="best"/>
-<text x="665" y="274" text-anchor="end" font-size="17" font-weight="600" class="text">0.20</text>
-<rect x="560" y="288" width="115" height="40" class="near"/>
-<text x="665" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">0.19</text>
+<text x="665" y="274" text-anchor="end" font-size="17" font-weight="600" class="text">0.43</text>
+<rect x="560" y="288" width="115" height="40" class="mid"/>
+<text x="665" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">0.32</text>
 <rect x="560" y="328" width="115" height="40" class="last"/>
-<text x="665" y="354" text-anchor="end" font-size="17" font-weight="400" class="text">0.03</text>
-<rect x="560" y="368" width="115" height="40" class="slow"/>
+<text x="665" y="354" text-anchor="end" font-size="17" font-weight="400" class="text">0.05</text>
+<rect x="560" y="368" width="115" height="40" class="last"/>
 <text x="665" y="394" text-anchor="end" font-size="17" font-weight="400" class="text">0.13</text>
-<rect x="560" y="408" width="115" height="40" class="slow"/>
-<text x="665" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">0.10</text>
+<rect x="560" y="408" width="115" height="40" class="last"/>
+<text x="665" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">0.18</text>
 <rect x="560" y="448" width="115" height="40" class="last"/>
-<text x="665" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">0.02</text>
+<text x="665" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">0.06</text>
 <rect x="560" y="488" width="115" height="40" class="last"/>
-<text x="665" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">0.01</text>
+<text x="665" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">0.03</text>
 <rect x="560" y="528" width="115" height="40" class="last"/>
-<text x="665" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">0.02</text>
+<text x="665" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">0.06</text>
 <rect x="560" y="568" width="115" height="40" class="last"/>
-<text x="665" y="594" text-anchor="end" font-size="17" font-weight="400" class="text">0.02</text>
+<text x="665" y="594" text-anchor="end" font-size="17" font-weight="400" class="text">0.05</text>
 <rect x="560" y="128" width="1" height="480" class="rule"/>
 <text x="779" y="154" text-anchor="end" font-size="16" font-weight="600" class="text">floats</text>
 <rect x="675" y="168" width="114" height="40" class="last"/>
-<text x="779" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">0.09</text>
+<text x="779" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">0.20</text>
 <rect x="675" y="208" width="114" height="40" class="last"/>
-<text x="779" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">0.09</text>
-<rect x="675" y="248" width="114" height="40" class="slow"/>
-<text x="779" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">0.18</text>
-<rect x="675" y="288" width="114" height="40" class="best"/>
-<text x="779" y="314" text-anchor="end" font-size="17" font-weight="600" class="text">0.29</text>
+<text x="779" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">0.20</text>
+<rect x="675" y="248" width="114" height="40" class="best"/>
+<text x="779" y="274" text-anchor="end" font-size="17" font-weight="600" class="text">0.70</text>
+<rect x="675" y="288" width="114" height="40" class="near"/>
+<text x="779" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">0.61</text>
 <rect x="675" y="328" width="114" height="40" class="last"/>
-<text x="779" y="354" text-anchor="end" font-size="17" font-weight="400" class="text">0.05</text>
+<text x="779" y="354" text-anchor="end" font-size="17" font-weight="400" class="text">0.18</text>
 <rect x="675" y="368" width="114" height="40" class="last"/>
-<text x="779" y="394" text-anchor="end" font-size="17" font-weight="400" class="text">0.07</text>
+<text x="779" y="394" text-anchor="end" font-size="17" font-weight="400" class="text">0.28</text>
 <rect x="675" y="408" width="114" height="40" class="last"/>
-<text x="779" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">0.08</text>
+<text x="779" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">0.29</text>
 <rect x="675" y="448" width="114" height="40" class="last"/>
-<text x="779" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">0.02</text>
+<text x="779" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">0.04</text>
 <rect x="675" y="488" width="114" height="40" class="last"/>
-<text x="779" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">0.01</text>
+<text x="779" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">0.02</text>
 <rect x="675" y="528" width="114" height="40" class="last"/>
-<text x="779" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">0.03</text>
+<text x="779" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">0.05</text>
 <rect x="675" y="568" width="114" height="40" class="last"/>
-<text x="779" y="594" text-anchor="end" font-size="17" font-weight="400" class="text">0.02</text>
+<text x="779" y="594" text-anchor="end" font-size="17" font-weight="400" class="text">0.05</text>
 <rect x="675" y="128" width="1" height="480" class="rule"/>
 <text x="894" y="154" text-anchor="end" font-size="16" font-weight="600" class="text">escapes</text>
 <rect x="789" y="168" width="115" height="40" class="mid"/>
-<text x="894" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">0.48</text>
+<text x="894" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">1.12</text>
 <rect x="789" y="208" width="115" height="40" class="mid"/>
-<text x="894" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">0.51</text>
+<text x="894" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">1.12</text>
 <rect x="789" y="248" width="115" height="40" class="best"/>
-<text x="894" y="274" text-anchor="end" font-size="17" font-weight="600" class="text">0.65</text>
-<rect x="789" y="288" width="115" height="40" class="slow"/>
-<text x="894" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">0.38</text>
+<text x="894" y="274" text-anchor="end" font-size="17" font-weight="600" class="text">1.54</text>
+<rect x="789" y="288" width="115" height="40" class="mid"/>
+<text x="894" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">1.17</text>
 <rect x="789" y="328" width="115" height="40" class="last"/>
-<text x="894" y="354" text-anchor="end" font-size="17" font-weight="400" class="text">0.08</text>
+<text x="894" y="354" text-anchor="end" font-size="17" font-weight="400" class="text">0.30</text>
 <rect x="789" y="368" width="115" height="40" class="last"/>
-<text x="894" y="394" text-anchor="end" font-size="17" font-weight="400" class="text">0.13</text>
+<text x="894" y="394" text-anchor="end" font-size="17" font-weight="400" class="text">0.48</text>
 <rect x="789" y="408" width="115" height="40" class="last"/>
-<text x="894" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">0.06</text>
+<text x="894" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">0.24</text>
 <rect x="789" y="448" width="115" height="40" class="last"/>
-<text x="894" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">0.02</text>
+<text x="894" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">0.11</text>
 <rect x="789" y="488" width="115" height="40" class="last"/>
-<text x="894" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">0.05</text>
+<text x="894" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">0.10</text>
 <rect x="789" y="528" width="115" height="40" class="last"/>
-<text x="894" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">0.07</text>
+<text x="894" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">0.13</text>
 <rect x="789" y="568" width="115" height="40" class="last"/>
-<text x="894" y="594" text-anchor="end" font-size="17" font-weight="400" class="text">0.07</text>
+<text x="894" y="594" text-anchor="end" font-size="17" font-weight="400" class="text">0.25</text>
 <rect x="789" y="128" width="1" height="480" class="rule"/>
 <text x="1009" y="154" text-anchor="end" font-size="16" font-weight="600" class="text">spans</text>
 <rect x="904" y="168" width="115" height="40" class="slow"/>
-<text x="1009" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">0.28</text>
+<text x="1009" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">0.79</text>
 <rect x="904" y="208" width="115" height="40" class="slow"/>
-<text x="1009" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">0.27</text>
+<text x="1009" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">0.78</text>
 <rect x="904" y="248" width="115" height="40" class="best"/>
-<text x="1009" y="274" text-anchor="end" font-size="17" font-weight="600" class="text">0.49</text>
+<text x="1009" y="274" text-anchor="end" font-size="17" font-weight="600" class="text">1.42</text>
 <rect x="904" y="288" width="115" height="40" class="mid"/>
-<text x="1009" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">0.39</text>
+<text x="1009" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">1.04</text>
 <rect x="904" y="328" width="115" height="40" class="last"/>
-<text x="1009" y="354" text-anchor="end" font-size="17" font-weight="400" class="text">0.06</text>
+<text x="1009" y="354" text-anchor="end" font-size="17" font-weight="400" class="text">0.19</text>
 <rect x="904" y="368" width="115" height="40" class="last"/>
-<text x="1009" y="394" text-anchor="end" font-size="17" font-weight="400" class="text">0.14</text>
+<text x="1009" y="394" text-anchor="end" font-size="17" font-weight="400" class="text">0.42</text>
 <rect x="904" y="408" width="115" height="40" class="last"/>
-<text x="1009" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">0.06</text>
+<text x="1009" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">0.22</text>
 <rect x="904" y="448" width="115" height="40" class="last"/>
-<text x="1009" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">0.02</text>
+<text x="1009" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">0.09</text>
 <rect x="904" y="488" width="115" height="40" class="last"/>
-<text x="1009" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">0.02</text>
+<text x="1009" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">0.07</text>
 <rect x="904" y="528" width="115" height="40" class="last"/>
-<text x="1009" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">0.03</text>
+<text x="1009" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">0.13</text>
 <rect x="904" y="568" width="115" height="40" class="last"/>
-<text x="1009" y="594" text-anchor="end" font-size="17" font-weight="400" class="text">0.08</text>
+<text x="1009" y="594" text-anchor="end" font-size="17" font-weight="400" class="text">0.14</text>
 <rect x="904" y="128" width="1" height="480" class="rule"/>
 <text x="1123" y="154" text-anchor="end" font-size="16" font-weight="600" class="text">utf8</text>
-<rect x="1019" y="168" width="114" height="40" class="mid"/>
-<text x="1123" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">0.39</text>
-<rect x="1019" y="208" width="114" height="40" class="best"/>
-<text x="1123" y="234" text-anchor="end" font-size="17" font-weight="600" class="text">0.55</text>
-<rect x="1019" y="248" width="114" height="40" class="near"/>
-<text x="1123" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">0.51</text>
+<rect x="1019" y="168" width="114" height="40" class="near"/>
+<text x="1123" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">1.51</text>
+<rect x="1019" y="208" width="114" height="40" class="near"/>
+<text x="1123" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">1.51</text>
+<rect x="1019" y="248" width="114" height="40" class="best"/>
+<text x="1123" y="274" text-anchor="end" font-size="17" font-weight="600" class="text">1.64</text>
 <rect x="1019" y="288" width="114" height="40" class="near"/>
-<text x="1123" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">0.54</text>
+<text x="1123" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">1.52</text>
 <rect x="1019" y="328" width="114" height="40" class="last"/>
-<text x="1123" y="354" text-anchor="end" font-size="17" font-weight="400" class="text">0.07</text>
+<text x="1123" y="354" text-anchor="end" font-size="17" font-weight="400" class="text">0.26</text>
 <rect x="1019" y="368" width="114" height="40" class="last"/>
-<text x="1123" y="394" text-anchor="end" font-size="17" font-weight="400" class="text">0.09</text>
+<text x="1123" y="394" text-anchor="end" font-size="17" font-weight="400" class="text">0.38</text>
 <rect x="1019" y="408" width="114" height="40" class="last"/>
-<text x="1123" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">0.08</text>
+<text x="1123" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">0.24</text>
 <rect x="1019" y="448" width="114" height="40" class="last"/>
-<text x="1123" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">0.05</text>
+<text x="1123" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">0.10</text>
 <rect x="1019" y="488" width="114" height="40" class="last"/>
-<text x="1123" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">0.02</text>
+<text x="1123" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">0.09</text>
 <rect x="1019" y="528" width="114" height="40" class="last"/>
-<text x="1123" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">0.04</text>
+<text x="1123" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">0.12</text>
 <rect x="1019" y="568" width="114" height="40" class="last"/>
-<text x="1123" y="594" text-anchor="end" font-size="17" font-weight="400" class="text">0.07</text>
+<text x="1123" y="594" text-anchor="end" font-size="17" font-weight="400" class="text">0.23</text>
 <rect x="1019" y="128" width="1" height="480" class="rule"/>
 <text x="1238" y="154" text-anchor="end" font-size="16" font-weight="600" class="text">sparse</text>
-<rect x="1133" y="168" width="115" height="40" class="near"/>
-<text x="1238" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">3.59</text>
-<rect x="1133" y="208" width="115" height="40" class="best"/>
-<text x="1238" y="234" text-anchor="end" font-size="17" font-weight="600" class="text">3.65</text>
+<rect x="1133" y="168" width="115" height="40" class="best"/>
+<text x="1238" y="194" text-anchor="end" font-size="17" font-weight="600" class="text">6.07</text>
+<rect x="1133" y="208" width="115" height="40" class="near"/>
+<text x="1238" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">5.40</text>
 <rect x="1133" y="248" width="115" height="40" class="last"/>
-<text x="1238" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">0.59</text>
-<rect x="1133" y="288" width="115" height="40" class="mid"/>
-<text x="1238" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">2.63</text>
+<text x="1238" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">1.80</text>
+<rect x="1133" y="288" width="115" height="40" class="near"/>
+<text x="1238" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">5.23</text>
 <rect x="1133" y="328" width="115" height="40" class="last"/>
-<text x="1238" y="354" text-anchor="end" font-size="17" font-weight="400" class="text">0.33</text>
+<text x="1238" y="354" text-anchor="end" font-size="17" font-weight="400" class="text">1.32</text>
 <rect x="1133" y="368" width="115" height="40" class="last"/>
-<text x="1238" y="394" text-anchor="end" font-size="17" font-weight="400" class="text">0.17</text>
+<text x="1238" y="394" text-anchor="end" font-size="17" font-weight="400" class="text">0.47</text>
 <rect x="1133" y="408" width="115" height="40" class="last"/>
-<text x="1238" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">0.44</text>
+<text x="1238" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">2.10</text>
 <rect x="1133" y="448" width="115" height="40" class="last"/>
-<text x="1238" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">0.04</text>
+<text x="1238" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">0.15</text>
 <rect x="1133" y="488" width="115" height="40" class="last"/>
-<text x="1238" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">0.07</text>
+<text x="1238" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">0.26</text>
 <rect x="1133" y="528" width="115" height="40" class="last"/>
-<text x="1238" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">0.13</text>
+<text x="1238" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">0.31</text>
 <rect x="1133" y="568" width="115" height="40" class="last"/>
-<text x="1238" y="594" text-anchor="end" font-size="17" font-weight="400" class="text">0.23</text>
+<text x="1238" y="594" text-anchor="end" font-size="17" font-weight="400" class="text">0.54</text>
 <rect x="1133" y="128" width="1" height="480" class="rule"/>
 </svg>

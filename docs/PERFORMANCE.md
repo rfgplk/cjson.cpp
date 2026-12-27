@@ -43,7 +43,90 @@ kept 29,593,978 bytes after the 5 MB fixture and 159,484,024 bytes after
 large-file. Capacity depends on the sequence of inputs. Release a worker's
 scratch after an unusually large document if that capacity is no longer useful.
 
-## Results on this host
+## Decimal conversion
+
+The number reader handles the JSON grammar and chooses signed integer,
+unsigned integer or binary64 storage. Both DOM and on-demand conversion
+use it. Raw numbers only need the token length. Micron supplies the
+bounded digit reader. The JSON reader keeps its own cached powers,
+overflow rules and exact midpoint comparison.
+
+[Paired measurements](../benches/results/float_ab.bbench) compare
+`784bc61` with `8f5029e` using the same updated workloads. The
+[JSON file](../benches/results/float_ab.json) includes the revisions,
+counter medians and comparison library versions. The full float record
+contains 5,120 numbers. Each mixed kernel row covers 1,024 numbers.
+The rows below use the median of seven alternating pairs on logical
+CPU 2 of a shared i7-5960X. The README charts use separate snapshots
+on CPU 0.
+
+| Workload | Cycles before | Cycles after | Change | Instruction change |
+| --- | ---: | ---: | ---: | ---: |
+| Float records, owning parse | 995,850 | 832,118 | −16.4% | −12.7% |
+| Float records, reuse | 1,013,137 | 827,345 | −18.3% | −12.7% |
+| Canada, reuse | 17,739,078 | 16,000,222 | −9.8% | −13.9% |
+| countries.geo, reuse | 2,854,003 | 2,528,178 | −11.4% | −13.7% |
+| Mixed fractions | 194,094 | 153,308 | −21.0% | −13.0% |
+| Mixed exponents | 227,036 | 168,685 | −25.7% | −17.1% |
+| Mixed integers | 86,370 | 89,276 | +3.4% | +0.3% |
+
+The [build benchmark](../benches/results/build_bench.bbench) restores
+the text and constructs a DOM from precomputed indexes. This cost fell
+14.1% on Canada and 15.5% on countries.geo. The single-digit control
+used the same instruction count and 1.3% more cycles. The
+[number benchmark](../benches/results/number_bench.bbench) also shows
+where the new reader still costs more. A single fractional digit used
+2.3% more instructions and the leading-zero example used 4.3% more.
+
+Separate `perf stat` runs include the entire reuse process. Instructions
+fell 13.8% on Canada and 13.7% on countries.geo. Branch misses fell 13.7%
+and 37.5% respectively. Whole-process cycles rose 11.0% on Canada and fell
+13.4% on countries.geo. The Canada process result and the timed parse
+loop differ in direction. Shared CPU load makes the cycle deltas less
+stable than retired instruction counts.
+
+The original reader probed for eight digits before handling a short
+fraction one digit at a time. The current reader consumes up to three
+integer digits first, handles a two-digit fraction directly, then uses
+bounded blocks for longer spans. It keeps nineteen significant digits,
+skips leading fractional zeros and remembers whether discarded digits
+were nonzero. For a nonzero discarded tail the reader rounds both
+endpoints of the interval. If the lower endpoint is finite and the
+endpoints disagree, a bigint comparison resolves the tie. The cached
+negative powers retain the rounding needed for division ties.
+
+GCC 16.2.1 lowers the byte mask to a trailing zero count and the exact
+scale to a signed conversion and one multiplication or division. Clang
+23.1.8 emits alignment-one loads and an ordinary `fdiv double` even with
+the fast math profile. A trial helper with nine arguments passed three
+on the stack and repeated scanning for tails. Its float build took 10.4%
+more cycles over three pairs. A second trial that probed short integers
+twice added 16.7% to mixed integer instructions. Both were dropped.
+
+Chef built the native benchmarks using `duckfiles/benches.duck`. For the
+comparison drivers it also defined `NDEBUG` and linked the archived
+libraries listed in the snapshot metadata. The Chef GCC profile adds
+scheduling and global common subexpression elimination flags to the
+drivers. For paired runs, build the same workload files against each
+version of `src` and save both executables. The optional Canada and
+countries.geo inputs come from `scripts/fetch_corpus.sh`.
+
+```sh
+chef batch parallel --wait duckfiles/benches.duck
+python3 scripts/ab.py number_bench 7 --cpu 2 --baseline /tmp/before/number_bench --current bin/benches/number_bench --json
+python3 scripts/ab.py build_bench 7 --cpu 2 --baseline /tmp/before/build_bench --current bin/benches/build_bench --json -- canada
+python3 scripts/ab.py records_vs 7 --cpu 2 --baseline /tmp/before/records_vs --current bin/vs/records_vs --json -- floats
+python3 scripts/uarch.py reuse countries.geo --core --rounds 7 --cpu 2 --baseline /tmp/before/uarch_probe --json
+```
+
+All 48 native suites passed, along with the freestanding gate, compile-time
+stress test and a 300,000-input comparison with `strtod`. The number,
+writer and byte fuzz tests passed under Clang ASan and UBSan. Number
+and writer suites also passed on i386, ARMv7 and AArch64. The packed
+tests cover unpadded input, sixteen alignments, delimiter handling,
+halfway cases, underflow, overflow and signed zero.
+
+## Earlier parser measurements
 
 The comparison uses the headers from `100c585` and `4fd3e88` with the same
 driver in each pair. The host was an Intel Core i7-5960X, Linux 7.3.11,

@@ -1,36 +1,36 @@
 {
   "benchmark": "corpus_vs",
-  "logical_cpu": 2,
+  "logical_cpu": 0,
   "kernel": "7.3.11-300.fc45.x86_64",
   "cpu": "Intel(R) Core(TM) i7-5960X CPU @ 3.00GHz",
-  "revision": "a221151f94e948f9d363b746f3cf51377307676b",
+  "revision": "8f5029eb193be6eba98d647d864a0fb63dfdfb73",
   "perf": [
     {
       "counter-value": "0.000000",
       "unit": "",
       "event": "context-switches:u",
-      "event-runtime": 589643772378,
+      "event-runtime": 440042947511,
       "pcnt-running": 100.0
     },
     {
-      "counter-value": "5225028.000000",
+      "counter-value": "5224944.000000",
       "unit": "",
       "event": "minor-faults:u",
-      "event-runtime": 589643772378,
+      "event-runtime": 440042947511,
       "pcnt-running": 100.0
     },
     {
       "counter-value": "0.000000",
       "unit": "",
       "event": "major-faults:u",
-      "event-runtime": 589643772378,
+      "event-runtime": 440042947511,
       "pcnt-running": 100.0
     },
     {
-      "counter-value": "5225028.000000",
+      "counter-value": "5224944.000000",
       "unit": "",
       "event": "page-faults:u",
-      "event-runtime": 589643772378,
+      "event-runtime": 440042947511,
       "pcnt-running": 100.0
     }
   ],

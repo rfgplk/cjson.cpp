@@ -6,114 +6,114 @@
     spread = 1 field from each of N records strided across all 100 statuses
     cyc/op is the ranking column — GB/s here is a per-contender SCAN RATE, since
     the lazy walks and the indexers do not read the same bytes.
-    631659   n1-head                       cjson-ondemand                  2.51       984266.81      1568260.03        1.59        6.45
-    631659   n1-head                       cjson-cursor                    2.46      1000553.94      1576259.09        1.58        6.41
-    631659   n1-head                       glaze-lazyjson                  0.50         1590.55         2399.50        1.51        0.00
-    631659   n1-head                       glaze-getview                   0.40         1904.42         2923.50        1.54        0.00
-    631659   n1-head                       simdjson-ondemand               3.02       781590.13      1302955.75        1.67        5.60
-    631659   n1-head                       yyjson                          0.61      2599627.53      2673856.06        1.03        1.76
-  -> cjson (best: cjson-ondemand) is 0.83x GB/s, 0.79x cyc/op vs best competitor (simdjson-ondemand) -- 2.51 vs 3.02 GB/s
+    631659   n1-head                       cjson-ondemand                  3.73       647399.22      1568278.97        2.42        4.70
+    631659   n1-head                       cjson-cursor                    2.73       910555.78      1576280.00        1.73        4.64
+    631659   n1-head                       glaze-lazyjson                  0.46         1738.66         2399.50        1.38        0.00
+    631659   n1-head                       glaze-getview                   0.38         2111.83         2923.50        1.38        0.00
+    631659   n1-head                       simdjson-ondemand               3.08       805489.66      1302955.69        1.62        6.19
+    631659   n1-head                       yyjson                          0.63      2635074.31      2673856.00        1.01        1.78
+  -> cjson (best: cjson-ondemand) is 1.21x GB/s, 1.24x cyc/op vs best competitor (simdjson-ondemand) -- 3.73 vs 3.08 GB/s
 
-    631659   n2-head                       cjson-ondemand                  2.44       984075.03      1571491.13        1.60        6.48
-    631659   n2-head                       cjson-cursor                    2.45       984551.44      1578603.13        1.60        6.39
-    631659   n2-head                       glaze-lazyjson                  0.99         5438.04         8520.51        1.57        0.00
-    631659   n2-head                       glaze-getview                   0.71         7681.80        12221.51        1.59        0.14
-    631659   n2-head                       simdjson-ondemand               3.23       757156.81      1305112.75        1.72        5.48
-    631659   n2-head                       yyjson                          0.63      2574436.91      2674777.66        1.04        1.76
-  -> cjson (best: cjson-cursor) is 0.76x GB/s, 0.77x cyc/op vs best competitor (simdjson-ondemand) -- 2.45 vs 3.23 GB/s
+    631659   n2-head                       cjson-ondemand                  4.41       558754.25      1571485.91        2.81        3.30
+    631659   n2-head                       cjson-cursor                    3.55       692883.09      1578592.00        2.28        4.42
+    631659   n2-head                       glaze-lazyjson                  1.43         3822.73         8520.51        2.23        0.00
+    631659   n2-head                       glaze-getview                   1.07         5165.44        12221.51        2.37        0.07
+    631659   n2-head                       simdjson-ondemand               5.07       485974.84      1305112.66        2.69        3.57
+    631659   n2-head                       yyjson                          0.63      2634820.94      2674777.88        1.02        1.77
+  -> cjson (best: cjson-ondemand) is 0.87x GB/s, 0.87x cyc/op vs best competitor (simdjson-ondemand) -- 4.41 vs 5.07 GB/s
 
-    631659   n4-head                       cjson-ondemand                  2.42      1015396.72      1585468.03        1.56        6.24
-    631659   n4-head                       cjson-cursor                    2.44      1013211.13      1591116.06        1.57        6.65
-    631659   n4-head                       glaze-lazyjson                  0.76        15457.23        24915.53        1.61        0.31
-    631659   n4-head                       glaze-getview                   0.37        31390.49        50968.53        1.62        0.11
-    631659   n4-head                       simdjson-ondemand               3.20       770842.69      1313362.69        1.70        5.86
-    631659   n4-head                       yyjson                          0.63      2578238.16      2676190.59        1.04        1.86
-  -> cjson (best: cjson-cursor) is 0.76x GB/s, 0.76x cyc/op vs best competitor (simdjson-ondemand) -- 2.44 vs 3.20 GB/s
+    631659   n4-head                       cjson-ondemand                  2.39      1031809.00      1584769.09        1.54        7.03
+    631659   n4-head                       cjson-cursor                    2.38      1040286.53      1590395.13        1.53        6.99
+    631659   n4-head                       glaze-lazyjson                  0.70        16482.27        24915.53        1.51        0.25
+    631659   n4-head                       glaze-getview                   0.41        28203.39        50968.53        1.81        0.06
+    631659   n4-head                       simdjson-ondemand               3.67       670570.69      1313362.75        1.96        4.47
+    631659   n4-head                       yyjson                          0.65      2556231.31      2676190.59        1.05        1.66
+  -> cjson (best: cjson-ondemand) is 0.65x GB/s, 0.65x cyc/op vs best competitor (simdjson-ondemand) -- 2.39 vs 3.67 GB/s
 
-    631659   n8-head                       cjson-ondemand                  2.30      1021986.88      1665137.09        1.63        4.51
-    631659   n8-head                       cjson-cursor                    2.20      1116263.91      1656972.09        1.48        6.21
-    631659   n8-head                       glaze-lazyjson                  0.55        83817.59       126496.61        1.51        0.70
-    631659   n8-head                       glaze-getview                   0.26       174380.63       263025.65        1.51        0.37
-    631659   n8-head                       simdjson-ondemand               2.86       854614.66      1359002.75        1.59        5.27
-    631659   n8-head                       yyjson                          0.63      2592686.09      2679195.59        1.03        1.63
-  -> cjson (best: cjson-ondemand) is 0.80x GB/s, 0.84x cyc/op vs best competitor (simdjson-ondemand) -- 2.30 vs 2.86 GB/s
+    631659   n8-head                       cjson-ondemand                  2.32      1068121.91      1657623.03        1.55        6.08
+    631659   n8-head                       cjson-cursor                    2.30      1079657.81      1653540.13        1.53        6.27
+    631659   n8-head                       glaze-lazyjson                  0.56        82618.90       126496.62        1.53        0.66
+    631659   n8-head                       glaze-getview                   0.26       171647.40       263025.65        1.53        0.36
+    631659   n8-head                       simdjson-ondemand               4.14       595463.47      1359006.63        2.28        3.58
+    631659   n8-head                       yyjson                          0.85      1935438.72      2679199.22        1.38        1.42
+  -> cjson (best: cjson-ondemand) is 0.56x GB/s, 0.56x cyc/op vs best competitor (simdjson-ondemand) -- 2.32 vs 4.14 GB/s
 
-    631659   n16-head                      cjson-ondemand                  1.84      1328615.53      2035422.19        1.53        4.07
-    631659   n16-head                      cjson-cursor                    2.13      1146451.84      1736355.22        1.51        5.72
-    631659   n16-head                      glaze-lazyjson                  0.31       301362.71       473087.76        1.57        1.13
-    631659   n16-head                      glaze-getview                   0.14       659784.63      1228251.88        1.86        0.87
-    631659   n16-head                      simdjson-ondemand               2.63       937564.56      1565520.72        1.67        2.82
-    631659   n16-head                      yyjson                          0.65      2567567.75      2685293.50        1.05        1.48
-  -> cjson (best: cjson-cursor) is 0.81x GB/s, 0.82x cyc/op vs best competitor (simdjson-ondemand) -- 2.13 vs 2.63 GB/s
+    631659   n16-head                      cjson-ondemand                  2.78       898845.41      1987785.97        2.21        2.96
+    631659   n16-head                      cjson-cursor                    3.25       767599.75      1729896.94        2.25        3.85
+    631659   n16-head                      glaze-lazyjson                  0.42       230110.18       473087.74        2.06        0.95
+    631659   n16-head                      glaze-getview                   0.17       559014.25      1228251.83        2.20        0.75
+    631659   n16-head                      simdjson-ondemand               3.84       648549.00      1565533.63        2.41        2.30
+    631659   n16-head                      yyjson                          0.87      1903120.19      2685306.31        1.41        1.42
+  -> cjson (best: cjson-cursor) is 0.85x GB/s, 0.84x cyc/op vs best competitor (simdjson-ondemand) -- 3.25 vs 3.84 GB/s
 
-    631659   n32-head                      cjson-ondemand                  1.12      2186871.84      3502931.41        1.60        1.85
-    631659   n32-head                      cjson-cursor                    2.32      1069879.13      1866175.06        1.74        4.24
-    631659   n32-head                      glaze-lazyjson                  0.15      1159198.97      1697460.14        1.46        1.17
-    631659   n32-head                      glaze-getview                   0.08      2233887.17      5016961.44        2.25        0.91
-    631659   n32-head                      simdjson-ondemand               1.84      1338434.53      2378285.84        1.78        1.69
-    631659   n32-head                      yyjson                          0.93      1753358.69      2697950.28        1.54        1.40
-  -> cjson (best: cjson-cursor) is 1.26x GB/s, 1.25x cyc/op vs best competitor (simdjson-ondemand) -- 2.32 vs 1.84 GB/s
+    631659   n32-head                      cjson-ondemand                  1.70      1469110.88      3287417.13        2.24        1.64
+    631659   n32-head                      cjson-cursor                    3.05       814973.19      1855182.97        2.28        3.41
+    631659   n32-head                      glaze-lazyjson                  0.21       810072.84      1697468.03        2.10        1.02
+    631659   n32-head                      glaze-getview                   0.07      2356909.67      5016969.51        2.13        0.88
+    631659   n32-head                      simdjson-ondemand               2.90       861342.94      2378316.69        2.76        1.21
+    631659   n32-head                      yyjson                          0.85      1930719.41      2697979.34        1.40        1.44
+  -> cjson (best: cjson-cursor) is 1.05x GB/s, 1.06x cyc/op vs best competitor (simdjson-ondemand) -- 3.05 vs 2.90 GB/s
 
-    631659   n64-head                      cjson-ondemand                  0.58      4295527.88      9132145.03        2.13        0.90
-    631659   n64-head                      cjson-cursor                    1.67      1479409.16      2222268.16        1.50        3.34
-    631659   n64-head                      glaze-lazyjson                  0.09      4149928.58      6217212.40        1.50        1.21
-    631659   n64-head                      glaze-getview                   0.03     11334527.33     19417798.79        1.71        1.20
-    631659   n64-head                      simdjson-ondemand               0.91      2694855.19      5483165.28        2.03        0.72
-    631659   n64-head                      yyjson                          0.65      2403411.94      2724971.72        1.13        1.64
-  -> cjson (best: cjson-cursor) is 1.85x GB/s, 1.82x cyc/op vs best competitor (simdjson-ondemand) -- 1.67 vs 0.91 GB/s
+    631659   n64-head                      cjson-ondemand                  0.69      3616280.94      8264798.72        2.29        0.96
+    631659   n64-head                      cjson-cursor                    2.40      1038271.44      2197340.00        2.12        2.82
+    631659   n64-head                      glaze-lazyjson                  0.13      3029013.56      6217229.00        2.05        1.10
+    631659   n64-head                      glaze-getview                   0.04      9341421.05     19417800.60        2.08        1.07
+    631659   n64-head                      simdjson-ondemand               1.20      2058525.47      5483191.06        2.66        0.72
+    631659   n64-head                      yyjson                          0.81      1912020.03      2724996.34        1.43        1.46
+  -> cjson (best: cjson-cursor) is 2.01x GB/s, 1.98x cyc/op vs best competitor (simdjson-ondemand) -- 2.40 vs 1.20 GB/s
 
-    631659   n1-spread                     cjson-ondemand                  2.56       967008.13      1568260.03        1.62        6.26
-    631659   n1-spread                     cjson-cursor                    2.35       992110.47      1576259.06        1.59        6.62
-    631659   n1-spread                     glaze-lazyjson                  0.50         1594.98         2399.50        1.50        0.00
-    631659   n1-spread                     glaze-getview                   0.42         1892.27         2923.50        1.54        0.00
-    631659   n1-spread                     simdjson-ondemand               3.19       769854.72      1302955.69        1.69        5.50
-    631659   n1-spread                     yyjson                          0.62      2606486.22      2673842.56        1.03        1.77
-  -> cjson (best: cjson-ondemand) is 0.80x GB/s, 0.80x cyc/op vs best competitor (simdjson-ondemand) -- 2.56 vs 3.19 GB/s
+    631659   n1-spread                     cjson-ondemand                  2.49       965979.25      1568279.06        1.62        6.36
+    631659   n1-spread                     cjson-cursor                    2.72       915744.50      1576280.00        1.72        4.88
+    631659   n1-spread                     glaze-lazyjson                  0.47         1704.07         2399.50        1.41        0.00
+    631659   n1-spread                     glaze-getview                   0.38         2117.82         2923.50        1.38        0.00
+    631659   n1-spread                     simdjson-ondemand               3.08       807349.44      1302955.72        1.61        6.19
+    631659   n1-spread                     yyjson                          0.61      2622747.47      2673842.63        1.02        1.77
+  -> cjson (best: cjson-cursor) is 0.88x GB/s, 0.88x cyc/op vs best competitor (simdjson-ondemand) -- 2.72 vs 3.08 GB/s
 
-    631659   n2-spread                     cjson-ondemand                  1.70      1463156.66      2351089.16        1.61        2.65
-    631659   n2-spread                     cjson-cursor                    1.70      1462272.03      2331013.16        1.59        2.59
-    631659   n2-spread                     glaze-lazyjson                  0.84      1521440.00      2347822.88        1.54        1.15
-    631659   n2-spread                     glaze-getview                   0.98      1305695.53      1996385.84        1.53        1.17
-    631659   n2-spread                     simdjson-ondemand               2.48       993648.44      1733326.75        1.74        2.29
-    631659   n2-spread                     yyjson                          0.62      2634131.00      2675212.53        1.02        1.79
-  -> cjson (best: cjson-ondemand) is 0.68x GB/s, 0.68x cyc/op vs best competitor (simdjson-ondemand) -- 1.70 vs 2.48 GB/s
+    631659   n2-spread                     cjson-ondemand                  2.58       969719.91      2258989.03        2.33        2.03
+    631659   n2-spread                     cjson-cursor                    2.57       970947.31      2331007.00        2.40        2.03
+    631659   n2-spread                     glaze-lazyjson                  1.16      1111003.09      2347822.75        2.11        1.05
+    631659   n2-spread                     glaze-getview                   1.30       989229.06      1996389.72        2.02        0.99
+    631659   n2-spread                     simdjson-ondemand               3.67       681567.91      1733330.63        2.54        1.67
+    631659   n2-spread                     yyjson                          0.87      1907550.91      2675216.31        1.40        1.41
+  -> cjson (best: cjson-ondemand) is 0.70x GB/s, 0.70x cyc/op vs best competitor (simdjson-ondemand) -- 2.58 vs 3.67 GB/s
 
-    631659   n4-spread                     cjson-ondemand                  1.06      2339306.09      3919160.41        1.68        1.45
-    631659   n4-spread                     cjson-cursor                    1.47      1674845.69      2706439.25        1.62        2.13
-    631659   n4-spread                     glaze-lazyjson                  0.41      4602182.88      7049611.75        1.53        1.17
-    631659   n4-spread                     glaze-getview                   0.49      3891617.25      5993240.56        1.54        1.24
-    631659   n4-spread                     simdjson-ondemand               1.74      1420685.88      2595430.88        1.83        1.32
-    631659   n4-spread                     yyjson                          0.63      2609176.47      2677502.56        1.03        1.79
-  -> cjson (best: cjson-cursor) is 0.84x GB/s, 0.85x cyc/op vs best competitor (simdjson-ondemand) -- 1.47 vs 1.74 GB/s
+    631659   n4-spread                     cjson-ondemand                  1.65      1515658.88      3643441.13        2.40        1.26
+    631659   n4-spread                     cjson-cursor                    2.21      1130373.16      2704438.03        2.39        1.74
+    631659   n4-spread                     glaze-lazyjson                  0.57      3346353.91      7049615.31        2.11        1.06
+    631659   n4-spread                     glaze-getview                   0.68      2821742.47      5993240.16        2.12        1.07
+    631659   n4-spread                     simdjson-ondemand               2.42      1031644.66      2595430.72        2.52        1.09
+    631659   n4-spread                     yyjson                          0.88      1876788.88      2677502.28        1.43        1.42
+  -> cjson (best: cjson-cursor) is 0.91x GB/s, 0.91x cyc/op vs best competitor (simdjson-ondemand) -- 2.21 vs 2.42 GB/s
 
-    631659   n8-spread                     cjson-ondemand                  0.63      3947201.97      6798782.88        1.72        0.97
-    631659   n8-spread                     cjson-cursor                    1.38      1795032.09      2857388.25        1.59        2.05
-    631659   n8-spread                     glaze-lazyjson                  0.20     10332298.41     15668171.50        1.52        1.15
-    631659   n8-spread                     glaze-getview                   0.24      8669058.19     13324618.06        1.54        1.21
-    631659   n8-spread                     simdjson-ondemand               1.12      2212683.94      4178421.09        1.89        0.89
-    631659   n8-spread                     yyjson                          0.63      2607163.47      2681918.50        1.03        1.78
-  -> cjson (best: cjson-cursor) is 1.24x GB/s, 1.23x cyc/op vs best competitor (simdjson-ondemand) -- 1.38 vs 1.12 GB/s
+    631659   n8-spread                     cjson-ondemand                  0.96      2611188.94      6184557.41        2.37        0.93
+    631659   n8-spread                     cjson-cursor                    1.71      1461407.03      2854173.09        1.95        1.72
+    631659   n8-spread                     glaze-lazyjson                  0.24      9030253.09     15668170.75        1.74        1.10
+    631659   n8-spread                     glaze-getview                   0.31      6925001.06     13324608.31        1.92        1.04
+    631659   n8-spread                     simdjson-ondemand               1.47      1683457.47      4178420.91        2.48        0.75
+    631659   n8-spread                     yyjson                          0.86      1907738.59      2681918.31        1.41        1.41
+  -> cjson (best: cjson-cursor) is 1.16x GB/s, 1.15x cyc/op vs best competitor (simdjson-ondemand) -- 1.71 vs 1.47 GB/s
 
-    631659   n16-spread                    cjson-ondemand                  0.34      7231486.91     12783270.78        1.77        0.73
-    631659   n16-spread                    cjson-cursor                    1.33      1860346.50      2991479.28        1.61        2.01
-    631659   n16-spread                    glaze-lazyjson                  0.10     21720137.69     33601724.56        1.55        1.16
-    631659   n16-spread                    glaze-getview                   0.14     16417647.84     28565257.19        1.74        1.08
-    631659   n16-spread                    simdjson-ondemand               0.80      3126769.69      7468258.31        2.39        0.66
-    631659   n16-spread                    yyjson                          0.98      1690280.44      2690860.25        1.59        1.39
-  -> cjson (best: cjson-cursor) is 1.36x GB/s, 0.91x cyc/op vs best competitor (yyjson) -- 1.33 vs 0.98 GB/s
+    631659   n16-spread                    cjson-ondemand                  0.55      4521157.03     11465328.97        2.54        0.75
+    631659   n16-spread                    cjson-cursor                    2.24      1115925.44      2985620.03        2.68        1.57
+    631659   n16-spread                    glaze-lazyjson                  0.16     14412610.59     33601722.16        2.33        1.04
+    631659   n16-spread                    glaze-getview                   0.19     12119442.34     28565250.53        2.36        0.97
+    631659   n16-spread                    simdjson-ondemand               0.95      2629831.00      7468251.13        2.84        0.58
+    631659   n16-spread                    yyjson                          0.92      1805460.22      2690852.28        1.49        1.39
+  -> cjson (best: cjson-cursor) is 2.35x GB/s, 2.36x cyc/op vs best competitor (simdjson-ondemand) -- 2.24 vs 0.95 GB/s
 
-    631659   n32-spread                    cjson-ondemand                  0.28      8887998.25     24719716.25        2.78        0.61
-    631659   n32-spread                    cjson-cursor                    1.95      1274339.19      3139067.13        2.46        1.53
-    631659   n32-spread                    glaze-lazyjson                  0.08     30257443.94     69342999.94        2.29        1.07
-    631659   n32-spread                    glaze-getview                   0.06     37106487.59     58958833.84        1.59        1.13
-    631659   n32-spread                    simdjson-ondemand               0.35      7053539.94     14030331.66        1.99        0.55
-    631659   n32-spread                    yyjson                          0.62      2639254.66      2708808.53        1.03        1.83
-  -> cjson (best: cjson-cursor) is 3.14x GB/s, 2.07x cyc/op vs best competitor (yyjson) -- 1.95 vs 0.62 GB/s
+    631659   n32-spread                    cjson-ondemand                  0.29      8619473.16     21999328.94        2.55        0.66
+    631659   n32-spread                    cjson-cursor                    1.97      1269272.19      3127036.06        2.46        1.60
+    631659   n32-spread                    glaze-lazyjson                  0.08     30812107.75     69343008.44        2.25        1.04
+    631659   n32-spread                    glaze-getview                   0.10     24564422.78     58958834.72        2.40        0.97
+    631659   n32-spread                    simdjson-ondemand               0.57      4409230.06     14030345.59        3.18        0.49
+    631659   n32-spread                    yyjson                          0.96      1707623.50      2708823.25        1.59        1.36
+  -> cjson (best: cjson-cursor) is 2.05x GB/s, 1.35x cyc/op vs best competitor (yyjson) -- 1.97 vs 0.96 GB/s
 
-    631659   n64-spread                    cjson-ondemand                  0.13     18790429.03     33463984.78        1.78        0.62
-    631659   n64-spread                    cjson-cursor                    1.53      1619239.44      2966143.22        1.83        1.89
-    631659   n64-spread                    glaze-lazyjson                  0.03     54902622.59     96058292.03        1.75        1.13
-    631659   n64-spread                    glaze-getview                   0.03     53240823.72     81340812.13        1.53        1.26
-    631659   n64-spread                    simdjson-ondemand               0.25      9554215.63     18848905.03        1.97        0.52
-    631659   n64-spread                    yyjson                          0.60      2709948.78      2737099.72        1.01        1.94
-  -> cjson (best: cjson-cursor) is 2.55x GB/s, 1.67x cyc/op vs best competitor (yyjson) -- 1.53 vs 0.60 GB/s
+    631659   n64-spread                    cjson-ondemand                  0.18     13987242.50     29724147.28        2.13        0.64
+    631659   n64-spread                    cjson-cursor                    1.95      1284746.78      2939460.09        2.29        1.83
+    631659   n64-spread                    glaze-lazyjson                  0.04     43743510.31     96058301.63        2.20        1.05
+    631659   n64-spread                    glaze-getview                   0.05     34196265.56     81340796.16        2.38        1.00
+    631659   n64-spread                    simdjson-ondemand               0.43      5894477.31     18848891.94        3.20        0.47
+    631659   n64-spread                    yyjson                          0.97      1692266.50      2737086.16        1.62        1.36
+  -> cjson (best: cjson-cursor) is 2.00x GB/s, 1.32x cyc/op vs best competitor (yyjson) -- 1.95 vs 0.97 GB/s
