@@ -1,6 +1,8 @@
 #include "../support/records.hpp"
 #include <yyjson.h>
 
+#include <cstdio>
+
 extern "C" {
 void *sj_dom_parser_new();
 void sj_dom_parser_free(void *);
@@ -67,7 +69,8 @@ int
 main(int argc, char **argv)
 {
   if ( !bench_output::parse(argc, argv, "records_vs") ) return 2;
-  return records::each(argc, argv, [](cjson::bytes in) {
+  const bool file = argc == 2 and corpus_data::corpus_path(argv[1]);
+  return records::each(argc, argv, [file](cjson::bytes in) {
     auto buf = reinterpret_cast<const char *>(in.ptr);
     cjson::scratch sc;
     if ( !measure("cjson", in.len, [&] { return cjson::parse(in).is_first(); }) ) return false;
@@ -82,6 +85,12 @@ main(int argc, char **argv)
     for ( auto &parser : parsers ) {
       void *state = parser.create ? parser.create() : nullptr;
       if ( parser.create and !state ) return false;
+      // some parsers reject real files with duplicate keys
+      if ( file and parser.parse(state, buf, in.len) != 1 ) {
+        std::fprintf(stderr, "%s rejected %s before timing, skipping row\n", parser.name, bench_output::section);
+        if ( parser.destroy ) parser.destroy(state);
+        continue;
+      }
       bool ok = measure(parser.name, in.len, [&] { return parser.parse(state, buf, in.len) == 1; });
       if ( parser.destroy ) parser.destroy(state);
       if ( !ok ) return false;

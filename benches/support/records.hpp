@@ -2,6 +2,7 @@
 
 #include "../../src/cjson/cjson.hpp"
 #include "../_bench_common.hpp"
+#include "corpus.hpp"
 
 namespace records
 {
@@ -33,6 +34,22 @@ each(int argc, char **argv, Fn fn)
   if ( argc > 2 ) return 2;
   mb::pin_cpu0();
   mb::print_header();
+  auto run = [&](const char *name, const u8 *ptr, usize size) {
+    const cjson::bytes in{ ptr, size };
+    if ( cjson::validate(in) != cjson::error::ok ) return false;
+    bench_output::section = name;
+    if ( bench_output::legacy ) micron::io::println("### ", name, "  (", size, " B)");
+    return fn(in);
+  };
+  if ( argc == 2 ) {
+    if ( auto path = corpus_data::corpus_path(argv[1]) ) {
+      auto data = corpus_data::slurp(path);
+      const usize n = data.size();
+      if ( !n ) return 1;
+      for ( usize i = 0; i < cjson::padding; ++i ) data.push_back(0);
+      return run(argv[1], data.cbegin(), n) ? 0 : 1;
+    }
+  }
   bool ran = false;
   for ( auto s : shapes ) {
     if ( argc == 2 and !bench_output::equal(argv[1], s.name) ) continue;
@@ -49,11 +66,7 @@ each(int argc, char **argv, Fn fn)
     }
     buffer[n++] = ']';
     for ( usize i = 0; i < cjson::padding; ++i ) buffer[n + i] = 0;
-    const cjson::bytes in{ buffer, n };
-    if ( cjson::validate(in) != cjson::error::ok ) return 1;
-    bench_output::section = s.name;
-    if ( bench_output::legacy ) micron::io::println("### ", s.name, "  (", n, " B)");
-    if ( !fn(in) ) return 1;
+    if ( !run(s.name, buffer, n) ) return 1;
   }
   return ran ? 0 : 2;
 }

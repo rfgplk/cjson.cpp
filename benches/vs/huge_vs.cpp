@@ -249,6 +249,11 @@ main(int argc, char **argv)
   void *bj = bj_new();
   void *gl = gl_new();
 
+  bool ok = true;
+  auto check = [&](bool success) {
+    ok &= success;
+    mb::sink_bool(success);
+  };
   for ( const corpus &c : k_corpora ) {
     if ( !want_corpus(argc, argv, c.label) ) continue;
     usize n = 0;
@@ -288,26 +293,31 @@ main(int argc, char **argv)
       u32 k = 0;
       if ( ok_cjson ) {
         cjson::scratch sc;
-        g[k++] = mb::bench_one("parse", "cjson", n, n, [&] { mb::sink_bool(cjson::parse(in, {}, sc).is_first()); }, cap);
+        g[k++] = mb::bench_one("parse", "cjson", n, n, [&] { check(cjson::parse(in, {}, sc).is_first()); }, cap);
       }
       if ( ok_cjson ) {
         static cjson::scratch warm;
-        g[k++] = mb::bench_one("parse", "cjson-reuse", n, n, [&] { mb::sink_bool(cjson::parse_reuse(in, {}, warm).is_first()); }, cap);
+        g[k++] = mb::bench_one("parse", "cjson-reuse", n, n, [&] { check(cjson::parse_reuse(in, {}, warm).is_first()); }, cap);
       }
       if ( ok_yy )
         g[k++] = mb::bench_one(
             "parse", "yyjson", n, n,
             [&] {
               yyjson_doc *d = yyjson_read(buf, n, 0);
-              mb::sink_bool(d != nullptr);
+              check(d != nullptr);
               if ( d ) yyjson_doc_free(d);
             },
             cap);
-      if ( ok_sj ) g[k++] = mb::bench_one("parse", "simdjson-dom", n, n, [&] { mb::sink_bool(sj_dom_parse(sj_dom, buf, n) == 1); }, cap);
-      if ( ok_rj ) g[k++] = mb::bench_one("parse", "rapidjson", n, n, [&] { mb::sink_bool(rj_parse(rj, buf, n) == 1); }, cap);
-      if ( ok_gl ) g[k++] = mb::bench_one("parse", "glaze", n, n, [&] { mb::sink_bool(gl_parse(gl, buf, n) == 1); }, cap);
-      if ( ok_bj ) g[k++] = mb::bench_one("parse", "boost.json", n, n, [&] { mb::sink_bool(bj_parse(bj, buf, n) == 1); }, cap);
-      if ( ok_nl ) g[k++] = mb::bench_one("parse", "nlohmann", n, n, [&] { mb::sink_bool(nl_parse(nl, buf, n) == 1); }, cap);
+      if ( ok_sj ) g[k++] = mb::bench_one("parse", "simdjson-dom", n, n, [&] { check(sj_dom_parse(sj_dom, buf, n) == 1); }, cap);
+      if ( ok_rj ) g[k++] = mb::bench_one("parse", "rapidjson", n, n, [&] { check(rj_parse(rj, buf, n) == 1); }, cap);
+      if ( ok_gl ) g[k++] = mb::bench_one("parse", "glaze", n, n, [&] { check(gl_parse(gl, buf, n) == 1); }, cap);
+      if ( ok_bj ) g[k++] = mb::bench_one("parse", "boost.json", n, n, [&] { check(bj_parse(bj, buf, n) == 1); }, cap);
+      if ( ok_nl ) g[k++] = mb::bench_one("parse", "nlohmann", n, n, [&] { check(nl_parse(nl, buf, n) == 1); }, cap);
+      if ( !ok ) {
+        std::fprintf(stderr, "parse failed on %s\n", c.label);
+        std::free(buf);
+        break;
+      }
       mb::print_group(g, k);
     }
 
@@ -430,5 +440,5 @@ main(int argc, char **argv)
   nl_free(nl);
   sj_od_parser_free(sj_od);
   sj_dom_parser_free(sj_dom);
-  return 0;
+  return ok ? 0 : 1;
 }
