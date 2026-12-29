@@ -9,7 +9,7 @@ import re
 from tempfile import TemporaryDirectory
 
 from _chart_table import table
-from _chartlib import GRID, INK, SUFFIX, SURFACE, colour_for, cpu_model, parse, plt, subtitle_for
+from _chartlib import GRID, INK, SUFFIX, SURFACE, colour_for, cpu_model, parse, plt, revision_label, subtitle_for
 from matplotlib.patches import Rectangle
 from matplotlib.ticker import FixedLocator, FuncFormatter
 
@@ -57,7 +57,8 @@ def read_table(directory, name):
     for r in rows:
         if not all(math.isfinite(r[k]) for k in ("cyc", "ins", "gbps")) or min(r["cyc"], r["ins"]) <= 0 or r["gbps"] < 0:
             raise ValueError(f"{path} has missing counters or invalid measurements")
-    return rows, meta
+    # Older snapshots predate the optional source identifiers.
+    return rows, {"working_tree_sha256": None, "micron": None, **meta}
 
 
 def size_label(n):
@@ -313,7 +314,7 @@ def update_summary(readme, meta, corpus, lazy, records):
         readme = readme.replace(start + old + end, f"{start}\n\n{value}\n\n{end}")
 
     replace("host", f"**{cpu_model(meta)}** - **GB/s and core cycles per document** - [Measurement method](#measurement-method)")
-    replace("build", f"cjson `{meta['revision'][:7]}` - GCC {meta['compilers']['g++']} - "
+    replace("build", f"cjson `{revision_label(meta)}` - GCC {meta['compilers']['g++']} - "
             f"Linux {meta['kernel'].split('-')[0]} - logical CPU {meta['logical_cpu']}")
     rates = columns(records, "corpus", "gbps")
     digits, floats = rates["digits"], rates["floats"]
@@ -373,7 +374,7 @@ def render(dest, readme):
     corpus, meta = read_table(results, "corpus_vs")
     lazy, lmeta = read_table(results, "lazy_vs")
     records, rmeta = read_table(results, "records_vs")
-    for field in ("revision", "logical_cpu", "cpu", "kernel", "compilers", "flags"):
+    for field in ("revision", "working_tree_sha256", "micron", "logical_cpu", "cpu", "kernel", "compilers", "flags"):
         if meta[field] != lmeta[field] or meta[field] != rmeta[field]:
             raise ValueError(f"mismatched {field} in the three snapshots")
     for run in (meta, lmeta):

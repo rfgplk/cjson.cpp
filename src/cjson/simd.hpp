@@ -42,9 +42,33 @@ namespace cjson::__scan
 #if defined(__micron_arch_x86_any) && defined(__micron_x86_avx2)
 using utf8_state = utf8_state_amd64;
 #else
-struct utf8_state {
-};
+struct utf8_state { };
 #endif
+
+#if !defined(MICRON_NO_SIMD) && !defined(__micron_simd_generic)                                                                            \
+    && ((defined(__micron_arch_x86_any) && defined(__micron_x86_ssse3))                                                                    \
+        || ((defined(__micron_arch_arm64) || defined(__micron_arch_arm32)) && defined(__micron_arm_neon)))
+inline constexpr bool has_decimal16 = true;
+#else
+inline constexpr bool has_decimal16 = false;
+#endif
+
+[[gnu::always_inline]] constexpr decimal_block
+decimal16(const u8 *p) noexcept
+{
+  if !consteval {
+    if constexpr ( has_decimal16 ) {
+#if defined(__micron_arch_x86_any) && defined(__micron_x86_ssse3)
+      return decimal16_amd64(p);
+#elif defined(__micron_arch_arm64) && defined(__micron_arm_neon)
+      return decimal16_arm64(p);
+#elif defined(__micron_arch_arm32) && defined(__micron_arm_neon)
+      return decimal16_arm32(p);
+#endif
+    }
+  }
+  return decimal16_scalar(p);
+}
 
 template<bool with_utf8>
 [[gnu::always_inline]] constexpr block_masks

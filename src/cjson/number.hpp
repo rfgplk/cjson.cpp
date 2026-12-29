@@ -23,6 +23,7 @@
 
 #include "config.hpp"
 #include "error.hpp"
+#include "simd.hpp"
 #include "tables.hpp"
 #include "value.hpp"
 
@@ -37,60 +38,62 @@ namespace cjson::__num
 
 // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 // eisel-lemire: sig * 10^power -> correctly rounded f64 bits
-// (for exact sig)
+// Normal skips range checks only for a nonzero, bounded significand and
+// decimal scale. The full conversion returns overflow_bits on overflow.
 
-constexpr bool
-compute_f64(i64 power, u64 sig, f64 &out) noexcept
+inline constexpr u64 overflow_bits = 0x7ff0000000000000ull;
+
+template<bool Normal>
+[[gnu::always_inline]] constexpr u64
+round_decimal(i64 power, u64 sig) noexcept
 {
-  if ( sig == 0 or power < pow5_min_q ) {
-    out = 0.0;
-    return true;
+  if constexpr ( !Normal ) {
+    if ( sig == 0 or power < pow5_min_q ) return 0;
+    if ( power > pow5_max_q ) return overflow_bits;
   }
-  if ( power > pow5_max_q ) return false;
   const i32 lz = __builtin_clzll(sig);
   const u64 w = sig << lz;
-  const u128_parts p5 = pow5(i32(power));
-  u128 first = u128(w) * p5.hi;
+  const auto p5 = pow5(i32(power));
+  const u128 first = u128(w) * p5.hi;
   u64 fhi = u64(first >> 64);
   u64 flo = u64(first);
   if ( (fhi & 0x1ff) == 0x1ff ) {
     const u128 second = u128(w) * p5.lo;
     const u64 shi = u64(second >> 64);
-    flo += shi;
-    if ( flo < shi ) ++fhi;
+    const u128 refined = first + shi;
+    fhi = u64(refined >> 64);
+    flo = u64(refined);
   }
   const u64 upperbit = fhi >> 63;
   u64 mantissa = fhi >> (upperbit + 9);
   const i32 exponent = i32(((152170 + 65536) * power) >> 16) + 1024 + 63;
-  i32 real_exponent = exponent - (lz + i32(1 ^ upperbit));
-  if ( real_exponent <= 0 ) [[unlikely]] {
-    // subnormal (or a hard zero)
-    if ( -real_exponent + 1 >= 64 ) {
-      out = 0.0;
-      return true;
+  const i32 real_exponent = exponent - (lz + i32(1 ^ upperbit));
+  if constexpr ( !Normal ) {
+    if ( real_exponent <= 0 ) [[unlikely]] {
+      if ( real_exponent <= -63 ) return 0;
+      // Rounding can promote the largest subnormal to the first normal.
+      mantissa >>= 1 - real_exponent;
+      return (mantissa + 1) >> 1;
     }
-    mantissa >>= -real_exponent + 1;
-    mantissa += mantissa & 1;
-    mantissa >>= 1;
-    real_exponent = (mantissa < (u64(1) << 52)) ? 0 : 1;
-    out = __builtin_bit_cast(f64, (u64(real_exponent) << 52) | (mantissa & 0x000fffffffffffffull));
-    return true;
   }
   // round-ties-to-even guard for exact halves (5^q fits the product window)
   if ( flo <= 1 and power >= -4 and power <= 23 and (mantissa & 3) == 1 ) [[unlikely]] {
     if ( (mantissa << (upperbit + 64 - 53 - 2)) == fhi ) mantissa &= ~u64(1);
   }
-  mantissa += mantissa & 1;
-  mantissa >>= 1;
-  if ( mantissa >= (u64(1) << 53) ) {
-    mantissa = u64(1) << 52;
-    ++real_exponent;
+  // The implicit bit supplies one unit of biased exponent. Adding instead
+  // of masking it also carries a rounded-up significand into the next binade.
+  const u64 raw = (u64(real_exponent - 1) << 52) + ((mantissa + 1) >> 1);
+  if constexpr ( !Normal ) {
+    if ( raw >= overflow_bits ) [[unlikely]]
+      return overflow_bits;
   }
-  mantissa &= ~(u64(1) << 52);
-  if ( real_exponent > 2046 ) [[unlikely]]
-    return false;
-  out = __builtin_bit_cast(f64, (u64(real_exponent) << 52) | mantissa);
-  return true;
+  return raw;
+}
+
+[[gnu::noinline]] constexpr u64
+compute_f64(i64 power, u64 sig) noexcept
+{
+  return round_decimal<false>(power, sig);
 }
 
 // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -99,7 +102,10 @@ compute_f64(i64 power, u64 sig, f64 &out) noexcept
 
 struct bigint {
   u32 used = 1;
-  u64 limb[64]{};
+  u64 limb[64];
+
+  // Operations read only the initialized prefix [0, used).
+  constexpr explicit bigint(u64 v = 0) noexcept { limb[0] = v; }
 };
 
 constexpr void
@@ -128,6 +134,11 @@ big_add_small(bigint &a, u64 v) noexcept
 
 inline constexpr u64 pow10_u64_max = 10000000000000000000ull;      // 10^19
 
+// These carry chains process at most 64 limbs. Keep the compilers from expanding
+// them into AVX loops or calling memset for the low words of a shift.
+#if defined(__GNUC__) && !defined(__clang__)
+[[gnu::optimize("no-tree-vectorize")]]
+#endif
 constexpr void
 big_mul_pow10(bigint &a, u32 e) noexcept
 {
@@ -142,19 +153,34 @@ big_mul_pow10(bigint &a, u32 e) noexcept
   }
 }
 
+#if defined(__GNUC__) && !defined(__clang__)
+[[gnu::optimize("no-tree-vectorize", "no-tree-loop-distribute-patterns")]]
+#elif defined(__clang__)
+[[clang::no_builtin("memset", "memmove")]]
+#endif
 constexpr void
 big_mul_pow2(bigint &a, u32 e) noexcept
 {
   const u32 words = e / 64;
   const u32 bits = e % 64;
   if ( words ) {
+#if defined(__clang__)
+#pragma clang loop vectorize(disable) interleave(disable) unroll(disable)
+#endif
     for ( i32 i = i32(a.used) - 1; i >= 0; --i ) a.limb[u32(i) + words] = a.limb[i];
+#if defined(__clang__)
+#pragma clang loop vectorize(disable) interleave(disable) unroll(disable)
+#endif
     for ( u32 i = 0; i < words; ++i ) a.limb[i] = 0;
     a.used += words;
   }
   if ( bits ) {
     u64 carry = 0;
-    for ( u32 i = 0; i < a.used; ++i ) {
+    // The newly inserted low limbs are already zero.
+#if defined(__clang__)
+#pragma clang loop vectorize(disable) interleave(disable) unroll(disable)
+#endif
+    for ( u32 i = words; i < a.used; ++i ) {
       const u64 nc = a.limb[i] >> (64 - bits);
       a.limb[i] = (a.limb[i] << bits) | carry;
       carry = nc;
@@ -174,11 +200,11 @@ big_cmp(const bigint &a, const bigint &b) noexcept
 
 inline constexpr u32 max_big_digits = 768;      // beyond this a sticky digit preserves ordering
 
-// noinline&&cold; bigints are 520 bytes each, would put a 1248 byte frame on every call
+// Keep both 520-byte bigints off the common conversion stack.
 [[gnu::noinline, gnu::cold]] constexpr bool
-__exact_boundary(const u8 *p, usize len, usize start, i64 exp_lit, f64 cand, f64 &out) noexcept
+__exact_boundary(const u8 *p, usize len, i64 exp_lit, f64 cand, f64 &out) noexcept
 {
-  usize s = start;
+  usize s = 0;
   if ( s < len and p[s] == u8('-') ) ++s;
   const usize int_start = s;
   while ( s < len and u32(p[s]) - u32('0') <= 9 ) ++s;
@@ -190,6 +216,9 @@ __exact_boundary(const u8 *p, usize len, usize start, i64 exp_lit, f64 cand, f64
     while ( s < len and u32(p[s]) - u32('0') <= 9 ) ++s;
     frac_end = s;
   }
+#if __has_cpp_attribute(indeterminate)
+  [[indeterminate]]
+#endif
   bigint full{};
   u32 digits = 0;
   i64 tail_exp = exp_lit;
@@ -234,8 +263,10 @@ __exact_boundary(const u8 *p, usize len, usize start, i64 exp_lit, f64 cand, f64
   const u64 efield = (raw >> 52) & 0x7ff;
   const u64 mant = efield ? ((raw & 0x000fffffffffffffull) | (u64(1) << 52)) : (raw & 0x000fffffffffffffull);
   const i64 e2 = i64(efield ? efield : 1) - 1075;
-  bigint comp{};
-  comp.limb[0] = mant * 2 + 1;
+#if __has_cpp_attribute(indeterminate)
+  [[indeterminate]]
+#endif
+  bigint comp(mant * 2 + 1);
   const i64 e_up = e2 - 1;
   if ( tail_exp >= 0 )
     big_mul_pow10(full, u32(tail_exp));
@@ -258,12 +289,112 @@ __exact_boundary(const u8 *p, usize len, usize start, i64 exp_lit, f64 cand, f64
 
 inline constexpr u32 digit_scale[9] = { 1, 10, 100, 1000, 10000, 100000, 1000000, 10000000, 100000000 };
 
-__micron_math_precise_begin constexpr max_t
-read_number(const u8 *p, usize len, usize start, value &out) noexcept
+__micron_math_precise_begin
+
+#if defined(__micron_flt_eval_method) && __micron_flt_eval_method != 0
+    inline constexpr bool narrow = false;
+#else
+    inline constexpr bool narrow = true;
+#endif
+
+constexpr void
+store_integer(value &out, u64 sig, bool neg) noexcept
+{
+  if ( neg ) {
+    out.tag = make_tag(kind::number, s_sint, 0);
+    out.pay.i = i64(~sig + 1);
+  } else {
+    out.tag = make_tag(kind::number, s_uint, 0);
+    out.pay.u = sig;
+  }
+}
+
+constexpr bool
+store_uint20(value &out, u64 sig, u32 last) noexcept
+{
+  if ( sig > 1844674407370955161ull or (sig == 1844674407370955161ull and last > 5) ) return false;
+  out.tag = make_tag(kind::number, s_uint, 0);
+  out.pay.u = sig * 10 + last;
+  return true;
+}
+
+constexpr void
+store_real(value &out, u64 bits, bool neg) noexcept
+{
+  out.tag = make_tag(kind::number, s_real, 0);
+  out.pay.f = __builtin_bit_cast(f64, bits | (u64(neg) << 63));
+}
+
+// Both operands must be exact in binary64. A rounded reciprocal can
+// give a different last bit, so retain the division for negative scales.
+constexpr u64
+clinger(u64 sig, i64 exp10) noexcept
+{
+  const f64 d = f64(i64(sig));
+  return __builtin_bit_cast(u64, exp10 < 0 ? d / pow10_exact.v[-exp10] : d * pow10_exact.v[exp10]);
+}
+
+[[gnu::always_inline]] constexpr max_t
+finish_real(const u8 *p, usize len, usize i, u64 sig, i64 exp_adjust, bool truncated, value &out) noexcept
+{
+  const bool neg = p[0] == '-';
+  i64 exp_lit = 0;
+  if ( i < len and (p[i] | 32) == 'e' ) {
+    ++i;
+    if ( i == len ) [[unlikely]]
+      return fail(error::bad_number);
+    const u8 sign = p[i];
+    const bool eneg = sign == '-';
+    i += usize(eneg | (sign == '+'));
+    if ( i >= len or !is_digit(p[i]) ) [[unlikely]]
+      return fail(error::bad_number);
+    exp_lit = p[i++] - '0';
+    if ( i < len and is_digit(p[i]) ) {
+      exp_lit = exp_lit * 10 + (p[i++] - '0');
+#if defined(__GNUC__)
+#pragma GCC unroll 1
+#endif
+      while ( i < len and is_digit(p[i]) ) {
+        if ( exp_lit < 100000000000000000ll ) exp_lit = exp_lit * 10 + (p[i] - '0');
+        ++i;
+      }
+    }
+    if ( eneg ) exp_lit = -exp_lit;
+  }
+  if ( i < len and !is_num_end(p[i]) ) [[unlikely]]
+    return fail(error::bad_number);
+
+  const i64 exp10 = exp_lit + exp_adjust;
+  u64 bits;
+  if ( narrow and !truncated and sig <= (u64(1) << 53) and exp10 >= -22 and exp10 <= 22 ) {
+    bits = clinger(sig, exp10);
+  } else {
+    bits = compute_f64(exp10, sig);
+    if ( bits == overflow_bits ) return fail(error::bad_number);
+    // Matching endpoints determine the rounded value, including exact ties.
+    if ( truncated and bits != compute_f64(exp10, sig + 1) ) [[unlikely]] {
+      f64 d;
+      if ( !__exact_boundary(p, len, exp_lit, __builtin_bit_cast(f64, bits), d) ) return fail(error::bad_number);
+      bits = __builtin_bit_cast(u64, d);
+    }
+  }
+  store_real(out, bits, neg);
+  return max_t(i);
+}
+
+// GCC otherwise widens the zero scan and unrolls the tail loops, forcing
+// stack realignment and AVX cleanup even for short scalar inputs.
+#if defined(__GNUC__) && !defined(__clang__)
+[[gnu::optimize("no-tree-vectorize", "no-unroll-loops")]]
+#endif
+[[gnu::noinline]] constexpr max_t
+read_number_scalar(const u8 *p, usize len, usize start, value &out) noexcept
 {
   if ( start >= len ) [[unlikely]]
     return fail(error::bad_number);
-  usize i = start;
+  p += start;
+  len -= start;
+  usize i = 0;
   const bool neg = p[i] == u8('-');
   if ( neg ) ++i;
   const usize begin = i;
@@ -295,26 +426,11 @@ read_number(const u8 *p, usize len, usize start, value &out) noexcept
 
   if ( i == len or p[i] != '.' ) {
     if ( i == len or is_num_end(p[i]) ) {
-      if ( dropped_int == 0 ) {
-        if ( neg ) {
-          if ( sig <= (u64(1) << 63) ) {
-            out.tag = make_tag(kind::number, s_sint, 0);
-            out.pay.i = i64(~sig + 1);
-            return max_t(i - start);
-          }
-        } else {
-          out.tag = make_tag(kind::number, s_uint, 0);
-          out.pay.u = sig;
-          return max_t(i - start);
-        }
-      } else if ( dropped_int == 1 and !neg ) {
-        const u64 d20 = u64(p[i - 1] - u8('0'));
-        if ( sig < 1844674407370955161ull or (sig == 1844674407370955161ull and d20 <= 5) ) {
-          out.tag = make_tag(kind::number, s_uint, 0);
-          out.pay.u = sig * 10 + d20;
-          return max_t(i - start);
-        }
+      if ( dropped_int == 0 and (!neg or sig <= (u64(1) << 63)) ) {
+        store_integer(out, sig, neg);
+        return max_t(i);
       }
+      if ( dropped_int == 1 and !neg and store_uint20(out, sig, p[i - 1] - '0') ) return max_t(i);
     } else if ( (p[i] | 32) != 'e' )
       return fail(error::bad_number);
   }
@@ -325,8 +441,17 @@ read_number(const u8 *p, usize len, usize start, value &out) noexcept
     const usize fraction = ++i;
     if ( i == len or !is_digit(p[i]) ) [[unlikely]]
       return fail(error::bad_number);
-    // NOTE: consume two fractional digits without probing another word
-    if ( len - i >= 3 and sig_digits <= 17 and is_digit(p[i + 1]) and !is_digit(p[i + 2]) ) {
+    // With at most 19 digits in the entire span no precision can be lost.
+    if ( len - begin <= 20 ) {
+      while ( len - i >= 8 ) {
+        const auto part = micron::read_decimal_digits8(p + i, 8);
+        sig = sig * digit_scale[part.count] + part.value;
+        i += part.count;
+        if ( part.count < 8 ) break;
+      }
+      while ( i < len and is_digit(p[i]) ) sig = sig * 10 + u32(p[i++] - '0');
+      exp_adjust -= i64(i - fraction);
+    } else if ( len - i >= 3 and sig_digits <= 17 and is_digit(p[i + 1]) and !is_digit(p[i + 2]) ) {
       sig = sig * 100 + 10 * u32(p[i] - '0') + u32(p[i + 1] - '0');
       i += 2;
       exp_adjust -= 2;
@@ -355,57 +480,116 @@ read_number(const u8 *p, usize len, usize start, value &out) noexcept
     }
   }
 
-  i64 exp_lit = 0;
-  if ( i < len and (p[i] | 32) == 'e' ) {
-    ++i;
-    const bool eneg = i < len and p[i] == '-';
-    if ( eneg or (i < len and p[i] == '+') ) ++i;
-    if ( i >= len or !is_digit(p[i]) ) [[unlikely]]
+  return finish_real(p, len, i, sig, exp_adjust, truncated, out);
+}
+
+[[gnu::noinline]] constexpr max_t
+real_suffix(const u8 *p, usize len, usize i, u64 sig, i64 exp_adjust, value &out) noexcept
+{
+  return finish_real(p, len, i, sig, exp_adjust, false, out);
+}
+
+// The first 19 digits included the integer zero in 0.xxx. Make room
+// for all significant digits before reducing the rest to a sticky bit.
+[[gnu::noinline]] constexpr max_t
+long_fraction(const u8 *p, usize len, usize i, u64 sig, i64 exp_adjust, value &out) noexcept
+{
+  while ( sig < 1000000000000000000ull and i < len and is_digit(p[i]) ) {
+    sig = sig * 10 + u32(p[i++] - '0');
+    --exp_adjust;
+  }
+  bool truncated = false;
+  while ( i < len and is_digit(p[i]) ) {
+    if ( p[i++] != '0' ) truncated = true;
+  }
+  return finish_real(p, len, i, sig, exp_adjust, truncated, out);
+}
+
+// The lead byte gives both the sign length (0 or 1) and a non-number
+// sentinel (2). A byte load avoids a partial-register dependency on the
+// preceding result in GCC's inlined loop on Haswell.
+inline constexpr auto number_lead = [] consteval {
+  tbl<256> lead{};
+  for ( u32 c = 0; c < 256; ++c ) lead.v[c] = is_digit(u8(c)) ? 0 : c == '-' ? 1 : 2;
+  return lead;
+}();
+
+#if !defined(__micron_fast_math)
+[[gnu::always_inline]]
+#endif
+constexpr max_t
+read_number(const u8 *p, usize len, usize start, value &out) noexcept
+{
+  if !consteval {
+    // Sign + 19 digits + point + terminator, all inside the supplied span.
+    if ( !__scan::has_decimal16 or start >= len or len - start < 22 ) [[unlikely]]
+      return read_number_scalar(p, len, start, out);
+    p += start;
+    len -= start;
+    const u32 sign = number_lead[p[0]];
+    if ( sign > 1 ) [[unlikely]]
       return fail(error::bad_number);
-    exp_lit = p[i++] - '0';
-    if ( i < len and is_digit(p[i]) ) {
-      exp_lit = exp_lit * 10 + (p[i++] - '0');
-      while ( i < len and is_digit(p[i]) ) {
-        if ( exp_lit < 100000000000000000ll ) exp_lit = exp_lit * 10 + (p[i] - '0');
-        ++i;
+    const u8 *const first = p + sign;
+    const auto block = __scan::decimal16(first);
+    const u32 whole = block.whole;
+    u32 n = block.end;
+    u64 sig = block.sig;
+    if ( !whole or (whole != 1 and first[0] == '0') ) [[unlikely]]
+      return fail(error::bad_number);
+    i64 exp_adjust = 0;
+    if ( n == whole ) {
+      if ( n == 16 ) {
+        while ( n < 19 and is_digit(first[n]) ) sig = sig * 10 + u32(first[n++] - '0');
+        if ( n == 19 and !sign and is_digit(first[n]) and is_num_end(first[n + 1]) and store_uint20(out, sig, first[n] - '0') ) return 20;
+        if ( !is_num_end(first[n]) or (sign and sig > (u64(1) << 63)) ) return read_number_scalar(p, len, 0, out);
+      }
+      if ( is_num_end(first[n]) ) {
+        store_integer(out, sig, sign);
+        return max_t(n + sign);
+      }
+    } else {
+      // A full block with a point holds 15 digits. Up to four more fit.
+      if ( n == 16 ) {
+        while ( n < 20 and u32(first[n]) - '0' <= 9 ) sig = sig * 10 + u32(first[n++] - '0');
+        if ( n == 20 and is_digit(first[n]) ) [[unlikely]]
+          return long_fraction(p, len, n + sign, sig, i64(whole) - 19, out);
+      }
+      if ( n == whole + 1 ) [[unlikely]]
+        return fail(error::bad_number);
+      exp_adjust = i64(whole + 1) - n;
+    }
+    if ( is_num_end(first[n]) ) [[likely]] {
+      // A fraction with at most 19 digits has scale -18 through -1.
+      if ( narrow and sig <= (u64(1) << 53) ) {
+        store_real(out, __builtin_bit_cast(u64, f64(i64(sig)) / pow10_exact.v[-exp_adjust]), sign);
+        return max_t(n + sign);
+      }
+    } else {
+      // Up to 15 bytes leave room for e, an optional sign,
+      // two digits and a delimiter inside the same span.
+      if ( n > 15 or (first[n] | 32) != 'e' ) [[unlikely]]
+        return real_suffix(p, len, n + sign, sig, exp_adjust, out);
+      const u8 c = first[n + 1];
+      u32 end = n + 1 + u32((c == '-') | (c == '+'));
+      i64 exp = first[end++] - '0';
+      if ( u64(exp) > 9 ) [[unlikely]]
+        return fail(error::bad_number);
+      if ( is_digit(first[end]) ) exp = exp * 10 + (first[end++] - '0');
+      if ( !is_num_end(first[end]) ) [[unlikely]]
+        return real_suffix(p, len, n + sign, sig, exp_adjust, out);
+      exp_adjust += c == '-' ? -exp : exp;
+      n = end;
+      if ( narrow and exp_adjust >= -22 and exp_adjust <= 22 ) {
+        store_real(out, clinger(sig, exp_adjust), sign);
+        return max_t(n + sign);
       }
     }
-    if ( eneg ) exp_lit = -exp_lit;
+    // At most 19 digits and a scale in [-117, 99] stay finite and normal
+    // for nonzero sig. Zero must bypass clz even on excess-precision targets.
+    store_real(out, sig ? round_decimal<true>(exp_adjust, sig) : 0, sign);
+    return max_t(n + sign);
   }
-  if ( i < len and !is_num_end(p[i]) ) [[unlikely]]
-    return fail(error::bad_number);
-
-  const i64 exp10 = exp_lit + exp_adjust;
-  f64 d = 0;
-
-#if defined(__micron_flt_eval_method) && __micron_flt_eval_method != 0
-  constexpr bool narrow = false;
-#else
-  constexpr bool narrow = true;
-#endif
-  if ( narrow and !truncated and sig <= (u64(1) << 53) and exp10 >= -22 and exp10 <= 22 ) {
-    // NOTE: both operands are exact in binary64
-    d = f64(i64(sig));
-    d = exp10 < 0 ? d / pow10_exact.v[-exp10] : d * pow10_exact.v[exp10];
-  } else if ( !truncated ) {
-    if ( !compute_f64(exp10, sig, d) ) return fail(error::bad_number);
-  } else {
-    // NOTE: matching interval endpoints determine the rounded value
-    f64 d1 = 0, d2 = 0;
-    const bool o1 = compute_f64(exp10, sig, d1);
-    const bool o2 = compute_f64(exp10, sig + 1, d2);
-    if ( o1 and o2 and __builtin_bit_cast(u64, d1) == __builtin_bit_cast(u64, d2) ) {
-      d = d1;
-    } else if ( !o1 ) {
-      return fail(error::bad_number);
-    } else if ( !__exact_boundary(p, len, start, exp_lit, d1, d) ) [[unlikely]] {
-      return fail(error::bad_number);
-    }
-  }
-
-  out.tag = make_tag(kind::number, s_real, 0);
-  out.pay.f = __builtin_bit_cast(f64, __builtin_bit_cast(u64, d) | (u64(neg) << 63));
-  return max_t(i - start);
+  return read_number_scalar(p, len, start, out);
 }
 
 __micron_math_precise_end

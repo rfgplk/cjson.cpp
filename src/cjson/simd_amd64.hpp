@@ -23,6 +23,36 @@
 
 #include <micron/bits/__arch.hpp>
 
+#if defined(__micron_arch_x86_any) && defined(__micron_x86_ssse3)
+#include "simd_scalar.hpp"
+
+#include <micron/simd/aliases/sse.hpp>
+
+namespace cjson::__scan
+{
+[[gnu::always_inline]] constexpr decimal_block
+decimal16_amd64(const u8 *p) noexcept
+{
+  if consteval {
+    return decimal16_scalar(p);
+  } else {
+    namespace sse = micron::simd::sse;
+    const auto bytes = sse::loadu_i128(reinterpret_cast<const __m128i_u *>(p));
+    const auto raw = sse::sub_i8(bytes, sse::splat_i8('0'));
+    const auto valid = sse::eq_i8(raw, sse::min_u8(raw, sse::splat_i8(9)));
+    const auto lanes = decimal_lanes(p, u32(sse::movemask_i8(valid)));
+    const auto digits = sse::shuffle_v_i8(raw, sse::loadu_i128(reinterpret_cast<const __m128i_u *>(lanes.shuffle)));
+    // Adjacent lanes have weights (10, 1), then (100, 1), then (10000, 1).
+    const auto pairs = sse::madd_u8s8(digits, sse::splat_i16(0x010a));
+    const auto quads = sse::madd_i16(pairs, sse::splat_i32(0x00010064));
+    const auto octets = sse::madd_i16(sse::pack_sat_i32(quads, quads), sse::splat_i32(0x00012710));
+    const u64 parts = u64(sse::extract_low_i64(octets));
+    return { u64(u32(parts)) * 100000000 + (parts >> 32), lanes.whole, lanes.end };
+  }
+}
+};      // namespace cjson::__scan
+#endif
+
 #if defined(__micron_arch_x86_any) && defined(__micron_x86_avx2)
 
 #include "simd_scalar.hpp"

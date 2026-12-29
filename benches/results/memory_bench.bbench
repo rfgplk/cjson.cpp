@@ -2,55 +2,55 @@
 [64kb]
 op                      impl                       N        GB/s    minor/op    major/op  scratch(B)
 ----------------------------------------------------------------------------------------------------
-parse/owning            cjson                  57683        1.66        0.00        0.00        0.00
-parse/scratch           cjson                  57683        1.66        0.00        0.00   230772.00
-parse/reuse             cjson                  57683        1.64        0.00        0.00   345607.00
+parse/owning            cjson                  57683        2.04        0.00        0.00        0.00
+parse/scratch           cjson                  57683        1.63        0.00        0.00   230772.00
+parse/reuse             cjson                  57683        1.66        0.00        0.00   345607.00
 
 [128KB]
 op                      impl                       N        GB/s    minor/op    major/op  scratch(B)
 ----------------------------------------------------------------------------------------------------
-parse/owning            cjson                 255152        1.68        0.48        0.00        0.00
-parse/scratch           cjson                 255152        1.68        0.24        0.00  1020648.00
-parse/reuse             cjson                 255152        1.71        0.00        0.00  1479512.00
+parse/owning            cjson                 255152        1.75        0.48        0.00        0.00
+parse/scratch           cjson                 255152        1.67        0.24        0.00  1020648.00
+parse/reuse             cjson                 255152        1.72        0.00        0.00  1479512.00
 
 [256KB]
 op                      impl                       N        GB/s    minor/op    major/op  scratch(B)
 ----------------------------------------------------------------------------------------------------
 parse/owning            cjson                 256575        1.70        0.00        0.00        0.00
-parse/scratch           cjson                 256575        1.70        0.00        0.00  1026340.00
-parse/reuse             cjson                 256575        1.70        0.00        0.00  1487619.00
+parse/scratch           cjson                 256575        1.71        0.00        0.00  1026340.00
+parse/reuse             cjson                 256575        1.72        0.00        0.00  1487619.00
 
 [512KB]
 op                      impl                       N        GB/s    minor/op    major/op  scratch(B)
 ----------------------------------------------------------------------------------------------------
-parse/owning            cjson                 513148        1.69        0.00        0.00        0.00
-parse/scratch           cjson                 513148        1.69        0.00        0.00  2052632.00
-parse/reuse             cjson                 513148        1.68        0.00        0.00  2966900.00
+parse/owning            cjson                 513148        1.67        0.00        0.00        0.00
+parse/scratch           cjson                 513148        1.67        0.00        0.00  2052632.00
+parse/reuse             cjson                 513148        1.65        0.00        0.00  2966900.00
 
 [twitter]
 op                      impl                       N        GB/s    minor/op    major/op  scratch(B)
 ----------------------------------------------------------------------------------------------------
-parse/owning            cjson                 631659        1.30        0.00        0.00        0.00
-parse/scratch           cjson                 631659        1.30        0.00        0.00  2526676.00
-parse/reuse             cjson                 631659        1.31        0.00        0.00  3763663.00
+parse/owning            cjson                 631659        1.25        0.00        0.00        0.00
+parse/scratch           cjson                 631659        1.25        0.00        0.00  2526676.00
+parse/reuse             cjson                 631659        1.25        0.00        0.00  3763663.00
 
 [1MB]
 op                      impl                       N        GB/s    minor/op    major/op  scratch(B)
 ----------------------------------------------------------------------------------------------------
-parse/owning            cjson                1026294        1.72        0.00        0.00        0.00
-parse/scratch           cjson                1026294        1.69        0.00        0.00  4105216.00
-parse/reuse             cjson                1026294        1.71        0.00        0.00  5925462.00
+parse/owning            cjson                1026294        1.60        0.00        0.00        0.00
+parse/scratch           cjson                1026294        1.61        0.00        0.00  4105216.00
+parse/reuse             cjson                1026294        1.61        0.00        0.00  5925462.00
 
 [5MB]
 op                      impl                       N        GB/s    minor/op    major/op  scratch(B)
 ----------------------------------------------------------------------------------------------------
-parse/owning            cjson                5131466        1.97        0.00        0.00        0.00
-parse/scratch           cjson                5131466        1.84        0.00        0.00 20525904.00
-parse/reuse             cjson                5131466        2.41        0.00        0.00 29593978.00
+parse/owning            cjson                5131466        1.46        0.00        0.00        0.00
+parse/scratch           cjson                5131466        1.45        0.00        0.00 20525904.00
+parse/reuse             cjson                5131466        1.44        0.00        0.00 29593978.00
 
 [large]
 op                      impl                       N        GB/s    minor/op    major/op  scratch(B)
 ----------------------------------------------------------------------------------------------------
-parse/owning            cjson               26141344        1.20        0.00        0.00        0.00
-parse/scratch           cjson               26141344        1.25        0.00        0.00 104565416.00
-parse/reuse             cjson               26141344        1.23        0.00        0.00 159484024.00
+parse/owning            cjson               26141344        1.14        0.00        0.00        0.00
+parse/scratch           cjson               26141344        1.16        0.00        0.00 104565416.00
+parse/reuse             cjson               26141344        1.17        0.00        0.00 159484024.00

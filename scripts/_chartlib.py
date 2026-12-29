@@ -361,6 +361,10 @@ def cpu_model(data):
     return model.removesuffix(" CPU")
 
 
+def revision_label(data):
+    return data["revision"][:7] + ("+" if data.get("working_tree_sha256") else "")
+
+
 def subtitle_for(path):
     """read host information only from the metadata paired with this table."""
     table = Path(path)
@@ -372,7 +376,7 @@ def subtitle_for(path):
     if "logical_cpu" in data:
         info.append(f"CPU {data['logical_cpu']}")
     if "revision" in data:
-        info.append(data["revision"][:7])
+        info.append(revision_label(data))
     return " - ".join(s for s in info if s)
 
 

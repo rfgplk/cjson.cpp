@@ -390,29 +390,29 @@ inline constexpr auto pow5_n6 = __tables::join_pow5_neg(pow5_n6_a, pow5_n6_b);
 inline constexpr auto pow5_n7 = __tables::join_pow5_neg(pow5_n7_a, pow5_n7_b);
 inline constexpr auto pow5_n8 = __tables::join_pow5_neg(pow5_n8_a, pow5_n8_b);      // q in [-342, -302]
 
+// The chunks keep generation within the constexpr budget. Lay them out once
+// in exponent order so conversion needs just one indexed load.
+inline constexpr auto pow5_cache = [] consteval {
+  __tables::pow5_chunk<pow5_min_q, pow5_max_q - pow5_min_q + 1> cache{};
+  auto append = [&]<i32 First, u32 N>(const __tables::pow5_chunk<First, N> &part) {
+    for ( u32 j = 0; j < N; ++j ) cache.v[First - pow5_min_q - i32(j)] = part.v[j];
+  };
+  append(pow5_n1);
+  append(pow5_n2);
+  append(pow5_n3);
+  append(pow5_n4);
+  append(pow5_n5);
+  append(pow5_n6);
+  append(pow5_n7);
+  append(pow5_n8);
+  for ( i32 q = 0; q <= pow5_max_q; ++q ) cache.v[q - pow5_min_q] = pow5_pos.v[q];
+  return cache;
+}();
+
 constexpr u128_parts
 pow5(i32 q) noexcept
 {
-  if ( q >= 0 ) return pow5_pos.v[q];
-  const u32 i = u32(-1 - q);
-  switch ( i / 43 ) {
-  case 0:
-    return pow5_n1.v[i % 43];
-  case 1:
-    return pow5_n2.v[i % 43];
-  case 2:
-    return pow5_n3.v[i % 43];
-  case 3:
-    return pow5_n4.v[i % 43];
-  case 4:
-    return pow5_n5.v[i % 43];
-  case 5:
-    return pow5_n6.v[i % 43];
-  case 6:
-    return pow5_n7.v[i % 43];
-  default:
-    return pow5_n8.v[i % 43];
-  }
+  return pow5_cache.v[q - pow5_min_q];
 }
 
 // clinger's exactly-representable powers of ten: 1e0..1e22

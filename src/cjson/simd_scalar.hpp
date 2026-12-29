@@ -31,6 +31,62 @@
 namespace cjson::__scan
 {
 
+// Up to sixteen bytes after the sign. Stop at the first non-digit, allowing
+// one point. The caller checks leading zeroes, missing digits and the suffix.
+struct decimal_block {
+  u64 sig;
+  u32 whole;
+  u32 end;
+};
+
+constexpr decimal_block
+decimal16_scalar(const u8 *p) noexcept
+{
+  u64 sig = 0;
+  u32 i = 0;
+  while ( i < 16 and is_digit(p[i]) ) sig = sig * 10 + u32(p[i++] - '0');
+  const u32 whole = i;
+  if ( i < 16 and p[i] == '.' ) {
+    ++i;
+    while ( i < 16 and is_digit(p[i]) ) sig = sig * 10 + u32(p[i++] - '0');
+  }
+  return { sig, whole, i };
+}
+
+// Micron's digit prefix stops at the point. Here the shuffle removes
+// that point and right-justifies both runs in one lookup. Row 16 keeps
+// every digit. Each window fits in one cache line, including its zero fill.
+alignas(64) inline constexpr auto decimal_shuffle = [] consteval {
+  struct rows {
+    u8 index[17][32];
+  } table{};
+  for ( u32 point = 0; point <= 16; ++point )
+    for ( u32 j = 0; j < 16; ++j ) {
+      table.index[point][j] = 0x80;
+      table.index[point][16 + j] = u8(j + (j >= point));
+    }
+  return table;
+}();
+
+struct decimal_layout {
+  u32 whole;
+  u32 end;
+  const u8 *shuffle;
+};
+
+constexpr decimal_layout
+decimal_lanes(const u8 *p, u32 digit_mask) noexcept
+{
+  // Invert the low 16 lanes and supply two trailing-zero sentinels.
+  const u32 stops = digit_mask ^ 0x3ffffu;
+  const u32 whole = u32(__builtin_ctz(stops));
+  if ( whole < 16 and p[whole] == '.' ) {
+    const u32 end = u32(__builtin_ctz(stops & (stops - 1)));
+    return { whole, end, decimal_shuffle.index[whole] + (end - 1) };
+  }
+  return { whole, whole, decimal_shuffle.index[16] + whole };
+}
+
 // one 64-byte block classified into bitmasks (bit i == byte i)
 struct block_masks {
   u64 ws = 0;         // \t \n \r space

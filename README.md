@@ -90,7 +90,7 @@ The [snapshot script](scripts/snapshot.sh) starts one process per [input shape](
 
 <!-- bench:digits -->
 
-On **digits**, `parse_reuse` processes **0.50 GB/s**, yyjson 0.33 and simdjson DOM 0.28. On **floats**, simdjson DOM processes **0.61 GB/s**, yyjson 0.70 and `parse_reuse` 0.20.
+On **digits**, `parse_reuse` processes **0.50 GB/s**, yyjson 0.31 and simdjson DOM 0.26. On **floats**, simdjson DOM processes **0.58 GB/s**, yyjson 0.66 and `parse_reuse` 0.53.
 
 <!-- /bench:digits -->
 
@@ -106,7 +106,7 @@ On **digits**, `parse_reuse` processes **0.50 GB/s**, yyjson 0.33 and simdjson D
 
 <!-- bench:digit-cycles -->
 
-Parsing **30,000 single-digit integers** takes **505,955 core cycles** with `parse`, 478,969 with `parse_reuse`, 726,747 with yyjson and 857,464 with simdjson DOM.
+Parsing **30,000 single-digit integers** takes **467,972 core cycles** with `parse`, 472,763 with `parse_reuse`, 768,607 with yyjson and 914,595 with simdjson DOM.
 
 <!-- /bench:digit-cycles -->
 
@@ -128,7 +128,7 @@ The [corpus driver](benches/vs/corpus_vs.cpp) parses 22 documents in copy mode. 
 
 <!-- bench:index -->
 
-On **github_events**, `parse_reuse` reaches **1.79 GB/s**, simdjson DOM 2.09 and yyjson 1.68. On **twitter**, simdjson DOM reaches **1.52 GB/s**, `parse` 1.26 and `parse_reuse` 1.26.
+On **github_events**, `parse_reuse` reaches **2.13 GB/s**, simdjson DOM 2.77 and yyjson 1.95. On **twitter**, simdjson DOM reaches **1.50 GB/s**, `parse` 1.17 and `parse_reuse` 1.24.
 
 <!-- /bench:index -->
 
@@ -146,11 +146,11 @@ On **github_events**, `parse_reuse` reaches **1.79 GB/s**, simdjson DOM 2.09 and
 
 | Input | cjson | cjson reuse | yyjson | simdjson DOM |
 | --- | ---: | ---: | ---: | ---: |
-| `github_events` | 1.73 | 1.79 | 1.68 | 2.09 |
-| `twitter` | 1.26 | 1.26 | 0.63 | 1.52 |
-| `1MB` | 1.55 | 1.56 | 0.63 | 1.59 |
-| `canada` | 0.53 | 0.46 | 0.74 | 0.78 |
-| `large-file` | 1.72 | 1.61 | 1.26 | 1.78 |
+| `github_events` | 2.53 | 2.13 | 1.95 | 2.77 |
+| `twitter` | 1.17 | 1.24 | 0.53 | 1.50 |
+| `1MB` | 2.27 | 2.33 | 0.66 | 2.48 |
+| `canada` | 0.62 | 0.55 | 0.51 | 0.59 |
+| `large-file` | 1.65 | 1.51 | 1.07 | 1.77 |
 
 <!-- /bench:corpus -->
 
@@ -186,7 +186,7 @@ The timed loop builds and destroys one tree per iteration. Glaze uses `glz::gene
 
 <!-- bench:tree -->
 
-On **twitter**, RapidJSON parses **0.23 GB/s**, Glaze 0.19, Boost.JSON 0.20 and nlohmann/json 0.06.
+On **twitter**, RapidJSON parses **0.22 GB/s**, Glaze 0.16, Boost.JSON 0.16 and nlohmann/json 0.05.
 
 <!-- /bench:tree -->
 
@@ -208,7 +208,7 @@ Each iteration builds the DOM and resolves one pointer. The [corpus manifest](be
 
 <!-- bench:lookup -->
 
-Parsing **twitter** and resolving `/statuses/0/user/screen_name` yields **1.23 GB/s** with `parse_reuse` and 0.59 GB/s with yyjson.
+Parsing **twitter** and resolving `/statuses/0/user/screen_name` yields **0.40 GB/s** with `parse_reuse` and 0.22 GB/s with yyjson.
 
 <!-- /bench:lookup -->
 
@@ -239,7 +239,7 @@ The driver uses the byte count of cjson's minified output for every serializer. 
 
 <!-- bench:write -->
 
-On **twitter**, `write_into` emits **1.49 GB/s**, `write` 1.46 and `yyjson_write` 1.77.
+On **twitter**, `write_into` emits **1.47 GB/s**, `write` 2.47 and `yyjson_write` 1.66.
 
 <!-- /bench:write -->
 
@@ -273,7 +273,7 @@ Both cjson paths index the input once. The pointer path restarts at the root for
 
 <!-- bench:lazy -->
 
-Reading **the first status ID** takes **1,739 core cycles** with Glaze `lazy_json` and 647,399 with a cjson pointer. For **64 fields across 64 records**, cjson averages **1,284,747 core cycles** with a forward cursor and 13,987,242 with independent pointers.
+Reading **the first status ID** takes **1,747 core cycles** with Glaze `lazy_json` and 609,088 with a cjson pointer. For **64 fields across 64 records**, cjson averages **1,461,183 core cycles** with a forward cursor and 16,395,169 with independent pointers.
 
 <!-- /bench:lazy -->
 
@@ -603,7 +603,7 @@ build raises the compiler's constant evaluation limits.
 
 <!-- bench:build -->
 
-cjson `8f5029e` - GCC 16.2.1 - Linux 7.3.11 - logical CPU 0
+cjson `b8b428f+` - GCC 16.2.1 - Linux 7.3.11 - logical CPU 12
 
 <!-- /bench:build -->
 

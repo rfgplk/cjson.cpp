@@ -1,695 +1,695 @@
    size(B)   op                            impl                            GB/s          cyc/op          ins/op         IPC      bmiss%
 ---------------------------------------------------------------------------------------------------------------------------------------
 ### 64kb  (57683 B)
-     57683   parse/index                   cjson                           1.53       139766.04       256161.50        1.83        0.12
-     57683   parse/index                   cjson-reuse                     1.64       136946.01       255810.49        1.87        0.10
-     57683   parse/index                   yyjson                          1.14       194187.64       273825.53        1.41        0.47
-     57683   parse/index                   simdjson-dom(warm)              1.63       138873.64       227179.00        1.64        0.85
-  -> cjson (best: cjson-reuse) is 1.00x GB/s, 1.01x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.64 vs 1.63 GB/s
+     57683   parse/index                   cjson                           1.57       125328.28       248088.49        1.98        0.05
+     57683   parse/index                   cjson-reuse                     1.77       125456.88       247736.49        1.97        0.04
+     57683   parse/index                   yyjson                          1.17       192218.69       273826.51        1.42        0.48
+     57683   parse/index                   simdjson-dom(warm)              1.63       132541.01       227179.00        1.71        0.88
+  -> cjson (best: cjson-reuse) is 1.09x GB/s, 1.06x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.77 vs 1.63 GB/s
 
-     57683   parse/tree                    rapidjson                       0.25       898690.21      1703799.89        1.90        0.40
-     57683   parse/tree                    glz::generic                    0.37       612715.99      1081819.81        1.77        0.59
-     57683   parse/tree                    boost.json                      0.30       748336.46       947154.15        1.27        1.13
-     57683   parse/tree                    nlohmann                        0.06      3329818.68      4789482.58        1.44        0.40
+     57683   parse/tree                    rapidjson                       0.26       855671.33      1703742.92        1.99        0.59
+     57683   parse/tree                    glz::generic                    0.18       796621.43      1082106.90        1.36        0.63
+     57683   parse/tree                    boost.json                      0.18       715960.46       947053.93        1.32        1.17
+     57683   parse/tree                    nlohmann                        0.04      3504081.69      4788929.04        1.37        0.44
 
-     57683   serialize/index               cjson                           1.49       147131.45       211432.95        1.44        1.13
-     57683   serialize/index               cjson-reuse                     1.44       149201.11       211316.48        1.42        1.15
-     57683   serialize/index               yyjson                          1.88       114466.27       163031.73        1.42        1.60
-  -> cjson is 0.79x GB/s, 0.78x cyc/op vs best competitor (yyjson) -- 1.49 vs 1.88 GB/s
+     57683   serialize/index               cjson                           1.53       140474.14       211899.95        1.51        1.11
+     57683   serialize/index               cjson-reuse                     1.43       146079.37       211783.48        1.45        1.15
+     57683   serialize/index               yyjson                          1.86       108631.63       163031.73        1.50        1.72
+  -> cjson is 0.82x GB/s, 0.77x cyc/op vs best competitor (yyjson) -- 1.53 vs 1.86 GB/s
 
-     57683   serialize/tree                rapidjson                       0.22       486202.53       826175.08        1.70        0.80
-     57683   serialize/tree                glz::generic                    0.37       199801.63       274957.32        1.38        0.93
-     57683   serialize/tree                boost.json                      0.42       305128.44       454896.34        1.49        1.11
-     57683   serialize/tree                nlohmann(alloc)                 0.14      1549989.11      2148056.84        1.39        1.45
+     57683   serialize/tree                rapidjson                       0.46       464247.74       826154.07        1.78        0.72
+     57683   serialize/tree                glz::generic                    1.14       185697.53       274957.32        1.48        0.74
+     57683   serialize/tree                boost.json                      0.72       283868.47       454898.36        1.60        1.17
+     57683   serialize/tree                nlohmann(alloc)                 0.12      1525729.82      2148132.95        1.41        1.43
 
 ### 128KB  (255152 B)
-    255152   parse/index                   cjson                           1.64       603531.47      1054132.00        1.75        0.96
-    255152   parse/index                   cjson-reuse                     1.60       612264.31      1053815.22        1.72        1.32
-    255152   parse/index                   yyjson                          1.11       883816.09      1082421.31        1.22        0.64
-    255152   parse/index                   simdjson-dom(warm)              1.58       613064.03       942573.72        1.54        2.48
-  -> cjson is 1.03x GB/s, 1.02x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.64 vs 1.58 GB/s
+    255152   parse/index                   cjson                           1.76       562611.91      1021525.00        1.82        0.77
+    255152   parse/index                   cjson-reuse                     1.25       561756.09      1021209.22        1.82        1.01
+    255152   parse/index                   yyjson                          0.49       820042.38      1082422.34        1.32        0.52
+    255152   parse/index                   simdjson-dom(warm)              1.69       557991.31       942573.75        1.69        1.80
+  -> cjson is 1.04x GB/s, 0.99x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.76 vs 1.69 GB/s
 
-    255152   parse/tree                    rapidjson                       0.26      3853484.47      7016319.97        1.82        0.62
-    255152   parse/tree                    glz::generic                    0.28      3504604.97      4539399.88        1.30        0.72
-    255152   parse/tree                    boost.json                      0.31      3303388.66      3991408.78        1.21        1.03
-    255152   parse/tree                    nlohmann                        0.07     13174533.66     19861254.16        1.51        0.37
+    255152   parse/tree                    rapidjson                       0.27      3420927.38      7016127.91        2.05        0.52
+    255152   parse/tree                    glz::generic                    0.21      3524180.09      4535058.66        1.29        0.76
+    255152   parse/tree                    boost.json                      0.22      4189651.00      3989976.00        0.95        1.16
+    255152   parse/tree                    nlohmann                        0.06     15692354.97     19855695.34        1.27        0.42
 
-    255152   serialize/index               cjson                           1.51       577744.09       844868.66        1.46        1.13
-    255152   serialize/index               cjson-reuse                     1.56       558107.53       844614.13        1.51        1.13
-    255152   serialize/index               yyjson                          2.04       437212.44       649878.25        1.49        0.97
-  -> cjson (best: cjson-reuse) is 0.77x GB/s, 0.78x cyc/op vs best competitor (yyjson) -- 1.56 vs 2.04 GB/s
+    255152   serialize/index               cjson                           1.47       594126.06       846787.66        1.43        1.14
+    255152   serialize/index               cjson-reuse                     1.47       597106.97       846533.16        1.42        1.14
+    255152   serialize/index               yyjson                          1.98       447663.00       649878.25        1.45        0.98
+  -> cjson is 0.75x GB/s, 0.75x cyc/op vs best competitor (yyjson) -- 1.47 vs 1.98 GB/s
 
-    255152   serialize/tree                rapidjson                       0.47      1912902.31      3303233.84        1.73        0.70
-    255152   serialize/tree                glz::generic                    1.07       822501.91      1097643.03        1.33        1.85
-    255152   serialize/tree                boost.json                      0.71      1225113.69      1802049.16        1.47        1.09
-    255152   serialize/tree                nlohmann(alloc)                 0.13      6583915.13      8580343.81        1.30        1.40
+    255152   serialize/tree                rapidjson                       0.42      1936110.81      3303212.88        1.71        0.72
+    255152   serialize/tree                glz::generic                    0.99       860678.97      1097643.06        1.28        1.96
+    255152   serialize/tree                boost.json                      0.77      1134375.28      1802051.19        1.59        1.26
+    255152   serialize/tree                nlohmann(alloc)                 0.12      7177253.63      8580358.25        1.20        1.42
 
 ### 256KB  (256575 B)
-    256575   parse/index                   cjson                           1.63       587791.91      1059610.19        1.80        0.37
-    256575   parse/index                   cjson-reuse                     1.77       559391.97      1059293.19        1.89        0.51
-    256575   parse/index                   yyjson                          1.68       602950.72      1088277.19        1.80        0.40
-    256575   parse/index                   simdjson-dom(warm)              1.73       581556.63       947503.69        1.63        1.26
-  -> cjson (best: cjson-reuse) is 1.03x GB/s, 1.04x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.77 vs 1.73 GB/s
+    256575   parse/index                   cjson                           1.57       621139.84      1026807.19        1.65        1.04
+    256575   parse/index                   cjson-reuse                     1.59       621740.16      1026491.22        1.65        1.13
+    256575   parse/index                   yyjson                          1.10       896980.44      1088278.31        1.21        0.51
+    256575   parse/index                   simdjson-dom(warm)              1.56       627785.97       947503.75        1.51        2.12
+  -> cjson (best: cjson-reuse) is 1.02x GB/s, 1.01x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.59 vs 1.56 GB/s
 
-    256575   parse/tree                    rapidjson                       0.27      3710879.41      7055218.75        1.90        0.41
-    256575   parse/tree                    glz::generic                    0.33      3019375.63      4555971.91        1.51        0.97
-    256575   parse/tree                    boost.json                      0.30      3406628.97      4021249.09        1.18        1.04
-    256575   parse/tree                    nlohmann                        0.07     14601054.41     19955116.59        1.37        0.35
+    256575   parse/tree                    rapidjson                       0.25      3551159.34      7055346.03        1.99        0.55
+    256575   parse/tree                    glz::generic                    0.25      3551316.16      4551858.31        1.28        0.74
+    256575   parse/tree                    boost.json                      0.21      4345640.91      4017623.78        0.92        1.16
+    256575   parse/tree                    nlohmann                        0.03     15319178.09     19949275.22        1.30        0.41
 
-    256575   serialize/index               cjson                           1.51       589426.56       849140.69        1.44        1.14
-    256575   serialize/index               cjson-reuse                     1.48       588290.28       848886.16        1.44        1.14
-    256575   serialize/index               yyjson                          1.93       453652.22       653172.28        1.44        1.25
-  -> cjson is 0.78x GB/s, 0.77x cyc/op vs best competitor (yyjson) -- 1.51 vs 1.93 GB/s
+    256575   serialize/index               cjson                           0.66       547742.25       851073.69        1.55        1.16
+    256575   serialize/index               cjson-reuse                     0.44       553372.84       850819.16        1.54        1.16
+    256575   serialize/index               yyjson                          0.59       441533.69       653172.31        1.48        1.42
+  -> cjson is 1.11x GB/s, 0.81x cyc/op vs best competitor (yyjson) -- 0.66 vs 0.59 GB/s
 
-    256575   serialize/tree                rapidjson                       0.44      2036365.75      3321527.94        1.63        0.73
-    256575   serialize/tree                glz::generic                    1.05       849474.53      1103325.03        1.30        1.93
-    256575   serialize/tree                boost.json                      0.77      1124915.28      1811682.13        1.61        1.06
-    256575   serialize/tree                nlohmann(alloc)                 0.14      5991858.97      8628107.63        1.44        1.39
+    256575   serialize/tree                rapidjson                       0.15      1908639.84      3321506.84        1.74        0.76
+    256575   serialize/tree                glz::generic                    1.06       823565.16      1103325.06        1.34        2.09
+    256575   serialize/tree                boost.json                      0.32      1144037.03      1811684.16        1.58        1.43
+    256575   serialize/tree                nlohmann(alloc)                 0.08      7122085.28      8628122.41        1.21        1.43
 
 ### 512KB  (513148 B)
-    513148   parse/index                   cjson                           0.67      1234320.84      2118615.38        1.72        1.32
-    513148   parse/index                   cjson-reuse                     0.84      1238257.00      2118150.34        1.71        1.29
-    513148   parse/index                   yyjson                          0.70      1936487.97      2176700.56        1.12        0.47
-    513148   parse/index                   simdjson-dom(warm)              0.67      1235839.91      1894827.91        1.53        2.38
-  -> cjson (best: cjson-reuse) is 1.21x GB/s, 1.56x cyc/op vs best competitor (yyjson) -- 0.84 vs 0.70 GB/s
+    513148   parse/index                   cjson                           1.47      1189166.09      2052879.44        1.73        1.78
+    513148   parse/index                   cjson-reuse                     0.93      1186059.09      2052416.44        1.73        1.78
+    513148   parse/index                   yyjson                          0.24      2002608.19      2176684.75        1.09        0.86
+    513148   parse/index                   simdjson-dom(warm)              0.72      1185130.59      1894827.94        1.60        2.78
+  -> cjson is 2.03x GB/s, 1.00x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.47 vs 0.72 GB/s
 
-    513148   parse/tree                    rapidjson                       0.11      7725165.00     14104562.81        1.83        0.48
-    513148   parse/tree                    glz::generic                    0.27      7478354.72      9145546.41        1.22        0.67
-    513148   parse/tree                    boost.json                      0.27      7476219.94      8070860.94        1.08        1.02
-    513148   parse/tree                    nlohmann                        0.07     28379376.00     39966916.50        1.41        0.35
+    513148   parse/tree                    rapidjson                       0.10      7035464.41     14104546.94        2.00        0.64
+    513148   parse/tree                    glz::generic                    0.12      7408732.38      9138695.56        1.23        0.76
+    513148   parse/tree                    boost.json                      0.08      8613798.28      8062256.66        0.94        1.15
+    513148   parse/tree                    nlohmann                        0.06     31372285.59     39952739.75        1.27        0.42
 
-    513148   serialize/index               cjson                           1.35      1189456.03      1697860.78        1.43        1.11
-    513148   serialize/index               cjson-reuse                     1.50      1188683.22      1697606.38        1.43        1.10
-    513148   serialize/index               yyjson                          2.22       805382.16      1305422.09        1.62        0.85
-  -> cjson (best: cjson-reuse) is 0.68x GB/s, 0.68x cyc/op vs best competitor (yyjson) -- 1.50 vs 2.22 GB/s
+    513148   serialize/index               cjson                           1.56      1058999.13      1701743.78        1.61        1.13
+    513148   serialize/index               cjson-reuse                     1.60      1063781.16      1701489.34        1.60        1.13
+    513148   serialize/index               yyjson                          2.34       721238.41      1305421.09        1.81        0.92
+  -> cjson (best: cjson-reuse) is 0.68x GB/s, 0.68x cyc/op vs best competitor (yyjson) -- 1.60 vs 2.34 GB/s
 
-    513148   serialize/tree                rapidjson                       0.43      3906960.25      6642566.59        1.70        0.68
-    513148   serialize/tree                glz::generic                    1.04      1721517.84      2205783.34        1.28        1.75
-    513148   serialize/tree                boost.json                      0.73      2462730.34      3619640.53        1.47        1.05
-    513148   serialize/tree                nlohmann(alloc)                 0.14     12696342.56     17251967.34        1.36        1.37
+    513148   serialize/tree                rapidjson                       0.41      3931890.34      6642545.78        1.69        0.74
+    513148   serialize/tree                glz::generic                    0.89      1925648.06      2205783.50        1.15        2.03
+    513148   serialize/tree                boost.json                      0.70      2391897.34      3619650.66        1.51        1.37
+    513148   serialize/tree                nlohmann(alloc)                 0.11     14116189.94     17251965.59        1.22        1.42
 
 ### twitter  (631659 B)
-    631659   parse/index                   cjson                           1.26      1957214.47      3207877.69        1.64        1.71
-    631659   parse/index                   cjson-reuse                     1.26      1959223.53      3207412.63        1.64        1.73
-    631659   parse/index                   yyjson                          0.63      2518201.78      2673415.94        1.06        1.35
-    631659   parse/index                   simdjson-dom(warm)              1.52      1629014.19      2623092.06        1.61        2.08
-  -> cjson (best: cjson-reuse) is 0.83x GB/s, 0.83x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.26 vs 1.52 GB/s
+    631659   parse/index                   cjson                           1.17      1869622.25      3165658.75        1.69        2.02
+    631659   parse/index                   cjson-reuse                     1.24      1839510.31      3165195.72        1.72        2.03
+    631659   parse/index                   yyjson                          0.53      2687080.25      2673400.13        0.99        1.76
+    631659   parse/index                   simdjson-dom(warm)              1.50      1579608.75      2623092.16        1.66        2.55
+  -> cjson (best: cjson-reuse) is 0.82x GB/s, 0.86x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.24 vs 1.50 GB/s
 
-    631659   parse/tree                    rapidjson                       0.23     10557986.91     15572176.75        1.47        2.22
-    631659   parse/tree                    glz::generic                    0.19     12607821.88     13578053.09        1.08        1.42
-    631659   parse/tree                    boost.json                      0.20     12313335.75     12332929.47        1.00        2.12
-    631659   parse/tree                    nlohmann                        0.06     38853600.94     47104209.47        1.21        1.05
+    631659   parse/tree                    rapidjson                       0.22     10085080.00     15571963.31        1.54        2.60
+    631659   parse/tree                    glz::generic                    0.16     13225951.47     13559175.16        1.03        1.71
+    631659   parse/tree                    boost.json                      0.16     14305528.91     12322599.19        0.86        2.37
+    631659   parse/tree                    nlohmann                        0.05     40973162.88     47088179.13        1.15        1.23
 
-    631659   extract-lazy                  cjson-ondemand                  2.54       974457.53      1555598.00        1.60        6.66
-    631659   extract-lazy                  simdjson-ondemand               3.29       734349.56      1303532.94        1.78        5.09
-    631659   extract-lazy                  glaze-lazy                      0.79         5442.77         7491.76        1.38        0.00
-    631659   extract-lazy                  glaze-lazyjson                  1.02         4163.61         5889.76        1.41        0.00
-  -> cjson (best: cjson-ondemand) is 0.77x GB/s, 0.75x cyc/op vs best competitor (simdjson-ondemand) -- 2.54 vs 3.29 GB/s
+    631659   extract-lazy                  cjson-ondemand                  2.65       867484.44      1555669.31        1.79        6.10
+    631659   extract-lazy                  simdjson-ondemand               2.98       765257.53      1303533.19        1.70        5.86
+    631659   extract-lazy                  glaze-lazy                      0.82         4720.28         7491.76        1.59        0.01
+    631659   extract-lazy                  glaze-lazyjson                  1.11         3751.86         5889.76        1.57        0.01
+  -> cjson (best: cjson-ondemand) is 0.89x GB/s, 0.88x cyc/op vs best competitor (simdjson-ondemand) -- 2.65 vs 2.98 GB/s
 
-    631659   extract-dom/index             cjson-dom                       1.23      1989600.41      3208455.50        1.61        1.95
-    631659   extract-dom/index             yyjson                          0.59      2689509.84      2674220.75        0.99        1.59
-  -> cjson (best: cjson-dom) is 2.10x GB/s, 1.35x cyc/op vs best competitor (yyjson) -- 1.23 vs 0.59 GB/s
+    631659   extract-dom/index             cjson-dom                       0.40      1927947.88      3166238.50        1.64        2.08
+    631659   extract-dom/index             yyjson                          0.22      2756684.59      2674204.75        0.97        1.85
+  -> cjson (best: cjson-dom) is 1.77x GB/s, 1.43x cyc/op vs best competitor (yyjson) -- 0.40 vs 0.22 GB/s
 
-    631659   extract-dom/tree              rapidjson                       0.24     10342139.31     15573454.66        1.51        2.40
-    631659   extract-dom/tree              boost.json                      0.18     13077396.84     12321689.94        0.94        2.30
-    631659   extract-dom/tree              nlohmann                        0.06     40884603.56     47070114.63        1.15        1.14
+    631659   extract-dom/tree              rapidjson                       0.33      7550286.38     15573405.38        2.06        2.27
+    631659   extract-dom/tree              boost.json                      0.28      8951325.16     12311893.84        1.38        2.13
+    631659   extract-dom/tree              nlohmann                        0.09     26849292.34     47053820.22        1.75        1.00
 
-    631659   serialize/index               cjson                           1.46      1255613.25      1856604.78        1.48        1.13
-    631659   serialize/index               cjson-reuse                     1.49      1226550.88      1856350.34        1.51        1.11
-    631659   serialize/index               yyjson                          1.77      1029666.97      1871312.44        1.82        1.11
-  -> cjson (best: cjson-reuse) is 0.85x GB/s, 0.84x cyc/op vs best competitor (yyjson) -- 1.49 vs 1.77 GB/s
+    631659   serialize/index               cjson                           2.47       728985.13      1856577.63        2.55        1.00
+    631659   serialize/index               cjson-reuse                     1.47      1251550.38      1856323.28        1.48        0.96
+    631659   serialize/index               yyjson                          1.66      1109253.31      1871311.41        1.69        0.93
+  -> cjson is 1.49x GB/s, 1.52x cyc/op vs best competitor (yyjson) -- 2.47 vs 1.66 GB/s
 
-    631659   serialize/tree                rapidjson                       0.44      3897623.06      6676925.03        1.71        0.75
-    631659   serialize/tree                glz::generic                    0.66      2549068.56      3136886.66        1.23        1.00
-    631659   serialize/tree                boost.json                      0.71      2587359.78      4480420.41        1.73        0.94
-    631659   serialize/tree                nlohmann(alloc)                 0.14     13063887.56     16441963.72        1.26        0.97
+    631659   serialize/tree                rapidjson                       0.46      4005347.50      6676903.88        1.67        0.55
+    631659   serialize/tree                glz::generic                    0.67      2721871.63      3136886.50        1.15        0.64
+    631659   serialize/tree                boost.json                      1.04      1758594.66      4480416.25        2.55        0.84
+    631659   serialize/tree                nlohmann(alloc)                 0.20      8973268.81     16441965.72        1.83        0.96
 
 ### 1MB  (1026294 B)
-   1026294   parse/index                   cjson                           1.55      2552395.78      4236394.53        1.66        1.58
-   1026294   parse/index                   cjson-reuse                     1.56      2508606.56      4235929.81        1.69        1.59
-   1026294   parse/index                   yyjson                          0.63      4101721.06      4352366.34        1.06        0.59
-   1026294   parse/index                   simdjson-dom(warm)              1.59      2528138.47      3789853.28        1.50        2.65
-  -> cjson (best: cjson-reuse) is 0.98x GB/s, 1.01x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.56 vs 1.59 GB/s
+   1026294   parse/index                   cjson                           2.27      1759700.63      4104794.25        2.33        1.57
+   1026294   parse/index                   cjson-reuse                     2.33      1738225.34      4104331.47        2.36        1.58
+   1026294   parse/index                   yyjson                          0.66      3904107.72      4352350.09        1.11        0.42
+   1026294   parse/index                   simdjson-dom(warm)              2.48      1606263.31      3789853.00        2.36        2.51
+  -> cjson (best: cjson-reuse) is 0.94x GB/s, 0.92x cyc/op vs best competitor (simdjson-dom(warm)) -- 2.33 vs 2.48 GB/s
 
-   1026294   parse/tree                    rapidjson                       0.26     15056655.84     28204793.00        1.87        0.46
-   1026294   parse/tree                    glz::generic                    0.26     15269341.34     18359775.03        1.20        0.71
-   1026294   parse/tree                    boost.json                      0.23     16274155.25     16235560.84        1.00        1.07
-   1026294   parse/tree                    nlohmann                        0.06     61112846.09     79895928.44        1.31        0.36
+   1026294   parse/tree                    rapidjson                       0.42      9616581.69     28204910.97        2.93        0.42
+   1026294   parse/tree                    glz::generic                    0.34     11771109.88     18339931.97        1.56        1.18
+   1026294   parse/tree                    boost.json                      0.40     10199027.84     16215132.91        1.59        0.99
+   1026294   parse/tree                    nlohmann                        0.11     37896562.91     79867630.41        2.11        0.34
 
-   1026294   serialize/index               cjson                           1.64      2190473.72      3395312.03        1.55        1.11
-   1026294   serialize/index               cjson-reuse                     1.68      2137837.59      3395057.56        1.59        1.11
-   1026294   serialize/index               yyjson                          3.65       985235.97      2610266.06        2.65        0.92
-  -> cjson (best: cjson-reuse) is 0.46x GB/s, 0.46x cyc/op vs best competitor (yyjson) -- 1.68 vs 3.65 GB/s
+   1026294   serialize/index               cjson                           2.66      1337197.97      3403094.75        2.54        1.13
+   1026294   serialize/index               cjson-reuse                     2.66      1336654.59      3402840.34        2.55        1.14
+   1026294   serialize/index               yyjson                          3.81       930433.72      2610265.06        2.81        0.89
+  -> cjson is 0.70x GB/s, 0.70x cyc/op vs best competitor (yyjson) -- 2.66 vs 3.81 GB/s
 
-   1026294   serialize/tree                rapidjson                       0.45      7919386.06     13284643.88        1.68        0.72
-   1026294   serialize/tree                glz::generic                    0.88      4079534.13      4410619.88        1.08        2.04
-   1026294   serialize/tree                boost.json                      0.77      4701348.31      7241265.03        1.54        1.19
-   1026294   serialize/tree                nlohmann(alloc)                 0.17     21553065.50     34499186.91        1.60        1.44
+   1026294   serialize/tree                rapidjson                       0.57      6297043.19     13284622.50        2.11        0.67
+   1026294   serialize/tree                glz::generic                    1.18      3030097.75      4410619.56        1.46        1.53
+   1026294   serialize/tree                boost.json                      1.02      3473884.06      7241270.78        2.08        1.16
+   1026294   serialize/tree                nlohmann(alloc)                 0.17     20949829.34     34499182.22        1.65        1.45
 
 ### 5MB  (5131466 B)
-   5131466   parse/index                   cjson                           1.49     13586762.25     21180257.19        1.56        1.59
-   5131466   parse/index                   cjson-reuse                     1.84     11041372.13     21179785.81        1.92        1.57
-   5131466   parse/index                   yyjson                          0.87     14987509.94     22322209.13        1.49        0.48
-   5131466   parse/index                   simdjson-dom(warm)              2.10      9673316.38     18949924.00        1.96        2.57
-  -> cjson (best: cjson-reuse) is 0.87x GB/s, 0.88x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.84 vs 2.10 GB/s
+   5131466   parse/index                   cjson                           1.34     14966043.56     20521745.75        1.37        1.66
+   5131466   parse/index                   cjson-reuse                     1.53     13087885.38     20521276.69        1.57        1.65
+   5131466   parse/index                   yyjson                          0.76     16856604.88     22322194.00        1.32        0.42
+   5131466   parse/index                   simdjson-dom(warm)              1.82     11004405.94     18949924.75        1.72        2.59
+  -> cjson (best: cjson-reuse) is 0.84x GB/s, 0.84x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.53 vs 1.82 GB/s
 
-   5131466   parse/tree                    rapidjson                       0.40     51091747.06    141000336.19        2.76        0.40
-   5131466   parse/tree                    glz::generic                    0.32     56152875.56     92002940.94        1.64        1.17
-   5131466   parse/tree                    boost.json                      0.38     53314165.75     82510182.38        1.55        1.02
-   5131466   parse/tree                    nlohmann                        0.11    184323237.44    401412738.75        2.18        0.35
+   5131466   parse/tree                    rapidjson                       0.41     48915369.06    140999504.56        2.88        0.42
+   5131466   parse/tree                    glz::generic                    0.32     55258681.69     91917146.00        1.66        1.23
+   5131466   parse/tree                    boost.json                      0.36     54411295.06     82416635.81        1.51        1.02
+   5131466   parse/tree                    nlohmann                        0.10    198519348.00    401294389.38        2.02        0.34
 
-   5131466   serialize/index               cjson                           2.00      9028626.13     16974616.81        1.88        1.12
-   5131466   serialize/index               cjson-reuse                     2.04      8849373.69     16974362.19        1.92        1.12
-   5131466   serialize/index               yyjson                          1.89      9517278.88     13049258.56        1.37        0.90
-  -> cjson (best: cjson-reuse) is 1.08x GB/s, 1.08x cyc/op vs best competitor (yyjson) -- 2.04 vs 1.89 GB/s
+   5131466   serialize/index               cjson                           2.40      7439786.94     17013599.69        2.29        1.14
+   5131466   serialize/index               cjson-reuse                     2.31      7753844.75     17013345.19        2.19        1.14
+   5131466   serialize/index               yyjson                          2.56      6970268.13     13049257.13        1.87        0.81
+  -> cjson is 0.94x GB/s, 0.94x cyc/op vs best competitor (yyjson) -- 2.40 vs 2.56 GB/s
 
-   5131466   serialize/tree                rapidjson                       0.57     31774477.38     66421263.50        2.09        0.68
-   5131466   serialize/tree                glz::generic                    1.32     13651433.19     22256647.25        1.63        1.53
-   5131466   serialize/tree                boost.json                      1.04     17423354.88     36183314.13        2.08        1.09
-   5131466   serialize/tree                nlohmann(alloc)                 0.20     88640953.00    172807636.19        1.95        1.45
+   5131466   serialize/tree                rapidjson                       0.56     32201267.88     66421243.69        2.06        0.68
+   5131466   serialize/tree                glz::generic                    1.24     14387032.19     22256647.94        1.55        1.52
+   5131466   serialize/tree                boost.json                      1.11     16184901.00     36183306.31        2.24        1.16
+   5131466   serialize/tree                nlohmann(alloc)                 0.18    101079926.06    172807956.38        1.71        1.44
 
 ### large-file  (26141344 B)
-  26141344   parse/index                   cjson                           1.72     60141411.00    132169997.00        2.20        3.04
-  26141344   parse/index                   cjson-reuse                     1.61     64304897.75    132169533.50        2.06        3.06
-  26141344   parse/index                   yyjson                          1.26     82091265.50    122685163.00        1.49        2.32
-  26141344   parse/index                   simdjson-dom(warm)              1.78     58127541.75    113715850.50        1.96        3.27
-  -> cjson is 0.97x GB/s, 0.97x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.72 vs 1.78 GB/s
+  26141344   parse/index                   cjson                           1.65     62258119.50    130328557.50        2.09        3.07
+  26141344   parse/index                   cjson-reuse                     1.51     67972835.25    130328096.50        1.92        3.11
+  26141344   parse/index                   yyjson                          1.07     96041557.50    122685167.25        1.28        2.35
+  26141344   parse/index                   simdjson-dom(warm)              1.77     57936584.50    113715852.25        1.96        3.30
+  -> cjson is 0.93x GB/s, 0.93x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.65 vs 1.77 GB/s
 
-  26141344   parse/tree                    rapidjson                       0.25    335312892.00    792146069.00        2.36        1.65
-  26141344   parse/tree                    glz::generic                    0.20    392265678.25    633168230.50        1.61        1.62
-  26141344   parse/tree                    boost.json                      0.26    350964140.25    558194271.75        1.59        2.03
-  26141344   parse/tree                    nlohmann                        0.09   1138311185.50   2349865150.50        2.06        0.84
+  26141344   parse/tree                    rapidjson                       0.18    468198956.25    792144621.50        1.69        1.99
+  26141344   parse/tree                    glz::generic                    0.13    541986498.50    632331220.50        1.17        1.77
+  26141344   parse/tree                    boost.json                      0.17    403723036.25    557689891.75        1.38        2.07
+  26141344   parse/tree                    nlohmann                        0.07   1229609755.50   2349148698.75        1.91        0.86
 
-  26141344   serialize/index               cjson                           2.16     47979788.50     88615256.00        1.85        4.50
-  26141344   serialize/index               cjson-reuse                     2.10     49350172.00     88614993.75        1.80        4.53
-  26141344   serialize/index               yyjson                          1.86     55817510.50     86574531.00        1.55        5.07
-  -> cjson is 1.16x GB/s, 1.16x cyc/op vs best competitor (yyjson) -- 2.16 vs 1.86 GB/s
+  26141344   serialize/index               cjson                           1.57     51772021.25     88615251.50        1.71        4.50
+  26141344   serialize/index               cjson-reuse                     1.39     56685686.00     88614991.25        1.56        4.51
+  26141344   serialize/index               yyjson                          1.31     60478278.25     86574550.00        1.43        5.13
+  -> cjson is 1.20x GB/s, 1.17x cyc/op vs best competitor (yyjson) -- 1.57 vs 1.31 GB/s
 
-  26141344   serialize/tree                rapidjson                       0.59    175789767.75    367906312.75        2.09        1.77
-  26141344   serialize/tree                glz::generic                    1.11     93081119.50    157478933.25        1.69        3.04
-  26141344   serialize/tree                boost.json                      0.90    115181084.50    229602262.00        1.99        2.47
-  26141344   serialize/tree                nlohmann(alloc)                 0.22    470063230.00    968343967.50        2.06        0.94
+  26141344   serialize/tree                rapidjson                       0.43    188004160.25    367906335.00        1.96        1.84
+  26141344   serialize/tree                glz::generic                    0.71    113416878.50    157478969.50        1.39        3.20
+  26141344   serialize/tree                boost.json                      0.65    126931928.75    229602309.00        1.81        2.56
+  26141344   serialize/tree                nlohmann(alloc)                 0.17    475027147.25    968344049.75        2.04        0.93
 
 ### github_events  (65132 B)
-     65132   parse/index                   cjson                           1.73       145219.03       275409.28        1.90        0.17
-     65132   parse/index                   cjson-reuse                     1.79       140671.11       275058.53        1.96        0.17
-     65132   parse/index                   yyjson                          1.68       151036.86       265791.56        1.76        0.51
-     65132   parse/index                   simdjson-dom(warm)              2.09       121302.42       239923.05        1.98        0.48
-  -> cjson (best: cjson-reuse) is 0.86x GB/s, 0.86x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.79 vs 2.09 GB/s
+     65132   parse/index                   cjson                           2.53        90400.61       271423.28        3.00        0.18
+     65132   parse/index                   cjson-reuse                     2.13       107534.02       271071.55        2.52        0.18
+     65132   parse/index                   yyjson                          1.95       125362.75       265793.55        2.12        0.55
+     65132   parse/index                   simdjson-dom(warm)              2.77        85634.55       239923.05        2.80        0.51
+  -> cjson is 0.91x GB/s, 0.95x cyc/op vs best competitor (simdjson-dom(warm)) -- 2.53 vs 2.77 GB/s
 
-     65132   parse/tree                    rapidjson                       0.26       941039.98      1703975.69        1.81        1.80
-     65132   parse/tree                    glz::generic                    0.22      1117145.38      1218591.33        1.09        2.36
-     65132   parse/tree                    boost.json                      0.26       995240.70      1106289.23        1.11        2.25
-     65132   parse/tree                    nlohmann                        0.07      3647886.27      4954416.44        1.36        0.94
+     65132   parse/tree                    rapidjson                       0.27       709029.92      1703930.78        2.40        1.59
+     65132   parse/tree                    glz::generic                    0.28       674567.42      1217584.80        1.80        2.18
+     65132   parse/tree                    boost.json                      0.29       637177.41      1105344.48        1.73        2.08
+     65132   parse/tree                    nlohmann                        0.05      4017121.69      4951488.47        1.23        0.93
 
-     65132   extract-lazy                  cjson-ondemand                  3.18        79350.16       141816.27        1.79        0.12
-     65132   extract-lazy                  simdjson-ondemand               4.04        62337.89       115994.27        1.86        0.06
-     65132   extract-lazy                  glaze-lazy                      0.55         1232.52         2486.75        2.02        0.00
-     65132   extract-lazy                  glaze-lazyjson                  0.81          833.51         1997.75        2.40        0.00
-  -> cjson (best: cjson-ondemand) is 0.79x GB/s, 0.79x cyc/op vs best competitor (simdjson-ondemand) -- 3.18 vs 4.04 GB/s
+     65132   extract-lazy                  cjson-ondemand                  2.96        83177.92       141808.27        1.70        0.18
+     65132   extract-lazy                  simdjson-ondemand               3.95        63406.91       115994.27        1.83        0.12
+     65132   extract-lazy                  glaze-lazy                      0.25         1919.06         2486.75        1.30        0.01
+     65132   extract-lazy                  glaze-lazyjson                  0.58          729.81         1997.75        2.74        0.00
+  -> cjson (best: cjson-ondemand) is 0.75x GB/s, 0.76x cyc/op vs best competitor (simdjson-ondemand) -- 2.96 vs 3.95 GB/s
 
-     65132   extract-dom/index             cjson-dom                       1.81       135610.92       275591.45        2.03        0.26
-     65132   extract-dom/index             yyjson                          2.01       126762.02       266190.45        2.10        0.54
-  -> cjson (best: cjson-dom) is 0.90x GB/s, 0.93x cyc/op vs best competitor (yyjson) -- 1.81 vs 2.01 GB/s
+     65132   extract-dom/index             cjson-dom                       2.00       107944.06       271604.45        2.52        0.19
+     65132   extract-dom/index             yyjson                          1.84       133265.53       266191.95        2.00        0.56
+  -> cjson (best: cjson-dom) is 1.08x GB/s, 1.23x cyc/op vs best competitor (yyjson) -- 2.00 vs 1.84 GB/s
 
-     65132   extract-dom/tree              rapidjson                       0.29       897142.64      1704956.19        1.90        1.74
-     65132   extract-dom/tree              boost.json                      0.39       659796.33      1107020.41        1.68        2.14
-     65132   extract-dom/tree              nlohmann                        0.06      3825987.56      4959114.47        1.30        0.95
+     65132   extract-dom/tree              rapidjson                       0.26       705151.27      1705019.31        2.42        1.57
+     65132   extract-dom/tree              boost.json                      0.29       613832.00      1105039.11        1.80        2.10
+     65132   extract-dom/tree              nlohmann                        0.08      2693005.08      4956017.56        1.84        0.92
 
-     65132   serialize/index               cjson                           1.69       120435.65       167469.91        1.39        2.21
-     65132   serialize/index               cjson-reuse                     1.76       118170.79       167353.44        1.42        2.04
-     65132   serialize/index               yyjson                          1.87       110645.37       166346.54        1.50        1.59
-  -> cjson (best: cjson-reuse) is 0.94x GB/s, 0.94x cyc/op vs best competitor (yyjson) -- 1.76 vs 1.87 GB/s
+     65132   serialize/index               cjson                           1.89       107600.59       167452.90        1.56        1.32
+     65132   serialize/index               cjson-reuse                     1.65       103450.82       167336.45        1.62        1.35
+     65132   serialize/index               yyjson                          3.21        64605.35       166347.53        2.57        0.50
+  -> cjson is 0.59x GB/s, 0.60x cyc/op vs best competitor (yyjson) -- 1.89 vs 3.21 GB/s
 
-     65132   serialize/tree                rapidjson                       0.47       437743.14       741820.99        1.69        1.80
-     65132   serialize/tree                glz::generic                    1.02       202962.46       292380.31        1.44        0.42
-     65132   serialize/tree                boost.json                      0.75       264318.94       457060.35        1.73        1.24
-     65132   serialize/tree                nlohmann(alloc)                 0.17      1265623.83      1950289.14        1.54        0.81
+     65132   serialize/tree                rapidjson                       0.42       394505.47       741793.09        1.88        1.35
+     65132   serialize/tree                glz::generic                    1.39       139773.97       292380.31        2.09        0.38
+     65132   serialize/tree                boost.json                      1.07       167169.19       457060.31        2.73        0.96
+     65132   serialize/tree                nlohmann(alloc)                 0.22       769984.40      1950289.18        2.53        0.79
 
 ### numbers  (150124 B)
-    150124   parse/index                   cjson                           0.27      2086625.53      3475559.34        1.67        0.59
-    150124   parse/index                   cjson-reuse                     0.28      2109093.06      3475147.56        1.65        0.58
-    150124   parse/index                   yyjson                          0.54      1094906.78      1899298.13        1.73        0.60
-    150124   parse/index                   simdjson-dom(warm)              0.85       669145.03      1891190.72        2.83        0.71
-  -> cjson (best: cjson-reuse) is 0.33x GB/s, 0.32x cyc/op vs best competitor (simdjson-dom(warm)) -- 0.28 vs 0.85 GB/s
+    150124   parse/index                   cjson                           0.94       578243.47      1397606.91        2.42        0.15
+    150124   parse/index                   cjson-reuse                     0.73       673733.94      1397195.34        2.07        0.19
+    150124   parse/index                   yyjson                          0.54       758493.50      1899298.19        2.50        0.58
+    150124   parse/index                   simdjson-dom(warm)              0.59       682143.44      1891190.88        2.77        0.74
+  -> cjson is 1.58x GB/s, 1.18x cyc/op vs best competitor (simdjson-dom(warm)) -- 0.94 vs 0.59 GB/s
 
-    150124   parse/tree                    rapidjson                       0.23      2617835.94      6670670.19        2.55        0.19
-    150124   parse/tree                    glz::generic                    0.32      1851395.50      3787680.31        2.05        0.45
-    150124   parse/tree                    boost.json                      0.49      1200758.38      2649527.19        2.21        0.44
-    150124   parse/tree                    nlohmann                        0.04     13557573.13     22504983.81        1.66        0.48
+    150124   parse/tree                    rapidjson                       0.22      2087224.47      6670604.50        3.20        0.19
+    150124   parse/tree                    glz::generic                    0.26      1690975.75      3787512.66        2.24        0.45
+    150124   parse/tree                    boost.json                      0.40       965051.59      2649669.44        2.75        0.44
+    150124   parse/tree                    nlohmann                        0.04     10873482.94     22504797.56        2.07        0.48
 
-    150124   extract-lazy                  cjson-ondemand                  2.02       289569.25       542621.81        1.87        0.58
-    150124   extract-lazy                  simdjson-ondemand               2.63       221261.25       460500.81        2.08        0.34
-    150124   extract-lazy                  glaze-lazy                      0.58       494648.47      1011831.62        2.05        0.25
-    150124   extract-lazy                  glaze-lazyjson                  0.79       371543.27       531022.56        1.43        0.82
-  -> cjson (best: cjson-ondemand) is 0.77x GB/s, 0.76x cyc/op vs best competitor (simdjson-ondemand) -- 2.02 vs 2.63 GB/s
+    150124   extract-lazy                  cjson-ondemand                  2.88       200824.69       592424.81        2.95        0.29
+    150124   extract-lazy                  simdjson-ondemand               2.92       173878.19       460500.81        2.65        0.36
+    150124   extract-lazy                  glaze-lazy                      0.73       346194.93      1011831.62        2.92        0.26
+    150124   extract-lazy                  glaze-lazyjson                  1.01       258427.71       531022.58        2.05        0.87
+  -> cjson (best: cjson-ondemand) is 0.99x GB/s, 0.87x cyc/op vs best competitor (simdjson-ondemand) -- 2.88 vs 2.92 GB/s
 
-    150124   extract-dom/index             cjson-dom                       0.31      1899483.44      3475370.41        1.83        0.58
-    150124   extract-dom/index             yyjson                          0.50      1173919.31      1899514.19        1.62        0.62
-  -> cjson (best: cjson-dom) is 0.62x GB/s, 0.62x cyc/op vs best competitor (yyjson) -- 0.31 vs 0.50 GB/s
+    150124   extract-dom/index             cjson-dom                       0.61       678852.44      1397418.16        2.06        0.16
+    150124   extract-dom/index             yyjson                          0.67       737178.13      1899514.19        2.58        0.58
+  -> cjson (best: cjson-dom) is 0.91x GB/s, 1.09x cyc/op vs best competitor (yyjson) -- 0.61 vs 0.67 GB/s
 
-    150124   extract-dom/tree              rapidjson                       0.16      3610411.47      6671347.19        1.85        0.23
-    150124   extract-dom/tree              boost.json                      0.38      1530759.38      2649747.28        1.73        0.45
-    150124   extract-dom/tree              nlohmann                        0.04     14700718.34     22506127.53        1.53        0.49
+    150124   extract-dom/tree              rapidjson                       0.24      2028353.78      6671223.19        3.29        0.19
+    150124   extract-dom/tree              boost.json                      0.41      1023545.22      2649891.47        2.59        0.44
+    150124   extract-dom/tree              nlohmann                        0.04     10301652.06     22505941.44        2.18        0.48
 
-    150124   serialize/index               cjson                           0.27      2158857.44      3541436.13        1.64        1.81
-    150124   serialize/index               cjson-reuse                     0.32      1869489.75      3541181.44        1.89        1.81
-    150124   serialize/index               yyjson                          0.41      1447000.78      2407227.63        1.66        4.04
-  -> cjson (best: cjson-reuse) is 0.78x GB/s, 0.77x cyc/op vs best competitor (yyjson) -- 0.32 vs 0.41 GB/s
+    150124   serialize/index               cjson                           0.31      1496089.31      3572285.34        2.39        1.76
+    150124   serialize/index               cjson-reuse                     0.32      1479761.50      3572030.78        2.41        1.76
+    150124   serialize/index               yyjson                          0.35      1205319.59      2407229.63        2.00        4.04
+  -> cjson (best: cjson-reuse) is 0.90x GB/s, 0.81x cyc/op vs best competitor (yyjson) -- 0.32 vs 0.35 GB/s
 
-    150124   serialize/tree                rapidjson                       0.16      3651681.03      5225812.75        1.43        2.31
-    150124   serialize/tree                glz::generic                    0.32      1644794.34      2161081.31        1.31        0.02
-    150124   serialize/tree                boost.json                      0.17      3363698.81      4663450.88        1.39        0.83
-    150124   serialize/tree                nlohmann(alloc)                 0.12      4944787.72      6572680.31        1.33        0.80
+    150124   serialize/tree                rapidjson                       0.19      2226386.88      5225785.38        2.35        2.26
+    150124   serialize/tree                glz::generic                    0.39      1123922.16      2161081.91        1.92        0.02
+    150124   serialize/tree                boost.json                      0.13      3432016.69      4663452.59        1.36        0.82
+    150124   serialize/tree                nlohmann(alloc)                 0.10      4679496.28      6572497.06        1.40        0.80
 
 ### instruments  (220346 B)
-    220346   parse/index                   cjson                           1.14       755467.91      1374419.94        1.82        0.88
-    220346   parse/index                   cjson-reuse                     1.14       743360.19      1374009.28        1.85        0.71
-    220346   parse/index                   yyjson                          1.24       703043.34      1249300.22        1.78        0.18
-    220346   parse/index                   simdjson-dom(warm)              1.31       665002.78      1211418.69        1.82        0.60
-  -> cjson is 0.88x GB/s, 0.88x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.14 vs 1.31 GB/s
+    220346   parse/index                   cjson                           0.80       784420.44      1409994.22        1.80        0.45
+    220346   parse/index                   cjson-reuse                     1.52       461487.28      1409583.28        3.05        0.37
+    220346   parse/index                   yyjson                          1.43       545527.94      1249302.25        2.29        0.17
+    220346   parse/index                   simdjson-dom(warm)              2.03       391341.69      1211418.72        3.10        0.45
+  -> cjson (best: cjson-reuse) is 0.75x GB/s, 0.85x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.52 vs 2.03 GB/s
 
-    220346   parse/tree                    rapidjson                       0.28      3069164.66      5216084.81        1.70        1.03
-    220346   parse/tree                    glz::generic                    0.19      4529133.44      6038092.97        1.33        0.66
-    220346   parse/tree                    boost.json                      0.20      4473477.94      5153517.88        1.15        1.42
-    220346   parse/tree                    nlohmann                        0.07     12326024.00     16609464.59        1.35        0.82
+    220346   parse/tree                    rapidjson                       0.37      1896889.69      5215849.94        2.75        0.86
+    220346   parse/tree                    glz::generic                    0.25      2776601.19      6034219.75        2.17        0.61
+    220346   parse/tree                    boost.json                      0.25      2867695.50      5151999.47        1.80        1.42
+    220346   parse/tree                    nlohmann                        0.08      8904263.94     16604918.50        1.86        0.78
 
-    220346   extract-lazy                  cjson-ondemand                  2.46       351078.66       980135.84        2.79        0.64
-    220346   extract-lazy                  simdjson-ondemand               2.48       346195.47       715587.84        2.07        0.60
-    220346   extract-lazy                  glaze-lazy                      1.05       572868.28       963819.91        1.68        0.20
-    220346   extract-lazy                  glaze-lazyjson                  0.94       640402.50      1646461.91        2.57        0.33
-  -> cjson (best: cjson-ondemand) is 0.99x GB/s, 0.99x cyc/op vs best competitor (simdjson-ondemand) -- 2.46 vs 2.48 GB/s
+    220346   extract-lazy                  cjson-ondemand                  2.23       347002.56       980150.94        2.82        0.63
+    220346   extract-lazy                  simdjson-ondemand               3.96       212202.59       715587.81        3.37        0.58
+    220346   extract-lazy                  glaze-lazy                      1.52       337017.34       963819.94        2.86        0.16
+    220346   extract-lazy                  glaze-lazyjson                  0.99       568474.31      1646462.03        2.90        0.36
+  -> cjson (best: cjson-ondemand) is 0.56x GB/s, 0.61x cyc/op vs best competitor (simdjson-ondemand) -- 2.23 vs 3.96 GB/s
 
-    220346   extract-dom/index             cjson-dom                       1.27       682239.50      1374283.00        2.01        0.55
-    220346   extract-dom/index             yyjson                          0.97       899377.16      1249539.06        1.39        0.18
-  -> cjson (best: cjson-dom) is 1.31x GB/s, 1.32x cyc/op vs best competitor (yyjson) -- 1.27 vs 0.97 GB/s
+    220346   extract-dom/index             cjson-dom                       1.75       454793.09      1409857.06        3.10        0.33
+    220346   extract-dom/index             yyjson                          1.25       572104.72      1249541.06        2.18        0.18
+  -> cjson (best: cjson-dom) is 1.40x GB/s, 1.26x cyc/op vs best competitor (yyjson) -- 1.75 vs 1.25 GB/s
 
-    220346   extract-dom/tree              rapidjson                       0.29      3042859.47      5216559.53        1.71        0.97
-    220346   extract-dom/tree              boost.json                      0.19      4495602.44      5157560.63        1.15        1.53
-    220346   extract-dom/tree              nlohmann                        0.07     12192675.47     16571790.03        1.36        0.79
+    220346   extract-dom/tree              rapidjson                       0.35      1994789.69      5216498.66        2.62        0.85
+    220346   extract-dom/tree              boost.json                      0.14      4855561.56      5154146.22        1.06        1.51
+    220346   extract-dom/tree              nlohmann                        0.07      9880590.31     16566930.38        1.68        0.80
 
-    220346   serialize/index               cjson                           1.36       312965.11       874614.61        2.79        0.23
-    220346   serialize/index               cjson-reuse                     0.88       481926.16       874359.95        1.81        0.23
-    220346   serialize/index               yyjson                          1.13       378337.24       704516.55        1.86        0.28
-  -> cjson is 1.20x GB/s, 1.21x cyc/op vs best competitor (yyjson) -- 1.36 vs 1.13 GB/s
+    220346   serialize/index               cjson                           0.28       543580.71       874597.87        1.61        0.25
+    220346   serialize/index               cjson-reuse                     0.31       536227.45       874343.18        1.63        0.27
+    220346   serialize/index               yyjson                          0.38       380050.50       704516.66        1.85        0.33
+  -> cjson (best: cjson-reuse) is 0.83x GB/s, 0.71x cyc/op vs best competitor (yyjson) -- 0.31 vs 0.38 GB/s
 
-    220346   serialize/tree                rapidjson                       0.41      1042147.39      1994169.32        1.91        0.17
-    220346   serialize/tree                glz::generic                    0.40      1074681.08      1587170.05        1.48        0.20
-    220346   serialize/tree                boost.json                      0.46       939408.55      1671487.00        1.78        0.18
-    220346   serialize/tree                nlohmann(alloc)                 0.13      3164183.74      4510519.08        1.43        0.60
+    220346   serialize/tree                rapidjson                       0.13      1090722.47      1994141.61        1.83        0.24
+    220346   serialize/tree                glz::generic                    0.20      1109829.87      1587170.26        1.43        0.35
+    220346   serialize/tree                boost.json                      0.31       851934.82      1671487.13        1.96        0.25
+    220346   serialize/tree                nlohmann(alloc)                 0.10      3231262.50      4510340.53        1.40        0.63
 
 ### countries.geo  (256950 B)
-    256950   parse/index                   cjson                           0.24      3977832.31      7583149.16        1.91        0.75
-    256950   parse/index                   cjson-reuse                     0.21      4553448.19      7582826.50        1.67        0.76
-    256950   parse/index                   yyjson                          0.45      2127291.84      3924565.38        1.84        1.09
-    256950   parse/index                   simdjson-dom(warm)              0.34      2967658.19      5107804.38        1.72        1.11
-  -> cjson is 0.55x GB/s, 0.53x cyc/op vs best competitor (yyjson) -- 0.24 vs 0.45 GB/s
+    256950   parse/index                   cjson                           0.23      2547930.84      4144064.13        1.63        0.65
+    256950   parse/index                   cjson-reuse                     0.16      2531798.13      4143742.09        1.64        0.64
+    256950   parse/index                   yyjson                          0.27      2344253.47      3924564.88        1.67        1.13
+    256950   parse/index                   simdjson-dom(warm)              0.12      2814683.47      5107804.88        1.81        1.15
+  -> cjson is 0.87x GB/s, 0.92x cyc/op vs best competitor (yyjson) -- 0.23 vs 0.27 GB/s
 
-    256950   parse/tree                    rapidjson                       0.16      6198399.00     13115498.44        2.12        0.94
-    256950   parse/tree                    glz::generic                    0.10     10034684.78     15611132.84        1.56        0.75
-    256950   parse/tree                    boost.json                      0.14      7215809.69     11651520.84        1.62        0.67
-    256950   parse/tree                    nlohmann                        0.03     33674462.88     53365778.66        1.58        0.62
+    256950   parse/tree                    rapidjson                       0.05      7810323.75     13115281.31        1.68        1.07
+    256950   parse/tree                    glz::generic                    0.05     14474299.09     15598273.31        1.08        0.79
+    256950   parse/tree                    boost.json                      0.07      9931281.56     11644035.72        1.17        0.73
+    256950   parse/tree                    nlohmann                        0.02     42955638.19     53353984.34        1.24        0.68
 
-    256950   extract-lazy                  cjson-ondemand                  1.84       547704.66       866896.88        1.58        4.62
-    256950   extract-lazy                  simdjson-ondemand               3.77       265886.78       740515.81        2.79        1.41
-    256950   extract-lazy                  glaze-lazy                      0.31         1340.37         2782.75        2.08        0.00
-    256950   extract-lazy                  glaze-lazyjson                  0.39         1039.27         2255.75        2.17        0.00
-  -> cjson (best: cjson-ondemand) is 0.49x GB/s, 0.49x cyc/op vs best competitor (simdjson-ondemand) -- 1.84 vs 3.77 GB/s
+    256950   extract-lazy                  cjson-ondemand                  1.27       542865.06       866870.06        1.60        5.74
+    256950   extract-lazy                  simdjson-ondemand               2.20       391277.78       740515.91        1.89        2.58
+    256950   extract-lazy                  glaze-lazy                      0.15         1752.71         2782.75        1.59        0.01
+    256950   extract-lazy                  glaze-lazyjson                  0.20         1405.43         2255.75        1.61        0.02
+  -> cjson (best: cjson-ondemand) is 0.58x GB/s, 0.72x cyc/op vs best competitor (simdjson-ondemand) -- 1.27 vs 2.20 GB/s
 
-    256950   extract-dom/index             cjson-dom                       0.24      4296433.63      7583622.06        1.77        0.77
-    256950   extract-dom/index             yyjson                          0.40      2555897.97      3925180.25        1.54        1.12
-  -> cjson (best: cjson-dom) is 0.59x GB/s, 0.59x cyc/op vs best competitor (yyjson) -- 0.24 vs 0.40 GB/s
+    256950   extract-dom/index             cjson-dom                       0.26      2547900.50      4144538.00        1.63        0.67
+    256950   extract-dom/index             yyjson                          0.31      2355765.53      3925179.63        1.67        1.14
+  -> cjson (best: cjson-dom) is 0.84x GB/s, 0.92x cyc/op vs best competitor (yyjson) -- 0.26 vs 0.31 GB/s
 
-    256950   extract-dom/tree              rapidjson                       0.17      5875079.94     13116593.09        2.23        0.93
-    256950   extract-dom/tree              boost.json                      0.14      7463975.88     11608772.28        1.56        0.69
-    256950   extract-dom/tree              nlohmann                        0.02     46015163.66     53323758.56        1.16        0.64
+    256950   extract-dom/tree              rapidjson                       0.08      7943458.84     13116534.72        1.65        1.15
+    256950   extract-dom/tree              boost.json                      0.07     10523842.72     11601402.81        1.10        0.75
+    256950   extract-dom/tree              nlohmann                        0.02     44491029.72     53309200.06        1.20        0.70
 
-    256950   serialize/index               cjson                           0.16      6313163.31      9245227.09        1.46        0.75
-    256950   serialize/index               cjson-reuse                     0.16      6306893.38      9244972.59        1.47        0.75
-    256950   serialize/index               yyjson                          0.33      3025785.03      5761328.00        1.90        2.51
-  -> cjson (best: cjson-reuse) is 0.48x GB/s, 0.48x cyc/op vs best competitor (yyjson) -- 0.16 vs 0.33 GB/s
+    256950   serialize/index               cjson                           0.22      3675017.53      9298676.31        2.53        0.72
+    256950   serialize/index               cjson-reuse                     0.21      3625879.56      9298421.78        2.56        0.72
+    256950   serialize/index               yyjson                          0.32      2527953.72      5761327.59        2.28        2.51
+  -> cjson is 0.69x GB/s, 0.69x cyc/op vs best competitor (yyjson) -- 0.22 vs 0.32 GB/s
 
-    256950   serialize/tree                rapidjson                       0.11      8612132.53     11361705.06        1.32        2.24
-    256950   serialize/tree                glz::generic                    0.20      4991936.19      5869281.25        1.18        0.20
-    256950   serialize/tree                boost.json                      0.13      7625384.69     12521680.66        1.64        0.97
-    256950   serialize/tree                nlohmann(alloc)                 0.08     12010366.16     14391176.94        1.20        0.96
+    256950   serialize/tree                rapidjson                       0.14      5840916.28     11361677.66        1.95        2.24
+    256950   serialize/tree                glz::generic                    0.24      3296832.59      5869281.53        1.78        0.18
+    256950   serialize/tree                boost.json                      0.14      5740556.38     12521681.91        2.18        0.96
+    256950   serialize/tree                nlohmann(alloc)                 0.10      7829863.22     14391133.94        1.84        0.98
 
 ### update-center  (533178 B)
-    533178   parse/index                   cjson                           1.57      1338275.22      2874198.09        2.15        3.13
-    533178   parse/index                   cjson-reuse                     1.16      1816215.13      2873733.47        1.58        3.14
-    533178   parse/index                   yyjson                          0.90      2289916.16      2569671.72        1.12        2.20
-    533178   parse/index                   simdjson-dom(warm)              1.28      1637914.66      2501048.00        1.53        3.34
-  -> cjson is 1.22x GB/s, 1.22x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.57 vs 1.28 GB/s
+    533178   parse/index                   cjson                           1.50      1090013.28      2972206.34        2.73        2.99
+    533178   parse/index                   cjson-reuse                     1.65      1072769.63      2971743.53        2.77        2.97
+    533178   parse/index                   yyjson                          1.06      1599091.72      2569669.84        1.61        2.08
+    533178   parse/index                   simdjson-dom(warm)              1.53      1064078.53      2501048.16        2.35        3.23
+  -> cjson (best: cjson-reuse) is 1.07x GB/s, 0.99x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.65 vs 1.53 GB/s
 
-    533178   parse/tree                    rapidjson                       0.20     10462424.53     16612640.41        1.59        1.85
-    533178   parse/tree                    glz::generic                    0.16     13207694.06     16303921.78        1.23        1.67
-    533178   parse/tree                    boost.json                      0.15     13818170.75     13501667.38        0.98        2.04
-    533178   parse/tree                    nlohmann                        0.06     34350578.16     51209656.81        1.49        0.94
+    533178   parse/tree                    rapidjson                       0.23      7025625.56     16612734.25        2.36        1.73
+    533178   parse/tree                    glz::generic                    0.14     11447468.53     16266790.63        1.42        1.70
+    533178   parse/tree                    boost.json                      0.16     10032788.38     13484872.41        1.34        2.00
+    533178   parse/tree                    nlohmann                        0.06     29258581.78     51170049.22        1.75        0.94
 
-    533178   extract-lazy                  cjson-ondemand                  3.14       666139.00      1373883.91        2.06        9.10
-    533178   extract-lazy                  simdjson-ondemand               4.08       511240.09      1068258.88        2.09        7.76
-    533178   extract-lazy                  glaze-lazy                      0.72         1200.76         2474.75        2.06        0.00
-    533178   extract-lazy                  glaze-lazyjson                  0.96          897.71         2013.75        2.24        0.00
-  -> cjson (best: cjson-ondemand) is 0.77x GB/s, 0.77x cyc/op vs best competitor (simdjson-ondemand) -- 3.14 vs 4.08 GB/s
+    533178   extract-lazy                  cjson-ondemand                  3.40       586559.25      1373905.00        2.34        8.78
+    533178   extract-lazy                  simdjson-ondemand               4.98       391547.63      1068258.94        2.73        6.91
+    533178   extract-lazy                  glaze-lazy                      0.70          935.03         2474.75        2.65        0.00
+    533178   extract-lazy                  glaze-lazyjson                  1.14          672.08         2013.75        3.00        0.00
+  -> cjson (best: cjson-ondemand) is 0.68x GB/s, 0.67x cyc/op vs best competitor (simdjson-ondemand) -- 3.40 vs 4.98 GB/s
 
-    533178   extract-dom/index             cjson-dom                       1.38      1521750.53      2874260.25        1.89        3.20
-    533178   extract-dom/index             yyjson                          1.13      1853890.78      2570065.09        1.39        2.14
-  -> cjson (best: cjson-dom) is 1.22x GB/s, 1.22x cyc/op vs best competitor (yyjson) -- 1.38 vs 1.13 GB/s
+    533178   extract-dom/index             cjson-dom                       1.33      1160194.00      2972270.50        2.56        3.00
+    533178   extract-dom/index             yyjson                          1.02      1630176.88      2570063.44        1.58        2.09
+  -> cjson (best: cjson-dom) is 1.30x GB/s, 1.41x cyc/op vs best competitor (yyjson) -- 1.33 vs 1.02 GB/s
 
-    533178   extract-dom/tree              rapidjson                       0.25      8352970.91     16613190.97        1.99        1.75
-    533178   extract-dom/tree              boost.json                      0.13     15635452.72     13493709.91        0.86        2.19
-    533178   extract-dom/tree              nlohmann                        0.05     41047390.97     51169049.47        1.25        0.96
+    533178   extract-dom/tree              rapidjson                       0.24      7058322.34     16613312.47        2.35        1.73
+    533178   extract-dom/tree              boost.json                      0.16     10522564.59     13470946.06        1.28        2.16
+    533178   extract-dom/tree              nlohmann                        0.06     29939680.66     51128704.84        1.71        0.95
 
-    533178   serialize/index               cjson                           1.26      1652162.16      2130318.06        1.29        3.96
-    533178   serialize/index               cjson-reuse                     1.24      1663922.78      2130063.53        1.28        3.99
-    533178   serialize/index               yyjson                          1.39      1494456.94      1988910.72        1.33        4.99
-  -> cjson is 0.91x GB/s, 0.90x cyc/op vs best competitor (yyjson) -- 1.26 vs 1.39 GB/s
+    533178   serialize/index               cjson                           1.58      1025678.03      2130301.06        2.08        3.82
+    533178   serialize/index               cjson-reuse                     1.43      1063280.69      2130046.59        2.00        3.82
+    533178   serialize/index               yyjson                          1.61      1025798.00      1988909.84        1.94        4.84
+  -> cjson is 0.98x GB/s, 1.00x cyc/op vs best competitor (yyjson) -- 1.58 vs 1.61 GB/s
 
-    533178   serialize/tree                rapidjson                       0.48      4372270.84      7841246.69        1.79        1.62
-    533178   serialize/tree                glz::generic                    0.49      4317131.31      3803361.88        0.88        3.12
-    533178   serialize/tree                boost.json                      0.58      3584381.44      5410334.72        1.51        2.04
-    533178   serialize/tree                nlohmann(alloc)                 0.13     15729117.97     20732575.63        1.32        1.03
+    533178   serialize/tree                rapidjson                       0.46      3545966.66      7841219.34        2.21        1.59
+    533178   serialize/tree                glz::generic                    0.60      2857357.69      3803362.22        1.33        2.86
+    533178   serialize/tree                boost.json                      0.72      2376637.50      5410337.00        2.28        1.98
+    533178   serialize/tree                nlohmann(alloc)                 0.17      9981826.66     20732570.19        2.08        1.04
 
 ### twitterescaped  (562408 B)
-    562408   parse/index                   cjson                           0.71      3118788.75      5126410.59        1.64        1.42
-    562408   parse/index                   cjson-reuse                     1.12      1968157.75      5125945.59        2.60        1.20
-    562408   parse/index                   yyjson                          0.96      2296967.63      3969641.66        1.73        0.64
-    562408   parse/index                   simdjson-dom(warm)              0.96      2296052.22      4122749.13        1.80        1.53
-  -> cjson (best: cjson-reuse) is 1.17x GB/s, 1.17x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.12 vs 0.96 GB/s
+    562408   parse/index                   cjson                           0.97      1757461.38      5082328.66        2.89        1.18
+    562408   parse/index                   cjson-reuse                     1.02      1726819.97      5081865.94        2.94        1.16
+    562408   parse/index                   yyjson                          1.10      1581155.50      3969639.81        2.51        0.57
+    562408   parse/index                   simdjson-dom(warm)              0.96      1851200.78      4122749.47        2.23        1.35
+  -> cjson (best: cjson-reuse) is 0.93x GB/s, 0.92x cyc/op vs best competitor (yyjson) -- 1.02 vs 1.10 GB/s
 
-    562408   parse/tree                    rapidjson                       0.21     10431919.16     15611772.06        1.50        2.59
-    562408   parse/tree                    glz::generic                    0.25      8992327.63     15097645.00        1.68        1.25
-    562408   parse/tree                    boost.json                      0.20     10906445.13     13459429.59        1.23        2.82
-    562408   parse/tree                    nlohmann                        0.07     32592205.09     48422425.31        1.49        1.41
+    562408   parse/tree                    rapidjson                       0.26      6691366.69     15611894.75        2.33        2.26
+    562408   parse/tree                    glz::generic                    0.19      9279413.66     15072731.09        1.62        1.28
+    562408   parse/tree                    boost.json                      0.18      9852380.31     13446688.13        1.36        2.80
+    562408   parse/tree                    nlohmann                        0.06     28965268.41     48398503.91        1.67        1.42
 
-    562408   extract-lazy                  cjson-ondemand                  3.59       617000.06      1562017.91        2.53        3.76
-    562408   extract-lazy                  simdjson-ondemand               3.70       596655.59      1093150.88        1.83        5.56
-    562408   extract-lazy                  glaze-lazy                      2.28         2187.48         6117.76        2.80        0.00
-    562408   extract-lazy                  glaze-lazyjson                  2.85         1746.88         4890.76        2.80        0.00
-  -> cjson (best: cjson-ondemand) is 0.97x GB/s, 0.97x cyc/op vs best competitor (simdjson-ondemand) -- 3.59 vs 3.70 GB/s
+    562408   extract-lazy                  cjson-ondemand                  3.58       561578.94      1562088.97        2.78        3.23
+    562408   extract-lazy                  simdjson-ondemand               5.77       359094.81      1093150.88        3.04        2.74
+    562408   extract-lazy                  glaze-lazy                      2.00         2268.83         6117.76        2.70        0.01
+    562408   extract-lazy                  glaze-lazyjson                  2.78         1668.89         4890.76        2.93        0.00
+  -> cjson (best: cjson-ondemand) is 0.62x GB/s, 0.64x cyc/op vs best competitor (simdjson-ondemand) -- 3.58 vs 5.77 GB/s
 
-    562408   extract-dom/index             cjson-dom                       1.22      1816013.63      5126988.31        2.82        1.17
-    562408   extract-dom/index             yyjson                          1.34      1661612.25      3970446.28        2.39        0.57
-  -> cjson (best: cjson-dom) is 0.92x GB/s, 0.91x cyc/op vs best competitor (yyjson) -- 1.22 vs 1.34 GB/s
+    562408   extract-dom/index             cjson-dom                       1.03      1732749.56      5082908.69        2.93        1.15
+    562408   extract-dom/index             yyjson                          1.01      1790445.94      3970444.75        2.22        0.61
+  -> cjson (best: cjson-dom) is 1.02x GB/s, 1.03x cyc/op vs best competitor (yyjson) -- 1.03 vs 1.01 GB/s
 
-    562408   extract-dom/tree              rapidjson                       0.31      7017762.75     15613212.22        2.22        2.24
-    562408   extract-dom/tree              boost.json                      0.20     10843290.59     13463547.81        1.24        2.87
-    562408   extract-dom/tree              nlohmann                        0.07     30061323.28     48411199.22        1.61        1.35
+    562408   extract-dom/tree              rapidjson                       0.26      6724672.84     15613146.78        2.32        2.26
+    562408   extract-dom/tree              boost.json                      0.17     10112043.75     13448954.72        1.33        2.86
+    562408   extract-dom/tree              nlohmann                        0.06     30506563.25     48385552.34        1.59        1.39
 
-    562408   serialize/index               cjson                           2.56       717588.28      1988400.56        2.77        0.85
-    562408   serialize/index               cjson-reuse                     2.62       703576.72      1988146.16        2.83        0.84
-    562408   serialize/index               yyjson                          2.25       818497.19      2423143.34        2.96        0.82
-  -> cjson (best: cjson-reuse) is 1.16x GB/s, 1.16x cyc/op vs best competitor (yyjson) -- 2.62 vs 2.25 GB/s
+    562408   serialize/index               cjson                           1.55       734927.50      1988373.84        2.71        0.94
+    562408   serialize/index               cjson-reuse                     2.33       724230.09      1988119.25        2.75        0.89
+    562408   serialize/index               yyjson                          1.22      1097761.75      2423142.72        2.21        1.20
+  -> cjson (best: cjson-reuse) is 1.91x GB/s, 1.52x cyc/op vs best competitor (yyjson) -- 2.33 vs 1.22 GB/s
 
-    562408   serialize/tree                rapidjson                       0.60      3052771.13      6674978.56        2.19        0.53
-    562408   serialize/tree                glz::generic                    1.43      1292436.81      3136886.09        2.43        0.59
-    562408   serialize/tree                boost.json                      1.00      1835449.47      4480420.22        2.44        0.86
-    562408   serialize/tree                nlohmann(alloc)                 0.22      8279599.09     16441993.34        1.99        0.93
+    562408   serialize/tree                rapidjson                       0.48      3097705.53      6674951.38        2.15        0.59
+    562408   serialize/tree                glz::generic                    1.01      1418817.81      3136886.47        2.21        0.67
+    562408   serialize/tree                boost.json                      0.83      1828616.97      4480416.63        2.45        0.89
+    562408   serialize/tree                nlohmann(alloc)                 0.15      9472568.94     16442000.06        1.74        0.99
 
 ### mesh  (723597 B)
-    723597   parse/index                   cjson                           0.41      6959709.44     19557698.53        2.81        0.66
-    723597   parse/index                   cjson-reuse                     0.42      6812729.13     19557227.72        2.87        0.65
-    723597   parse/index                   yyjson                          0.59      4868244.94     11631585.00        2.39        0.41
-    723597   parse/index                   simdjson-dom(warm)              0.78      3657321.03     11199864.50        3.06        0.55
-  -> cjson (best: cjson-reuse) is 0.54x GB/s, 0.54x cyc/op vs best competitor (simdjson-dom(warm)) -- 0.42 vs 0.78 GB/s
+    723597   parse/index                   cjson                           0.61      3798421.25      9395602.63        2.47        0.08
+    723597   parse/index                   cjson-reuse                     0.54      4371820.25      9395134.22        2.15        0.09
+    723597   parse/index                   yyjson                          0.54      4290316.22     11631583.94        2.71        0.40
+    723597   parse/index                   simdjson-dom(warm)              0.64      3666794.97     11199865.28        3.05        0.54
+  -> cjson is 0.96x GB/s, 0.97x cyc/op vs best competitor (simdjson-dom(warm)) -- 0.61 vs 0.64 GB/s
 
-    723597   parse/tree                    rapidjson                       0.23     10738010.28     33565294.53        3.13        0.41
-    723597   parse/tree                    glz::generic                    0.16     14472555.56     26375322.69        1.82        0.35
-    723597   parse/tree                    boost.json                      0.32      8962821.28     19776589.81        2.21        0.31
-    723597   parse/tree                    nlohmann                        0.06     43327847.16    103846822.13        2.40        0.38
+    723597   parse/tree                    rapidjson                       0.17     11205539.09     33565068.50        3.00        0.42
+    723597   parse/tree                    glz::generic                    0.15     12700288.91     26373779.38        2.08        0.35
+    723597   parse/tree                    boost.json                      0.28      8200652.38     19775329.91        2.41        0.31
+    723597   parse/tree                    nlohmann                        0.05     47763552.69    103846353.69        2.17        0.39
 
-    723597   extract-lazy                  cjson-ondemand                  3.78       755918.53      2082455.94        2.75        0.64
-    723597   extract-lazy                  simdjson-ondemand               3.79       750876.63      1836532.94        2.45        0.43
-    723597   extract-lazy                  glaze-lazy                      0.79         8829.66        23896.77        2.71        0.21
-    723597   extract-lazy                  glaze-lazyjson                  1.25         5623.13        13236.77        2.35        0.38
-  -> cjson (best: cjson-ondemand) is 1.00x GB/s, 0.99x cyc/op vs best competitor (simdjson-ondemand) -- 3.78 vs 3.79 GB/s
+    723597   extract-lazy                  cjson-ondemand                  3.62       720047.53      2083291.03        2.89        0.39
+    723597   extract-lazy                  simdjson-ondemand               3.75       642162.50      1836532.97        2.86        0.37
+    723597   extract-lazy                  glaze-lazy                      0.69         7449.93        23896.77        3.21        0.23
+    723597   extract-lazy                  glaze-lazyjson                  1.19         5230.98        13236.77        2.53        0.25
+  -> cjson (best: cjson-ondemand) is 0.96x GB/s, 0.89x cyc/op vs best competitor (simdjson-ondemand) -- 3.62 vs 3.75 GB/s
 
-    723597   extract-dom/index             cjson-dom                       0.41      7030487.47     19557693.66        2.78        0.66
-    723597   extract-dom/index             yyjson                          0.64      4471216.41     11631963.97        2.60        0.41
-  -> cjson (best: cjson-dom) is 0.64x GB/s, 0.64x cyc/op vs best competitor (yyjson) -- 0.41 vs 0.64 GB/s
+    723597   extract-dom/index             cjson-dom                       0.60      3931038.97      9395599.88        2.39        0.09
+    723597   extract-dom/index             yyjson                          0.55      4274553.44     11631963.00        2.72        0.40
+  -> cjson (best: cjson-dom) is 1.09x GB/s, 1.09x cyc/op vs best competitor (yyjson) -- 0.60 vs 0.55 GB/s
 
-    723597   extract-dom/tree              rapidjson                       0.22     11016938.69     33566015.78        3.05        0.41
-    723597   extract-dom/tree              boost.json                      0.36      8035550.66     19774597.13        2.46        0.31
-    723597   extract-dom/tree              nlohmann                        0.06     43872606.16    103848755.28        2.37        0.38
+    723597   extract-dom/tree              rapidjson                       0.18     11045079.84     33565922.16        3.04        0.43
+    723597   extract-dom/tree              boost.json                      0.27      8465044.38     19774143.63        2.34        0.31
+    723597   extract-dom/tree              nlohmann                        0.05     44912410.19    103848285.00        2.31        0.39
 
-    723597   serialize/index               cjson                           0.48      5349420.47     14259399.84        2.67        0.64
-    723597   serialize/index               cjson-reuse                     0.48      5407988.94     14259145.34        2.64        0.64
-    723597   serialize/index               yyjson                          0.65      3967534.72      9690402.25        2.44        1.59
-  -> cjson is 0.74x GB/s, 0.74x cyc/op vs best competitor (yyjson) -- 0.48 vs 0.65 GB/s
+    723597   serialize/index               cjson                           0.34      5775851.84     14336038.53        2.48        0.66
+    723597   serialize/index               cjson-reuse                     0.27      6062296.16     14335786.16        2.36        0.67
+    723597   serialize/index               yyjson                          0.33      4537823.50      9690404.63        2.14        1.62
+  -> cjson is 1.04x GB/s, 0.79x cyc/op vs best competitor (yyjson) -- 0.34 vs 0.33 GB/s
 
-    723597   serialize/tree                rapidjson                       0.32      8129801.78     20716375.31        2.55        1.80
-    723597   serialize/tree                glz::generic                    0.33      7770389.91     15670271.75        2.02        0.05
-    723597   serialize/tree                boost.json                      0.35      7408655.31     19642579.63        2.65        0.57
-    723597   serialize/tree                nlohmann(alloc)                 0.21     12213665.34     27742720.31        2.27        0.72
+    723597   serialize/tree                rapidjson                       0.23      8128582.84     20716349.72        2.55        1.83
+    723597   serialize/tree                glz::generic                    0.20      8287922.19     15670276.44        1.89        0.07
+    723597   serialize/tree                boost.json                      0.21      8290853.22     19642583.78        2.37        0.60
+    723597   serialize/tree                nlohmann(alloc)                 0.16     11847050.56     27742863.88        2.34        0.72
 
 ### citm_catalog  (1727204 B)
-   1727204   parse/index                   cjson                           2.11      3226248.44      9466523.81        2.93        0.40
-   1727204   parse/index                   cjson-reuse                     2.14      3174419.91      9466058.81        2.98        0.40
-   1727204   parse/index                   yyjson                          0.97      4407574.31      7664895.88        1.74        0.13
-   1727204   parse/index                   simdjson-dom(warm)              2.88      2371760.84      7442453.13        3.14        0.62
-  -> cjson (best: cjson-reuse) is 0.75x GB/s, 0.75x cyc/op vs best competitor (simdjson-dom(warm)) -- 2.14 vs 2.88 GB/s
+   1727204   parse/index                   cjson                           1.81      2988436.16      8445765.69        2.83        0.47
+   1727204   parse/index                   cjson-reuse                     1.87      2928043.13      8445302.59        2.88        0.46
+   1727204   parse/index                   yyjson                          0.76      4448488.22      7664881.19        1.72        0.14
+   1727204   parse/index                   simdjson-dom(warm)              2.14      2445618.75      7442453.94        3.04        0.66
+  -> cjson (best: cjson-reuse) is 0.87x GB/s, 0.84x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.87 vs 2.14 GB/s
 
-   1727204   parse/tree                    rapidjson                       0.69      9934218.47     30114516.72        3.03        0.16
-   1727204   parse/tree                    glz::generic                    0.42     16162155.50     28825960.50        1.78        0.65
-   1727204   parse/tree                    boost.json                      0.45     15161541.06     25746700.16        1.70        1.31
-   1727204   parse/tree                    nlohmann                        0.14     48632177.44     95684092.06        1.97        0.57
+   1727204   parse/tree                    rapidjson                       0.53     10471094.69     30114114.81        2.88        0.21
+   1727204   parse/tree                    glz::generic                    0.33     16677875.41     28796539.63        1.73        0.66
+   1727204   parse/tree                    boost.json                      0.37     15007467.97     25723910.59        1.72        1.30
+   1727204   parse/tree                    nlohmann                        0.12     46329557.31     95638554.84        2.06        0.57
 
-   1727204   extract-lazy                  cjson-ondemand                  5.20      1309408.38      3706858.09        2.83        1.44
-   1727204   extract-lazy                  simdjson-ondemand               6.15      1107021.75      3179621.03        2.87        2.50
-   1727204   extract-lazy                  glaze-lazy                      0.40         1091.06         2723.13        2.50        0.02
-   1727204   extract-lazy                  glaze-lazyjson                  0.62          702.66         1915.13        2.73        0.03
-  -> cjson (best: cjson-ondemand) is 0.85x GB/s, 0.85x cyc/op vs best competitor (simdjson-ondemand) -- 5.20 vs 6.15 GB/s
+   1727204   extract-lazy                  cjson-ondemand                  4.29      1245536.09      3706842.47        2.98        1.51
+   1727204   extract-lazy                  simdjson-ondemand               4.97      1076842.53      3179621.41        2.95        2.57
+   1727204   extract-lazy                  glaze-lazy                      0.31         1083.25         2723.13        2.51        0.02
+   1727204   extract-lazy                  glaze-lazyjson                  0.52          695.51         1915.13        2.75        0.03
+  -> cjson (best: cjson-ondemand) is 0.86x GB/s, 0.86x cyc/op vs best competitor (simdjson-ondemand) -- 4.29 vs 4.97 GB/s
 
-   1727204   extract-dom/index             cjson-dom                       2.13      3197601.09      9466633.66        2.96        0.40
-   1727204   extract-dom/index             yyjson                          0.99      4364607.03      7665323.91        1.76        0.12
-  -> cjson (best: cjson-dom) is 2.16x GB/s, 1.36x cyc/op vs best competitor (yyjson) -- 2.13 vs 0.99 GB/s
+   1727204   extract-dom/index             cjson-dom                       1.74      2905624.38      8445877.88        2.91        0.48
+   1727204   extract-dom/index             yyjson                          0.82      4358794.91      7665309.00        1.76        0.14
+  -> cjson (best: cjson-dom) is 2.13x GB/s, 1.50x cyc/op vs best competitor (yyjson) -- 1.74 vs 0.82 GB/s
 
-   1727204   extract-dom/tree              rapidjson                       0.70      9782217.59     30115436.41        3.08        0.16
-   1727204   extract-dom/tree              boost.json                      0.43     15809963.75     25704890.81        1.63        1.37
-   1727204   extract-dom/tree              nlohmann                        0.10     65121211.75     95614517.44        1.47        0.59
+   1727204   extract-dom/tree              rapidjson                       0.57      9948327.28     30115022.75        3.03        0.19
+   1727204   extract-dom/tree              boost.json                      0.32     17652222.72     25676720.00        1.45        1.38
+   1727204   extract-dom/tree              nlohmann                        0.11     51057783.06     95565988.56        1.87        0.58
 
-   1727204   serialize/index               cjson                           0.66      2748794.50      4688845.38        1.71        0.28
-   1727204   serialize/index               cjson-reuse                     0.64      2658360.50      4688590.94        1.76        0.28
-   1727204   serialize/index               yyjson                          1.12      1761813.94      3776618.78        2.14        0.31
-  -> cjson is 0.59x GB/s, 0.64x cyc/op vs best competitor (yyjson) -- 0.66 vs 1.12 GB/s
+   1727204   serialize/index               cjson                           0.98      1652531.56      4688828.34        2.84        0.24
+   1727204   serialize/index               cjson-reuse                     0.94      1615436.16      4688573.84        2.90        0.24
+   1727204   serialize/index               yyjson                          1.46      1146042.88      3776617.84        3.30        0.28
+  -> cjson is 0.67x GB/s, 0.69x cyc/op vs best competitor (yyjson) -- 0.98 vs 1.46 GB/s
 
-   1727204   serialize/tree                rapidjson                       0.47      4011729.94      8645535.75        2.16        0.17
-   1727204   serialize/tree                glz::generic                    0.34      5788377.81      7667681.59        1.32        0.24
-   1727204   serialize/tree                boost.json                      0.36      5240148.53      8080562.34        1.54        0.23
-   1727204   serialize/tree                nlohmann(alloc)                 0.17     11109354.44     18801294.38        1.69        0.32
+   1727204   serialize/tree                rapidjson                       0.46      3414819.81      8645508.03        2.53        0.18
+   1727204   serialize/tree                glz::generic                    0.28      5227535.03      7667682.38        1.47        0.25
+   1727204   serialize/tree                boost.json                      0.34      4418003.03      8080563.19        1.83        0.22
+   1727204   serialize/tree                nlohmann(alloc)                 0.18      8688441.06     18801437.38        2.16        0.35
 
 ### mesh.pretty  (1577353 B)
-   1577353   parse/index                   cjson                           0.61     10283110.72     22402912.44        2.18        0.95
-   1577353   parse/index                   cjson-reuse                     0.47     12122050.31     22402449.09        1.85        0.96
-   1577353   parse/index                   yyjson                          0.47      9896730.16     17584128.06        1.78        0.35
-   1577353   parse/index                   simdjson-dom(warm)              0.93      6670506.00     14134834.41        2.12        0.74
-  -> cjson is 0.65x GB/s, 0.65x cyc/op vs best competitor (simdjson-dom(warm)) -- 0.61 vs 0.93 GB/s
+   1577353   parse/index                   cjson                           0.82      5553969.72     11885801.66        2.14        0.80
+   1577353   parse/index                   cjson-reuse                     0.88      5473128.34     11885338.84        2.17        0.80
+   1577353   parse/index                   yyjson                          0.48      7507323.84     17584112.97        2.34        0.35
+   1577353   parse/index                   simdjson-dom(warm)              0.96      5101809.38     14134835.09        2.77        0.73
+  -> cjson (best: cjson-reuse) is 0.92x GB/s, 0.93x cyc/op vs best competitor (simdjson-dom(warm)) -- 0.88 vs 0.96 GB/s
 
-   1577353   parse/tree                    rapidjson                       0.25     22782572.06     49941300.25        2.19        0.77
-   1577353   parse/tree                    glz::generic                    0.26     22479048.59     33491677.88        1.49        0.45
-   1577353   parse/tree                    boost.json                      0.55     11277438.16     21084707.56        1.87        0.64
-   1577353   parse/tree                    nlohmann                        0.09     67155022.50    132283800.56        1.97        0.50
+   1577353   parse/tree                    rapidjson                       0.23     18938920.44     49941410.03        2.64        0.81
+   1577353   parse/tree                    glz::generic                    0.24     18372926.69     33490961.72        1.82        0.45
+   1577353   parse/tree                    boost.json                      0.49      9713699.03     21082691.03        2.17        0.64
+   1577353   parse/tree                    nlohmann                        0.08     60485710.19    132285219.00        2.19        0.50
 
-   1577353   extract-lazy                  cjson-ondemand                  3.03      2051812.09      5459389.28        2.66        0.54
-   1577353   extract-lazy                  simdjson-ondemand               3.89      1604794.38      4807273.16        3.00        0.53
-   1577353   extract-lazy                  glaze-lazy                      2.95      1453069.84      4020873.13        2.77        0.04
-   1577353   extract-lazy                  glaze-lazyjson                  0.84      5141400.94     12374956.09        2.41        0.20
-  -> cjson (best: cjson-ondemand) is 0.78x GB/s, 0.78x cyc/op vs best competitor (simdjson-ondemand) -- 3.03 vs 3.89 GB/s
+   1577353   extract-lazy                  cjson-ondemand                  1.64      2905683.16      5460239.13        1.88        0.54
+   1577353   extract-lazy                  simdjson-ondemand               2.90      1638528.53      4807273.81        2.93        0.54
+   1577353   extract-lazy                  glaze-lazy                      2.63      1341170.03      4020873.38        3.00        0.04
+   1577353   extract-lazy                  glaze-lazyjson                  0.70      4912721.22     12374957.16        2.52        0.16
+  -> cjson (best: cjson-ondemand) is 0.56x GB/s, 0.56x cyc/op vs best competitor (simdjson-ondemand) -- 1.64 vs 2.90 GB/s
 
-   1577353   extract-dom/index             cjson-dom                       0.68      9168588.78     22402989.19        2.44        0.94
-   1577353   extract-dom/index             yyjson                          0.56      8446683.47     17584577.88        2.08        0.35
-  -> cjson (best: cjson-dom) is 1.21x GB/s, 0.92x cyc/op vs best competitor (yyjson) -- 0.68 vs 0.56 GB/s
+   1577353   extract-dom/index             cjson-dom                       0.91      5628478.06     11885880.63        2.11        0.80
+   1577353   extract-dom/index             yyjson                          0.48      7835304.03     17584563.50        2.24        0.35
+  -> cjson (best: cjson-dom) is 1.88x GB/s, 1.39x cyc/op vs best competitor (yyjson) -- 0.91 vs 0.48 GB/s
 
-   1577353   extract-dom/tree              rapidjson                       0.26     21945513.75     49942370.91        2.28        0.77
-   1577353   extract-dom/tree              boost.json                      0.56     11254778.13     21078459.19        1.87        0.64
-   1577353   extract-dom/tree              nlohmann                        0.10     59244145.66    132285959.66        2.23        0.50
+   1577353   extract-dom/tree              rapidjson                       0.22     20956461.28     49942278.63        2.38        0.81
+   1577353   extract-dom/tree              boost.json                      0.48     10442947.25     21078358.03        2.02        0.64
+   1577353   extract-dom/tree              nlohmann                        0.06     77946734.97    132286947.47        1.70        0.50
 
-   1577353   serialize/index               cjson                           0.42      6192091.25     14259406.06        2.30        0.65
-   1577353   serialize/index               cjson-reuse                     0.42      6067621.06     14259145.53        2.35        0.65
-   1577353   serialize/index               yyjson                          0.64      4044348.06      9690410.25        2.40        1.59
-  -> cjson (best: cjson-reuse) is 0.67x GB/s, 0.67x cyc/op vs best competitor (yyjson) -- 0.42 vs 0.64 GB/s
+   1577353   serialize/index               cjson                           0.27      7441786.75     14336045.56        1.93        0.66
+   1577353   serialize/index               cjson-reuse                     0.22      9356168.50     14335785.50        1.53        0.65
+   1577353   serialize/index               yyjson                          0.52      4016348.53      9690410.31        2.41        1.59
+  -> cjson is 0.52x GB/s, 0.54x cyc/op vs best competitor (yyjson) -- 0.27 vs 0.52 GB/s
 
-   1577353   serialize/tree                rapidjson                       0.31      8393940.59     20716380.38        2.47        1.81
-   1577353   serialize/tree                glz::generic                    0.33      7790967.94     15670271.72        2.01        0.05
-   1577353   serialize/tree                boost.json                      0.30      8695436.34     19646768.94        2.26        0.57
-   1577353   serialize/tree                nlohmann(alloc)                 0.21     12291612.72     27742731.38        2.26        0.72
+   1577353   serialize/tree                rapidjson                       0.26      8060029.19     20716354.28        2.57        1.82
+   1577353   serialize/tree                glz::generic                    0.25      8516684.91     15670273.84        1.84        0.06
+   1577353   serialize/tree                boost.json                      0.26      8117253.94     19646770.88        2.42        0.59
+   1577353   serialize/tree                nlohmann(alloc)                 0.16     13077193.34     27742876.88        2.12        0.72
 
 ### canada  (2251051 B)
-   2251051   parse/index                   cjson                           0.53     16906951.50     50789765.28        3.00        0.22
-   2251051   parse/index                   cjson-reuse                     0.46     19232455.09     50789300.84        2.64        0.23
-   2251051   parse/index                   yyjson                          0.74     12148658.84     30642910.84        2.52        0.27
-   2251051   parse/index                   simdjson-dom(warm)              0.78     11440464.66     33444149.41        2.92        0.42
-  -> cjson is 0.68x GB/s, 0.68x cyc/op vs best competitor (simdjson-dom(warm)) -- 0.53 vs 0.78 GB/s
+   2251051   parse/index                   cjson                           0.62     11771494.28     26420653.00        2.24        0.48
+   2251051   parse/index                   cjson-reuse                     0.55     12683634.31     26420190.69        2.08        0.48
+   2251051   parse/index                   yyjson                          0.51     13947906.56     30642913.03        2.20        0.28
+   2251051   parse/index                   simdjson-dom(warm)              0.59     12558121.16     33444153.03        2.66        0.42
+  -> cjson is 1.06x GB/s, 1.07x cyc/op vs best competitor (simdjson-dom(warm)) -- 0.62 vs 0.59 GB/s
 
-   2251051   parse/tree                    rapidjson                       0.18     48783458.16    131469549.94        2.69        0.68
-   2251051   parse/tree                    glz::generic                    0.23     38484051.00     84362998.94        2.19        0.54
-   2251051   parse/tree                    boost.json                      0.34     25003960.59     59142238.97        2.36        0.26
-   2251051   parse/tree                    nlohmann                        0.05    171859564.44    370871659.53        2.16        0.54
+   2251051   parse/tree                    rapidjson                       0.12     59816190.78    131470063.56        2.20        0.71
+   2251051   parse/tree                    glz::generic                    0.20     37313687.13     84324753.28        2.26        0.55
+   2251051   parse/tree                    boost.json                      0.30     23681599.31     59115339.19        2.50        0.27
+   2251051   parse/tree                    nlohmann                        0.04    201072891.13    370837230.88        1.84        0.54
 
-   2251051   extract-lazy                  cjson-ondemand                  4.32      2058845.84      5370860.28        2.61        2.31
-   2251051   extract-lazy                  simdjson-ondemand               5.38      1657622.69      4884328.16        2.95        2.69
-   2251051   extract-lazy                  glaze-lazy                      0.42          975.60         2578.75        2.64        0.00
-   2251051   extract-lazy                  glaze-lazyjson                  0.63          655.57         2029.75        3.10        0.00
-  -> cjson (best: cjson-ondemand) is 0.80x GB/s, 0.81x cyc/op vs best competitor (simdjson-ondemand) -- 4.32 vs 5.38 GB/s
+   2251051   extract-lazy                  cjson-ondemand                  2.25      3073113.59      5370826.03        1.75        2.37
+   2251051   extract-lazy                  simdjson-ondemand               2.51      2664683.19      4884328.88        1.83        2.80
+   2251051   extract-lazy                  glaze-lazy                      0.18         1674.82         2578.75        1.54        0.01
+   2251051   extract-lazy                  glaze-lazyjson                  0.23         1386.53         2029.75        1.46        0.01
+  -> cjson (best: cjson-ondemand) is 0.90x GB/s, 0.87x cyc/op vs best competitor (simdjson-ondemand) -- 2.25 vs 2.51 GB/s
 
-   2251051   extract-dom/index             cjson-dom                       0.52     17159169.91     50790079.22        2.96        0.22
-   2251051   extract-dom/index             yyjson                          0.64     14043214.72     30643498.19        2.18        0.27
-  -> cjson (best: cjson-dom) is 0.82x GB/s, 0.82x cyc/op vs best competitor (yyjson) -- 0.52 vs 0.64 GB/s
+   2251051   extract-dom/index             cjson-dom                       0.44     14798226.28     26420969.13        1.79        0.49
+   2251051   extract-dom/index             yyjson                          0.36     18337275.47     30643500.13        1.67        0.29
+  -> cjson (best: cjson-dom) is 1.23x GB/s, 1.24x cyc/op vs best competitor (yyjson) -- 0.44 vs 0.36 GB/s
 
-   2251051   extract-dom/tree              rapidjson                       0.20     45788223.94    131471071.44        2.87        0.68
-   2251051   extract-dom/tree              boost.json                      0.35     24040995.53     59102017.59        2.46        0.26
-   2251051   extract-dom/tree              nlohmann                        0.04    219974005.75    370721703.47        1.69        0.55
+   2251051   extract-dom/tree              rapidjson                       0.08     79768533.75    131471484.03        1.65        0.77
+   2251051   extract-dom/tree              boost.json                      0.15     43179515.50     59072427.09        1.37        0.28
+   2251051   extract-dom/tree              nlohmann                        0.05    196562073.97    370670967.31        1.89        0.54
 
-   2251051   serialize/index               cjson                           0.35     24018031.69     44740643.75        1.86        1.43
-   2251051   serialize/index               cjson-reuse                     0.35     23561600.53     44740389.03        1.90        1.43
-   2251051   serialize/index               yyjson                          0.53     15628836.94     31912956.44        2.04        0.85
-  -> cjson (best: cjson-reuse) is 0.67x GB/s, 0.66x cyc/op vs best competitor (yyjson) -- 0.35 vs 0.53 GB/s
+   2251051   serialize/index               cjson                           0.40     20539404.13     45103267.72        2.20        1.40
+   2251051   serialize/index               cjson-reuse                     0.47     17669577.63     45103012.50        2.55        1.40
+   2251051   serialize/index               yyjson                          0.69     11992564.63     31912954.28        2.66        0.83
+  -> cjson (best: cjson-reuse) is 0.68x GB/s, 0.68x cyc/op vs best competitor (yyjson) -- 0.47 vs 0.69 GB/s
 
-   2251051   serialize/tree                rapidjson                       0.21     40262275.22     73619133.09        1.83        2.12
-   2251051   serialize/tree                glz::generic                    0.35     22884782.00     28905086.44        1.26        1.09
-   2251051   serialize/tree                boost.json                      0.32     25597770.25     51070682.22        2.00        0.73
-   2251051   serialize/tree                nlohmann(alloc)                 0.18     45218433.13     86059672.19        1.90        0.99
+   2251051   serialize/tree                rapidjson                       0.27     31248245.44     73619102.25        2.36        2.12
+   2251051   serialize/tree                glz::generic                    0.54     15329014.03     28905083.66        1.89        1.09
+   2251051   serialize/tree                boost.json                      0.41     20384770.44     51070680.97        2.51        0.73
+   2251051   serialize/tree                nlohmann(alloc)                 0.16     52467631.97     86059674.09        1.64        1.02
 
 ### marine_ik  (2983466 B)
-   2983466   parse/index                   cjson                           0.50     23495146.00     64022676.97        2.72        1.34
-   2983466   parse/index                   cjson-reuse                     0.50     23762059.06     64022206.03        2.69        1.34
-   2983466   parse/index                   yyjson                          0.58     16014377.28     34717711.84        2.17        0.75
-   2983466   parse/index                   simdjson-dom(warm)              0.84     14167598.13     41480593.09        2.93        0.79
-  -> cjson is 0.60x GB/s, 0.60x cyc/op vs best competitor (simdjson-dom(warm)) -- 0.50 vs 0.84 GB/s
+   2983466   parse/index                   cjson                           0.54     22009501.38     36228003.63        1.65        0.47
+   2983466   parse/index                   cjson-reuse                     0.54     21976682.91     36227534.66        1.65        0.47
+   2983466   parse/index                   yyjson                          0.38     24962815.22     34717698.09        1.39        0.74
+   2983466   parse/index                   simdjson-dom(warm)              0.52     22973278.63     41480595.38        1.81        0.80
+  -> cjson is 1.04x GB/s, 1.04x cyc/op vs best competitor (simdjson-dom(warm)) -- 0.54 vs 0.52 GB/s
 
-   2983466   parse/tree                    rapidjson                       0.27     38578216.28    110684758.94        2.87        0.66
-   2983466   parse/tree                    glz::generic                    0.12     87099680.88    122602507.00        1.41        0.39
-   2983466   parse/tree                    boost.json                      0.16     68379534.22     89343515.59        1.31        0.92
-   2983466   parse/tree                    nlohmann                        0.06    205637606.41    383071324.03        1.86        0.34
+   2983466   parse/tree                    rapidjson                       0.15     68919493.25    110685402.75        1.61        0.75
+   2983466   parse/tree                    glz::generic                    0.13     85612883.06    122552913.06        1.43        0.38
+   2983466   parse/tree                    boost.json                      0.20     50681947.25     89283901.75        1.76        0.92
+   2983466   parse/tree                    nlohmann                        0.03    271781838.13    382993575.78        1.41        0.37
 
-   2983466   extract-lazy                  cjson-ondemand                  1.50      7886286.72     21289386.75        2.70        0.47
-   2983466   extract-lazy                  simdjson-ondemand               2.11      5588751.13     17460285.16        3.12        0.35
-   2983466   extract-lazy                  glaze-lazy                      2.09      5658371.69     15952518.22        2.82        0.22
-   2983466   extract-lazy                  glaze-lazyjson                  0.86     13827331.22     32846970.28        2.38        0.61
-  -> cjson (best: cjson-ondemand) is 0.71x GB/s, 0.71x cyc/op vs best competitor (simdjson-ondemand) -- 1.50 vs 2.11 GB/s
+   2983466   extract-lazy                  cjson-ondemand                  1.00      8399735.44     21289297.28        2.53        0.48
+   2983466   extract-lazy                  simdjson-ondemand               1.28      7310968.69     17460287.13        2.39        0.36
+   2983466   extract-lazy                  glaze-lazy                      1.06      7771248.03     15952521.38        2.05        0.34
+   2983466   extract-lazy                  glaze-lazyjson                  0.65     14916171.94     32846974.66        2.20        0.67
+  -> cjson (best: cjson-ondemand) is 0.78x GB/s, 0.87x cyc/op vs best competitor (simdjson-ondemand) -- 1.00 vs 1.28 GB/s
 
-   2983466   extract-dom/index             cjson-dom                       0.45     26219756.19     64022839.56        2.44        1.35
-   2983466   extract-dom/index             yyjson                          0.55     16790266.81     34718184.25        2.07        0.75
-  -> cjson (best: cjson-dom) is 0.82x GB/s, 0.64x cyc/op vs best competitor (yyjson) -- 0.45 vs 0.55 GB/s
+   2983466   extract-dom/index             cjson-dom                       0.42     19813860.13     36228171.38        1.83        0.46
+   2983466   extract-dom/index             yyjson                          0.39     18707922.34     34718173.91        1.86        0.75
+  -> cjson (best: cjson-dom) is 1.07x GB/s, 0.94x cyc/op vs best competitor (yyjson) -- 0.42 vs 0.39 GB/s
 
-   2983466   extract-dom/tree              rapidjson                       0.25     41583580.31    110686121.47        2.66        0.67
-   2983466   extract-dom/tree              boost.json                      0.26     44274243.16     89138551.81        2.02        0.89
-   2983466   extract-dom/tree              nlohmann                        0.06    180611030.88    382941262.66        2.12        0.34
+   2983466   extract-dom/tree              rapidjson                       0.17     52489623.66    110686253.63        2.11        0.68
+   2983466   extract-dom/tree              boost.json                      0.18     54981695.31     89062926.09        1.62        0.89
+   2983466   extract-dom/tree              nlohmann                        0.04    248519870.50    382862179.66        1.54        0.37
 
-   2983466   serialize/index               cjson                           0.29     24913768.78     58344601.66        2.34        0.94
-   2983466   serialize/index               cjson-reuse                     0.28     25701956.38     58344347.50        2.27        0.94
-   2983466   serialize/index               yyjson                          0.44     16491737.75     36231089.31        2.20        1.94
-  -> cjson is 0.66x GB/s, 0.66x cyc/op vs best competitor (yyjson) -- 0.29 vs 0.44 GB/s
+   2983466   serialize/index               cjson                           0.24     25706672.34     58660176.75        2.28        0.93
+   2983466   serialize/index               cjson-reuse                     0.26     24143127.47     58659921.44        2.43        0.92
+   2983466   serialize/index               yyjson                          0.36     17486206.19     36231091.06        2.07        1.94
+  -> cjson (best: cjson-reuse) is 0.71x GB/s, 0.72x cyc/op vs best competitor (yyjson) -- 0.26 vs 0.36 GB/s
 
-   2983466   serialize/tree                rapidjson                       0.24     29805873.66     68719348.19        2.31        1.22
-   2983466   serialize/tree                glz::generic                    0.22     32813917.97     57895807.13        1.76        0.13
-   2983466   serialize/tree                boost.json                      0.20     36851344.69     84636256.19        2.30        0.76
-   2983466   serialize/tree                nlohmann(alloc)                 0.16     46442361.72     98542636.59        2.12        0.70
+   2983466   serialize/tree                rapidjson                       0.13     46418863.25     68719333.38        1.48        1.22
+   2983466   serialize/tree                glz::generic                    0.14     39509884.69     57895817.72        1.47        0.14
+   2983466   serialize/tree                boost.json                      0.10     59983627.78     84636271.94        1.41        0.78
+   2983466   serialize/tree                nlohmann(alloc)                 0.09     70583337.75     98542627.63        1.40        0.70
 
 ### gsoc-2018  (3327831 B)
-   3327831   parse/index                   cjson                           2.63      4988836.94      8767416.00        1.76        6.37
-   3327831   parse/index                   cjson-reuse                     3.03      4332718.34      8766961.13        2.02        6.36
-   3327831   parse/index                   yyjson                          0.97      8669019.22     12232159.09        1.41        0.85
-   3327831   parse/index                   simdjson-dom(warm)              2.66      4932119.78      7922587.81        1.61        4.75
-  -> cjson (best: cjson-reuse) is 1.14x GB/s, 1.14x cyc/op vs best competitor (simdjson-dom(warm)) -- 3.03 vs 2.66 GB/s
+   3327831   parse/index                   cjson                           1.90      6442333.34      8846111.97        1.37        6.29
+   3327831   parse/index                   cjson-reuse                     2.01      6482219.78      8845659.03        1.36        6.26
+   3327831   parse/index                   yyjson                          0.51     12321006.69     12232144.91        0.99        0.90
+   3327831   parse/index                   simdjson-dom(warm)              1.69      6184174.41      7922588.66        1.28        4.75
+  -> cjson (best: cjson-reuse) is 1.19x GB/s, 0.95x cyc/op vs best competitor (simdjson-dom(warm)) -- 2.01 vs 1.69 GB/s
 
-   3327831   parse/tree                    rapidjson                       0.42     31372425.16     85416397.25        2.72        0.47
-   3327831   parse/tree                    glz::generic                    0.68     19356265.63     30758708.84        1.59        2.08
-   3327831   parse/tree                    boost.json                      0.70     18872284.78     23441733.78        1.24        2.20
-   3327831   parse/tree                    nlohmann                        0.13    104429751.34    223825062.97        2.14        0.29
+   3327831   parse/tree                    rapidjson                       0.28     39445073.69     85415894.25        2.17        0.54
+   3327831   parse/tree                    glz::generic                    0.41     29247835.09     30708997.72        1.05        1.32
+   3327831   parse/tree                    boost.json                      0.45     28410242.09     23395976.06        0.82        2.27
+   3327831   parse/tree                    nlohmann                        0.08    152840654.97    223738450.13        1.46        0.32
 
-   3327831   extract-lazy                  cjson-ondemand                  4.96      2654286.72      5730206.41        2.16        7.95
-   3327831   extract-lazy                  simdjson-ondemand               6.45      2038648.34      4724699.25        2.32        7.99
-   3327831   extract-lazy                  glaze-lazy                      0.47         1303.21         3292.13        2.53        0.25
-   3327831   extract-lazy                  glaze-lazyjson                  0.34         1788.99         2439.13        1.36        0.18
-  -> cjson (best: cjson-ondemand) is 0.77x GB/s, 0.77x cyc/op vs best competitor (simdjson-ondemand) -- 4.96 vs 6.45 GB/s
+   3327831   extract-lazy                  cjson-ondemand                  1.82      3616221.34      5730198.13        1.58        8.87
+   3327831   extract-lazy                  simdjson-ondemand               3.73      3182533.19      4724699.91        1.48        8.40
+   3327831   extract-lazy                  glaze-lazy                      0.25         2254.90         3292.13        1.46        0.25
+   3327831   extract-lazy                  glaze-lazyjson                  0.16         1572.93         2439.13        1.55        0.18
+  -> cjson (best: cjson-ondemand) is 0.49x GB/s, 0.88x cyc/op vs best competitor (simdjson-ondemand) -- 1.82 vs 3.73 GB/s
 
-   3327831   extract-dom/index             cjson-dom                       2.96      4434753.28      8767292.97        1.98        6.36
-   3327831   extract-dom/index             yyjson                          0.95      8871690.00     12232484.09        1.38        0.85
-  -> cjson (best: cjson-dom) is 3.13x GB/s, 2.00x cyc/op vs best competitor (yyjson) -- 2.96 vs 0.95 GB/s
+   3327831   extract-dom/index             cjson-dom                       1.89      6470648.94      8845990.91        1.37        6.30
+   3327831   extract-dom/index             yyjson                          0.60     12147820.91     12232469.81        1.01        0.92
+  -> cjson (best: cjson-dom) is 3.14x GB/s, 1.88x cyc/op vs best competitor (yyjson) -- 1.89 vs 0.60 GB/s
 
-   3327831   extract-dom/tree              rapidjson                       0.41     31882359.28     85417642.00        2.68        0.46
-   3327831   extract-dom/tree              boost.json                      0.64     20648074.88     23433779.81        1.13        2.22
-   3327831   extract-dom/tree              nlohmann                        0.12    109266907.44    223853661.09        2.05        0.30
+   3327831   extract-dom/tree              rapidjson                       0.29     41651409.88     85416653.13        2.05        0.52
+   3327831   extract-dom/tree              boost.json                      0.43     28045460.84     23383560.00        0.83        2.29
+   3327831   extract-dom/tree              nlohmann                        0.08    151306952.25    223766109.97        1.48        0.31
 
-   3327831   serialize/index               cjson                           3.80      3193133.63      4559982.19        1.43        4.68
-   3327831   serialize/index               cjson-reuse                     3.86      3135892.78      4559727.81        1.45        4.65
-   3327831   serialize/index               yyjson                          1.75      6939238.09      9905438.09        1.43        1.41
-  -> cjson (best: cjson-reuse) is 2.21x GB/s, 2.21x cyc/op vs best competitor (yyjson) -- 3.86 vs 1.75 GB/s
+   3327831   serialize/index               cjson                           2.66      3986006.09      4559965.81        1.14        4.67
+   3327831   serialize/index               cjson-reuse                     2.72      4029731.81      4559711.31        1.13        4.76
+   3327831   serialize/index               yyjson                          1.54      7818018.97      9905437.47        1.27        1.41
+  -> cjson (best: cjson-reuse) is 1.77x GB/s, 1.94x cyc/op vs best competitor (yyjson) -- 2.72 vs 1.54 GB/s
 
-   3327831   serialize/tree                rapidjson                       0.58     20893539.25     38471361.03        1.84        0.67
-   3327831   serialize/tree                glz::generic                    2.23      5425803.19      6117872.16        1.13        3.00
-   3327831   serialize/tree                boost.json                      1.14     10644229.72     25531914.59        2.40        0.65
-   3327831   serialize/tree                nlohmann(alloc)                 0.20     60747283.16    105069170.28        1.73        1.95
+   3327831   serialize/tree                rapidjson                       0.53     22686452.06     38471334.28        1.70        0.67
+   3327831   serialize/tree                glz::generic                    1.50      7432547.31      6117873.31        0.82        3.11
+   3327831   serialize/tree                boost.json                      0.80     14361299.41     25531919.97        1.78        0.73
+   3327831   serialize/tree                nlohmann(alloc)                 0.15     81534918.09    105069209.84        1.29        2.01
 
 ### semanticscholar  (8593351 B)
-   8593351   parse/index                   cjson                           1.73     19709253.25     37955696.81        1.93        2.95
-   8593351   parse/index                   cjson-reuse                     1.77     19257182.06     37955242.06        1.97        2.93
-   8593351   parse/index                   yyjson                          1.41     24230956.44     41944582.00        1.73        1.37
-   8593351   parse/index                   simdjson-dom(warm)              1.98     17211571.25     34067704.94        1.98        3.49
-  -> cjson (best: cjson-reuse) is 0.89x GB/s, 0.89x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.77 vs 1.98 GB/s
+   8593351   parse/index                   cjson                           1.27     26579569.25     39121044.13        1.47        2.96
+   8593351   parse/index                   cjson-reuse                     1.32     25844319.44     39120590.75        1.51        2.95
+   8593351   parse/index                   yyjson                          0.95     35259792.19     41944583.56        1.19        1.46
+   8593351   parse/index                   simdjson-dom(warm)              1.61     21202487.13     34067706.50        1.61        3.27
+  -> cjson (best: cjson-reuse) is 0.82x GB/s, 0.82x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.32 vs 1.61 GB/s
 
-   8593351   parse/tree                    rapidjson                       0.37     92267977.19    254253175.50        2.76        1.03
-   8593351   parse/tree                    glz::generic                    0.21    152226122.75    185459061.38        1.22        1.22
-   8593351   parse/tree                    boost.json                      0.33    102903746.19    157717922.00        1.53        1.63
-   8593351   parse/tree                    nlohmann                        0.10    332320505.69    737133154.13        2.22        0.60
+   8593351   parse/tree                    rapidjson                       0.24    141092343.13    254251626.50        1.80        1.25
+   8593351   parse/tree                    glz::generic                    0.19    177562369.38    185105478.06        1.04        1.22
+   8593351   parse/tree                    boost.json                      0.21    158433891.31    157551648.63        0.99        1.72
+   8593351   parse/tree                    nlohmann                        0.06    537289300.31    736880634.19        1.37        0.62
 
-   8593351   extract-lazy                  cjson-ondemand                  3.65      9324238.94     19732247.13        2.12        9.73
-   8593351   extract-lazy                  simdjson-ondemand               5.04      6759315.13     15750826.50        2.33       10.14
-   8593351   extract-lazy                  glaze-lazy                      0.28          508.06         1403.75        2.76        0.00
-   8593351   extract-lazy                  glaze-lazyjson                  0.34          416.19         1155.75        2.78        0.00
-  -> cjson (best: cjson-ondemand) is 0.72x GB/s, 0.72x cyc/op vs best competitor (simdjson-ondemand) -- 3.65 vs 5.04 GB/s
+   8593351   extract-lazy                  cjson-ondemand                  2.42     14111655.56     19732236.31        1.40        9.87
+   8593351   extract-lazy                  simdjson-ondemand               3.24     10494509.31     15750827.63        1.50       10.49
+   8593351   extract-lazy                  glaze-lazy                      0.14         1050.51         1403.75        1.34        0.00
+   8593351   extract-lazy                  glaze-lazyjson                  0.16          867.34         1155.75        1.33        0.00
+  -> cjson (best: cjson-ondemand) is 0.75x GB/s, 0.74x cyc/op vs best competitor (simdjson-ondemand) -- 2.42 vs 3.24 GB/s
 
-   8593351   extract-dom/index             cjson-dom                       1.97     17234894.50     37955569.13        2.20        2.91
-   8593351   extract-dom/index             yyjson                          1.43     23884757.81     41944896.75        1.76        1.38
-  -> cjson (best: cjson-dom) is 1.38x GB/s, 1.39x cyc/op vs best competitor (yyjson) -- 1.97 vs 1.43 GB/s
+   8593351   extract-dom/index             cjson-dom                       1.28     26618034.50     39120918.38        1.47        2.91
+   8593351   extract-dom/index             yyjson                          1.00     33911425.38     41944897.31        1.24        1.40
+  -> cjson (best: cjson-dom) is 1.27x GB/s, 1.27x cyc/op vs best competitor (yyjson) -- 1.28 vs 1.00 GB/s
 
-   8593351   extract-dom/tree              rapidjson                       0.37     92805666.63    254254334.31        2.74        1.03
-   8593351   extract-dom/tree              boost.json                      0.34     98989991.69    157313494.13        1.59        1.61
-   8593351   extract-dom/tree              nlohmann                        0.10    332071694.81    737133466.31        2.22        0.60
+   8593351   extract-dom/tree              rapidjson                       0.27    126522037.94    254251892.31        2.01        1.11
+   8593351   extract-dom/tree              boost.json                      0.23    145348855.19    157127236.13        1.08        1.66
+   8593351   extract-dom/tree              nlohmann                        0.08    444931227.81    736863426.56        1.66        0.62
 
-   8593351   serialize/index               cjson                           2.85     11946402.88     23235770.50        1.95        2.67
-   8593351   serialize/index               cjson-reuse                     2.84     11952374.00     23235516.06        1.94        2.67
-   8593351   serialize/index               yyjson                          2.37     14311730.56     23455264.75        1.64        3.14
-  -> cjson is 1.20x GB/s, 1.20x cyc/op vs best competitor (yyjson) -- 2.85 vs 2.37 GB/s
+   8593351   serialize/index               cjson                           2.57     13194962.94     23235753.81        1.76        2.59
+   8593351   serialize/index               cjson-reuse                     1.84     18493211.38     23235500.63        1.26        2.52
+   8593351   serialize/index               yyjson                          1.78     19142025.56     23455265.00        1.23        3.21
+  -> cjson is 1.45x GB/s, 1.45x cyc/op vs best competitor (yyjson) -- 2.57 vs 1.78 GB/s
 
-   8593351   serialize/tree                rapidjson                       0.61     56284948.00    120035028.44        2.13        0.77
-   8593351   serialize/tree                glz::generic                    1.38     24647701.50     40897860.00        1.66        1.98
-   8593351   serialize/tree                boost.json                      1.11     30592348.19     65296957.44        2.13        1.18
-   8593351   serialize/tree                nlohmann(alloc)                 0.22    156114671.75    315090510.69        2.02        1.34
+   8593351   serialize/tree                rapidjson                       0.51     66570274.56    120035003.13        1.80        0.79
+   8593351   serialize/tree                glz::generic                    1.05     32353196.75     40897861.88        1.26        1.99
+   8593351   serialize/tree                boost.json                      0.90     37712548.81     65296987.31        1.73        1.20
+   8593351   serialize/tree                nlohmann(alloc)                 0.20    173201272.63    315090375.63        1.82        1.32
 
 ### gh-openapi  (14695085 B)
-  14695085   parse/index                   cjson                           2.10     27597193.13     59678717.13        2.16        3.14
-  14695085   parse/index                   cjson-reuse                     2.17     26816690.56     59678267.88        2.23        3.14
-  14695085   parse/index                   yyjson                          0.85     46880085.50     59615632.94        1.27        2.46
-  14695085   parse/index                   simdjson-dom(warm)              2.34     24867427.31     51339793.94        2.06        3.71
-  -> cjson (best: cjson-reuse) is 0.93x GB/s, 0.93x cyc/op vs best competitor (simdjson-dom(warm)) -- 2.17 vs 2.34 GB/s
+  14695085   parse/index                   cjson                           1.61     36118374.88     62246585.19        1.72        3.02
+  14695085   parse/index                   cjson-reuse                     1.60     36337801.94     62246138.25        1.71        3.02
+  14695085   parse/index                   yyjson                          0.61     66444024.38     59615622.31        0.90        2.55
+  14695085   parse/index                   simdjson-dom(warm)              1.62     35779807.44     51339796.75        1.43        3.76
+  -> cjson is 0.99x GB/s, 0.99x cyc/op vs best competitor (simdjson-dom(warm)) -- 1.61 vs 1.62 GB/s
 
-  14695085   parse/tree                    rapidjson                       0.38    133864201.06    306675738.00        2.29        2.02
-  14695085   parse/tree                    glz::generic                    0.30    194296241.75    273008025.75        1.41        2.53
-  14695085   parse/tree                    boost.json                      0.29    200663505.94    240330622.31        1.20        2.30
-  14695085   parse/tree                    nlohmann                        0.09    637144375.81    944572683.75        1.48        0.91
+  14695085   parse/tree                    rapidjson                       0.25    203757126.63    306675243.06        1.51        2.36
+  14695085   parse/tree                    glz::generic                    0.21    277017698.38    272590626.06        0.98        2.26
+  14695085   parse/tree                    boost.json                      0.25    228334756.56    240116602.00        1.05        2.28
+  14695085   parse/tree                    nlohmann                        0.10    609858447.75    944090552.81        1.55        0.88
 
-  14695085   extract-lazy                  cjson-ondemand                  4.12     14084081.44     31451132.31        2.23        8.25
-  14695085   extract-lazy                  simdjson-ondemand               5.13     11309865.50     26119725.63        2.31        7.26
-  14695085   extract-lazy                  glaze-lazy                      0.36          638.61         1598.75        2.50        0.00
-  14695085   extract-lazy                  glaze-lazyjson                  0.30          752.93         1373.75        1.82        0.00
-  -> cjson (best: cjson-ondemand) is 0.80x GB/s, 0.80x cyc/op vs best competitor (simdjson-ondemand) -- 4.12 vs 5.13 GB/s
+  14695085   extract-lazy                  cjson-ondemand                  3.15     18444776.50     31451122.44        1.71        8.29
+  14695085   extract-lazy                  simdjson-ondemand               3.72     15605634.31     26119726.69        1.67        7.29
+  14695085   extract-lazy                  glaze-lazy                      0.21         1082.43         1598.75        1.48        0.00
+  14695085   extract-lazy                  glaze-lazyjson                  0.33          701.87         1373.75        1.96        0.00
+  -> cjson (best: cjson-ondemand) is 0.85x GB/s, 0.85x cyc/op vs best competitor (simdjson-ondemand) -- 3.15 vs 3.72 GB/s
 
-  14695085   extract-dom/index             cjson-dom                       1.79     32400072.94     59678728.00        1.84        3.15
-  14695085   extract-dom/index             yyjson                          0.81     48447177.81     59615995.88        1.23        2.47
-  -> cjson (best: cjson-dom) is 2.20x GB/s, 1.50x cyc/op vs best competitor (yyjson) -- 1.79 vs 0.81 GB/s
+  14695085   extract-dom/index             cjson-dom                       1.51     38260344.38     62246597.88        1.63        3.02
+  14695085   extract-dom/index             yyjson                          0.60     65770991.50     59615983.75        0.91        2.50
+  -> cjson (best: cjson-dom) is 2.51x GB/s, 1.72x cyc/op vs best competitor (yyjson) -- 1.51 vs 0.60 GB/s
 
-  14695085   extract-dom/tree              rapidjson                       0.41    134717815.69    306600382.63        2.28        2.01
-  14695085   extract-dom/tree              boost.json                      0.39    151501408.63    239998832.94        1.58        2.22
-  14695085   extract-dom/tree              nlohmann                        0.12    476052398.25    944076031.56        1.98        0.86
+  14695085   extract-dom/tree              rapidjson                       0.28    196598797.63    306599841.00        1.56        2.09
+  14695085   extract-dom/tree              boost.json                      0.23    251755535.31    239751208.13        0.95        2.25
+  14695085   extract-dom/tree              nlohmann                        0.08    758795719.44    943571697.44        1.24        0.89
 
-  14695085   serialize/index               cjson                           1.55     20098217.81     35644958.63        1.77        4.16
-  14695085   serialize/index               cjson-reuse                     1.56     19862896.56     35644704.06        1.79        4.17
-  14695085   serialize/index               yyjson                          1.57     19754620.31     34142141.25        1.73        4.51
-  -> cjson (best: cjson-reuse) is 0.99x GB/s, 0.99x cyc/op vs best competitor (yyjson) -- 1.56 vs 1.57 GB/s
+  14695085   serialize/index               cjson                           1.11     28191299.50     35644117.94        1.26        4.04
+  14695085   serialize/index               cjson-reuse                     1.11     28220492.94     35643863.19        1.26        4.04
+  14695085   serialize/index               yyjson                          1.22     25643933.25     34142141.75        1.33        4.45
+  -> cjson is 0.91x GB/s, 0.91x cyc/op vs best competitor (yyjson) -- 1.11 vs 1.22 GB/s
 
-  14695085   serialize/tree                rapidjson                       0.55     57121020.94    118211529.81        2.07        1.61
-  14695085   serialize/tree                glz::generic                    0.62     50477637.56     60839541.63        1.21        2.56
-  14695085   serialize/tree                boost.json                      0.62     49884846.75     89109274.38        1.79        2.02
-  14695085   serialize/tree                nlohmann(alloc)                 0.20    158312737.94    309017432.19        1.95        1.29
+  14695085   serialize/tree                rapidjson                       0.47     66646299.88    118211504.31        1.77        1.65
+  14695085   serialize/tree                glz::generic                    0.50     62942388.81     60839545.13        0.97        2.52
+  14695085   serialize/tree                boost.json                      0.48     64827457.06     89109264.19        1.37        2.02
+  14695085   serialize/tree                nlohmann(alloc)                 0.14    226905389.19    309017484.13        1.36        1.24

@@ -38,84 +38,84 @@ text {font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sa
 <text x="16" y="274" text-anchor="start" font-size="17" font-weight="400" class="text">yyjson</text>
 <text x="16" y="314" text-anchor="start" font-size="17" font-weight="400" class="text">simdjson DOM</text>
 <text x="335" y="154" text-anchor="end" font-size="16" font-weight="600" class="text">64kb</text>
-<rect x="216" y="168" width="129" height="40" class="near"/>
-<text x="335" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">139,766</text>
-<rect x="216" y="208" width="129" height="40" class="best"/>
-<text x="335" y="234" text-anchor="end" font-size="17" font-weight="600" class="text">136,946</text>
-<rect x="216" y="248" width="129" height="40" class="mid"/>
-<text x="335" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">194,188</text>
+<rect x="216" y="168" width="129" height="40" class="best"/>
+<text x="335" y="194" text-anchor="end" font-size="17" font-weight="600" class="text">125,328</text>
+<rect x="216" y="208" width="129" height="40" class="near"/>
+<text x="335" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">125,457</text>
+<rect x="216" y="248" width="129" height="40" class="slow"/>
+<text x="335" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">192,219</text>
 <rect x="216" y="288" width="129" height="40" class="near"/>
-<text x="335" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">138,874</text>
+<text x="335" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">132,541</text>
 <rect x="216" y="128" width="1" height="200" class="rule"/>
 <text x="464" y="154" text-anchor="end" font-size="14" font-weight="600" class="text">github_events</text>
 <rect x="345" y="168" width="129" height="40" class="near"/>
-<text x="464" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">145,219</text>
-<rect x="345" y="208" width="129" height="40" class="near"/>
-<text x="464" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">140,671</text>
-<rect x="345" y="248" width="129" height="40" class="near"/>
-<text x="464" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">151,037</text>
+<text x="464" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">90,401</text>
+<rect x="345" y="208" width="129" height="40" class="mid"/>
+<text x="464" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">107,534</text>
+<rect x="345" y="248" width="129" height="40" class="mid"/>
+<text x="464" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">125,363</text>
 <rect x="345" y="288" width="129" height="40" class="best"/>
-<text x="464" y="314" text-anchor="end" font-size="17" font-weight="600" class="text">121,302</text>
+<text x="464" y="314" text-anchor="end" font-size="17" font-weight="600" class="text">85,635</text>
 <rect x="345" y="128" width="1" height="200" class="rule"/>
 <text x="593" y="154" text-anchor="end" font-size="16" font-weight="600" class="text">numbers</text>
-<rect x="474" y="168" width="129" height="40" class="last"/>
-<text x="593" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">2,086,626</text>
-<rect x="474" y="208" width="129" height="40" class="last"/>
-<text x="593" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">2,109,093</text>
-<rect x="474" y="248" width="129" height="40" class="slow"/>
-<text x="593" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">1,094,907</text>
-<rect x="474" y="288" width="129" height="40" class="best"/>
-<text x="593" y="314" text-anchor="end" font-size="17" font-weight="600" class="text">669,145</text>
+<rect x="474" y="168" width="129" height="40" class="best"/>
+<text x="593" y="194" text-anchor="end" font-size="17" font-weight="600" class="text">578,243</text>
+<rect x="474" y="208" width="129" height="40" class="near"/>
+<text x="593" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">673,734</text>
+<rect x="474" y="248" width="129" height="40" class="mid"/>
+<text x="593" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">758,494</text>
+<rect x="474" y="288" width="129" height="40" class="near"/>
+<text x="593" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">682,143</text>
 <rect x="474" y="128" width="1" height="200" class="rule"/>
 <text x="722" y="154" text-anchor="end" font-size="16" font-weight="600" class="text">instruments</text>
-<rect x="603" y="168" width="129" height="40" class="near"/>
-<text x="722" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">755,468</text>
+<rect x="603" y="168" width="129" height="40" class="last"/>
+<text x="722" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">784,420</text>
 <rect x="603" y="208" width="129" height="40" class="near"/>
-<text x="722" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">743,360</text>
-<rect x="603" y="248" width="129" height="40" class="near"/>
-<text x="722" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">703,043</text>
+<text x="722" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">461,487</text>
+<rect x="603" y="248" width="129" height="40" class="mid"/>
+<text x="722" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">545,528</text>
 <rect x="603" y="288" width="129" height="40" class="best"/>
-<text x="722" y="314" text-anchor="end" font-size="17" font-weight="600" class="text">665,003</text>
+<text x="722" y="314" text-anchor="end" font-size="17" font-weight="600" class="text">391,342</text>
 <rect x="603" y="128" width="1" height="200" class="rule"/>
 <text x="851" y="154" text-anchor="end" font-size="16" font-weight="600" class="text">128KB</text>
-<rect x="732" y="168" width="129" height="40" class="best"/>
-<text x="851" y="194" text-anchor="end" font-size="17" font-weight="600" class="text">603,531</text>
+<rect x="732" y="168" width="129" height="40" class="near"/>
+<text x="851" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">562,612</text>
 <rect x="732" y="208" width="129" height="40" class="near"/>
-<text x="851" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">612,264</text>
+<text x="851" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">561,756</text>
 <rect x="732" y="248" width="129" height="40" class="mid"/>
-<text x="851" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">883,816</text>
-<rect x="732" y="288" width="129" height="40" class="near"/>
-<text x="851" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">613,064</text>
+<text x="851" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">820,042</text>
+<rect x="732" y="288" width="129" height="40" class="best"/>
+<text x="851" y="314" text-anchor="end" font-size="17" font-weight="600" class="text">557,991</text>
 <rect x="732" y="128" width="1" height="200" class="rule"/>
 <text x="980" y="154" text-anchor="end" font-size="16" font-weight="600" class="text">256KB</text>
-<rect x="861" y="168" width="129" height="40" class="near"/>
-<text x="980" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">587,792</text>
-<rect x="861" y="208" width="129" height="40" class="best"/>
-<text x="980" y="234" text-anchor="end" font-size="17" font-weight="600" class="text">559,392</text>
-<rect x="861" y="248" width="129" height="40" class="near"/>
-<text x="980" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">602,951</text>
+<rect x="861" y="168" width="129" height="40" class="best"/>
+<text x="980" y="194" text-anchor="end" font-size="17" font-weight="600" class="text">621,140</text>
+<rect x="861" y="208" width="129" height="40" class="near"/>
+<text x="980" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">621,740</text>
+<rect x="861" y="248" width="129" height="40" class="mid"/>
+<text x="980" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">896,980</text>
 <rect x="861" y="288" width="129" height="40" class="near"/>
-<text x="980" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">581,557</text>
+<text x="980" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">627,786</text>
 <rect x="861" y="128" width="1" height="200" class="rule"/>
 <text x="1109" y="154" text-anchor="end" font-size="14" font-weight="600" class="text">countries.geo</text>
-<rect x="990" y="168" width="129" height="40" class="slow"/>
-<text x="1109" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">3,977,832</text>
-<rect x="990" y="208" width="129" height="40" class="last"/>
-<text x="1109" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">4,553,448</text>
+<rect x="990" y="168" width="129" height="40" class="near"/>
+<text x="1109" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">2,547,931</text>
+<rect x="990" y="208" width="129" height="40" class="near"/>
+<text x="1109" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">2,531,798</text>
 <rect x="990" y="248" width="129" height="40" class="best"/>
-<text x="1109" y="274" text-anchor="end" font-size="17" font-weight="600" class="text">2,127,292</text>
-<rect x="990" y="288" width="129" height="40" class="mid"/>
-<text x="1109" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">2,967,658</text>
+<text x="1109" y="274" text-anchor="end" font-size="17" font-weight="600" class="text">2,344,253</text>
+<rect x="990" y="288" width="129" height="40" class="near"/>
+<text x="1109" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">2,814,683</text>
 <rect x="990" y="128" width="1" height="200" class="rule"/>
 <text x="1238" y="154" text-anchor="end" font-size="16" font-weight="600" class="text">512KB</text>
-<rect x="1119" y="168" width="129" height="40" class="best"/>
-<text x="1238" y="194" text-anchor="end" font-size="17" font-weight="600" class="text">1,234,321</text>
+<rect x="1119" y="168" width="129" height="40" class="near"/>
+<text x="1238" y="194" text-anchor="end" font-size="17" font-weight="400" class="text">1,189,166</text>
 <rect x="1119" y="208" width="129" height="40" class="near"/>
-<text x="1238" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">1,238,257</text>
+<text x="1238" y="234" text-anchor="end" font-size="17" font-weight="400" class="text">1,186,059</text>
 <rect x="1119" y="248" width="129" height="40" class="slow"/>
-<text x="1238" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">1,936,488</text>
-<rect x="1119" y="288" width="129" height="40" class="near"/>
-<text x="1238" y="314" text-anchor="end" font-size="17" font-weight="400" class="text">1,235,840</text>
+<text x="1238" y="274" text-anchor="end" font-size="17" font-weight="400" class="text">2,002,608</text>
+<rect x="1119" y="288" width="129" height="40" class="best"/>
+<text x="1238" y="314" text-anchor="end" font-size="17" font-weight="600" class="text">1,185,131</text>
 <rect x="1119" y="128" width="1" height="200" class="rule"/>
 <rect x="0" y="328" width="1248" height="240" class="layer"/>
 <rect x="0" y="328" width="1248" height="1" class="rule"/>
@@ -129,84 +129,84 @@ text {font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sa
 <text x="16" y="514" text-anchor="start" font-size="17" font-weight="400" class="text">yyjson</text>
 <text x="16" y="554" text-anchor="start" font-size="17" font-weight="400" class="text">simdjson DOM</text>
 <text x="335" y="394" text-anchor="end" font-size="14" font-weight="600" class="text">update-center</text>
-<rect x="216" y="408" width="129" height="40" class="best"/>
-<text x="335" y="434" text-anchor="end" font-size="17" font-weight="600" class="text">1,338,275</text>
-<rect x="216" y="448" width="129" height="40" class="mid"/>
-<text x="335" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">1,816,215</text>
+<rect x="216" y="408" width="129" height="40" class="near"/>
+<text x="335" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">1,090,013</text>
+<rect x="216" y="448" width="129" height="40" class="near"/>
+<text x="335" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">1,072,770</text>
 <rect x="216" y="488" width="129" height="40" class="slow"/>
-<text x="335" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">2,289,916</text>
-<rect x="216" y="528" width="129" height="40" class="near"/>
-<text x="335" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">1,637,915</text>
+<text x="335" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">1,599,092</text>
+<rect x="216" y="528" width="129" height="40" class="best"/>
+<text x="335" y="554" text-anchor="end" font-size="17" font-weight="600" class="text">1,064,079</text>
 <rect x="216" y="368" width="1" height="200" class="rule"/>
 <text x="464" y="394" text-anchor="end" font-size="14" font-weight="600" class="text">twitterescaped</text>
-<rect x="345" y="408" width="129" height="40" class="slow"/>
-<text x="464" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">3,118,789</text>
-<rect x="345" y="448" width="129" height="40" class="best"/>
-<text x="464" y="474" text-anchor="end" font-size="17" font-weight="600" class="text">1,968,158</text>
-<rect x="345" y="488" width="129" height="40" class="near"/>
-<text x="464" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">2,296,968</text>
+<rect x="345" y="408" width="129" height="40" class="near"/>
+<text x="464" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">1,757,461</text>
+<rect x="345" y="448" width="129" height="40" class="near"/>
+<text x="464" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">1,726,820</text>
+<rect x="345" y="488" width="129" height="40" class="best"/>
+<text x="464" y="514" text-anchor="end" font-size="17" font-weight="600" class="text">1,581,156</text>
 <rect x="345" y="528" width="129" height="40" class="near"/>
-<text x="464" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">2,296,052</text>
+<text x="464" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">1,851,201</text>
 <rect x="345" y="368" width="1" height="200" class="rule"/>
 <text x="593" y="394" text-anchor="end" font-size="16" font-weight="600" class="text">twitter</text>
 <rect x="474" y="408" width="129" height="40" class="near"/>
-<text x="593" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">1,957,214</text>
+<text x="593" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">1,869,622</text>
 <rect x="474" y="448" width="129" height="40" class="near"/>
-<text x="593" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">1,959,224</text>
+<text x="593" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">1,839,510</text>
 <rect x="474" y="488" width="129" height="40" class="slow"/>
-<text x="593" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">2,518,202</text>
+<text x="593" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">2,687,080</text>
 <rect x="474" y="528" width="129" height="40" class="best"/>
-<text x="593" y="554" text-anchor="end" font-size="17" font-weight="600" class="text">1,629,014</text>
+<text x="593" y="554" text-anchor="end" font-size="17" font-weight="600" class="text">1,579,609</text>
 <rect x="474" y="368" width="1" height="200" class="rule"/>
 <text x="722" y="394" text-anchor="end" font-size="16" font-weight="600" class="text">mesh</text>
-<rect x="603" y="408" width="129" height="40" class="slow"/>
-<text x="722" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">6,959,709</text>
-<rect x="603" y="448" width="129" height="40" class="slow"/>
-<text x="722" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">6,812,729</text>
-<rect x="603" y="488" width="129" height="40" class="mid"/>
-<text x="722" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">4,868,245</text>
+<rect x="603" y="408" width="129" height="40" class="near"/>
+<text x="722" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">3,798,421</text>
+<rect x="603" y="448" width="129" height="40" class="near"/>
+<text x="722" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">4,371,820</text>
+<rect x="603" y="488" width="129" height="40" class="near"/>
+<text x="722" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">4,290,316</text>
 <rect x="603" y="528" width="129" height="40" class="best"/>
-<text x="722" y="554" text-anchor="end" font-size="17" font-weight="600" class="text">3,657,321</text>
+<text x="722" y="554" text-anchor="end" font-size="17" font-weight="600" class="text">3,666,795</text>
 <rect x="603" y="368" width="1" height="200" class="rule"/>
 <text x="851" y="394" text-anchor="end" font-size="16" font-weight="600" class="text">1MB</text>
 <rect x="732" y="408" width="129" height="40" class="near"/>
-<text x="851" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">2,552,396</text>
-<rect x="732" y="448" width="129" height="40" class="best"/>
-<text x="851" y="474" text-anchor="end" font-size="17" font-weight="600" class="text">2,508,607</text>
-<rect x="732" y="488" width="129" height="40" class="slow"/>
-<text x="851" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">4,101,721</text>
-<rect x="732" y="528" width="129" height="40" class="near"/>
-<text x="851" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">2,528,138</text>
+<text x="851" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">1,759,701</text>
+<rect x="732" y="448" width="129" height="40" class="near"/>
+<text x="851" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">1,738,225</text>
+<rect x="732" y="488" width="129" height="40" class="last"/>
+<text x="851" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">3,904,108</text>
+<rect x="732" y="528" width="129" height="40" class="best"/>
+<text x="851" y="554" text-anchor="end" font-size="17" font-weight="600" class="text">1,606,263</text>
 <rect x="732" y="368" width="1" height="200" class="rule"/>
 <text x="980" y="394" text-anchor="end" font-size="16" font-weight="600" class="text">mesh.pretty</text>
-<rect x="861" y="408" width="129" height="40" class="slow"/>
-<text x="980" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">10,283,111</text>
-<rect x="861" y="448" width="129" height="40" class="slow"/>
-<text x="980" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">12,122,050</text>
+<rect x="861" y="408" width="129" height="40" class="near"/>
+<text x="980" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">5,553,970</text>
+<rect x="861" y="448" width="129" height="40" class="near"/>
+<text x="980" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">5,473,128</text>
 <rect x="861" y="488" width="129" height="40" class="mid"/>
-<text x="980" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">9,896,730</text>
+<text x="980" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">7,507,324</text>
 <rect x="861" y="528" width="129" height="40" class="best"/>
-<text x="980" y="554" text-anchor="end" font-size="17" font-weight="600" class="text">6,670,506</text>
+<text x="980" y="554" text-anchor="end" font-size="17" font-weight="600" class="text">5,101,809</text>
 <rect x="861" y="368" width="1" height="200" class="rule"/>
 <text x="1109" y="394" text-anchor="end" font-size="16" font-weight="600" class="text">citm_catalog</text>
-<rect x="990" y="408" width="129" height="40" class="mid"/>
-<text x="1109" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">3,226,248</text>
-<rect x="990" y="448" width="129" height="40" class="mid"/>
-<text x="1109" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">3,174,420</text>
+<rect x="990" y="408" width="129" height="40" class="near"/>
+<text x="1109" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">2,988,436</text>
+<rect x="990" y="448" width="129" height="40" class="near"/>
+<text x="1109" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">2,928,043</text>
 <rect x="990" y="488" width="129" height="40" class="slow"/>
-<text x="1109" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">4,407,574</text>
+<text x="1109" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">4,448,488</text>
 <rect x="990" y="528" width="129" height="40" class="best"/>
-<text x="1109" y="554" text-anchor="end" font-size="17" font-weight="600" class="text">2,371,761</text>
+<text x="1109" y="554" text-anchor="end" font-size="17" font-weight="600" class="text">2,445,619</text>
 <rect x="990" y="368" width="1" height="200" class="rule"/>
 <text x="1238" y="394" text-anchor="end" font-size="16" font-weight="600" class="text">canada</text>
-<rect x="1119" y="408" width="129" height="40" class="mid"/>
-<text x="1238" y="434" text-anchor="end" font-size="17" font-weight="400" class="text">16,906,952</text>
-<rect x="1119" y="448" width="129" height="40" class="slow"/>
-<text x="1238" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">19,232,455</text>
+<rect x="1119" y="408" width="129" height="40" class="best"/>
+<text x="1238" y="434" text-anchor="end" font-size="17" font-weight="600" class="text">11,771,494</text>
+<rect x="1119" y="448" width="129" height="40" class="near"/>
+<text x="1238" y="474" text-anchor="end" font-size="17" font-weight="400" class="text">12,683,634</text>
 <rect x="1119" y="488" width="129" height="40" class="near"/>
-<text x="1238" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">12,148,659</text>
-<rect x="1119" y="528" width="129" height="40" class="best"/>
-<text x="1238" y="554" text-anchor="end" font-size="17" font-weight="600" class="text">11,440,465</text>
+<text x="1238" y="514" text-anchor="end" font-size="17" font-weight="400" class="text">13,947,907</text>
+<rect x="1119" y="528" width="129" height="40" class="near"/>
+<text x="1238" y="554" text-anchor="end" font-size="17" font-weight="400" class="text">12,558,121</text>
 <rect x="1119" y="368" width="1" height="200" class="rule"/>
 <rect x="0" y="568" width="1248" height="240" class="layer"/>
 <rect x="0" y="568" width="1248" height="1" class="rule"/>
@@ -220,63 +220,63 @@ text {font-family:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sa
 <text x="16" y="754" text-anchor="start" font-size="17" font-weight="400" class="text">yyjson</text>
 <text x="16" y="794" text-anchor="start" font-size="17" font-weight="400" class="text">simdjson DOM</text>
 <text x="378" y="634" text-anchor="end" font-size="16" font-weight="600" class="text">marine_ik</text>
-<rect x="216" y="648" width="172" height="40" class="slow"/>
-<text x="378" y="674" text-anchor="end" font-size="17" font-weight="400" class="text">23,495,146</text>
-<rect x="216" y="688" width="172" height="40" class="slow"/>
-<text x="378" y="714" text-anchor="end" font-size="17" font-weight="400" class="text">23,762,059</text>
+<rect x="216" y="648" width="172" height="40" class="near"/>
+<text x="378" y="674" text-anchor="end" font-size="17" font-weight="400" class="text">22,009,501</text>
+<rect x="216" y="688" width="172" height="40" class="best"/>
+<text x="378" y="714" text-anchor="end" font-size="17" font-weight="600" class="text">21,976,683</text>
 <rect x="216" y="728" width="172" height="40" class="near"/>
-<text x="378" y="754" text-anchor="end" font-size="17" font-weight="400" class="text">16,014,377</text>
-<rect x="216" y="768" width="172" height="40" class="best"/>
-<text x="378" y="794" text-anchor="end" font-size="17" font-weight="600" class="text">14,167,598</text>
+<text x="378" y="754" text-anchor="end" font-size="17" font-weight="400" class="text">24,962,815</text>
+<rect x="216" y="768" width="172" height="40" class="near"/>
+<text x="378" y="794" text-anchor="end" font-size="17" font-weight="400" class="text">22,973,279</text>
 <rect x="216" y="608" width="1" height="200" class="rule"/>
 <text x="550" y="634" text-anchor="end" font-size="16" font-weight="600" class="text">gsoc-2018</text>
 <rect x="388" y="648" width="172" height="40" class="near"/>
-<text x="550" y="674" text-anchor="end" font-size="17" font-weight="400" class="text">4,988,837</text>
-<rect x="388" y="688" width="172" height="40" class="best"/>
-<text x="550" y="714" text-anchor="end" font-size="17" font-weight="600" class="text">4,332,718</text>
-<rect x="388" y="728" width="172" height="40" class="last"/>
-<text x="550" y="754" text-anchor="end" font-size="17" font-weight="400" class="text">8,669,019</text>
-<rect x="388" y="768" width="172" height="40" class="near"/>
-<text x="550" y="794" text-anchor="end" font-size="17" font-weight="400" class="text">4,932,120</text>
+<text x="550" y="674" text-anchor="end" font-size="17" font-weight="400" class="text">6,442,333</text>
+<rect x="388" y="688" width="172" height="40" class="near"/>
+<text x="550" y="714" text-anchor="end" font-size="17" font-weight="400" class="text">6,482,220</text>
+<rect x="388" y="728" width="172" height="40" class="slow"/>
+<text x="550" y="754" text-anchor="end" font-size="17" font-weight="400" class="text">12,321,007</text>
+<rect x="388" y="768" width="172" height="40" class="best"/>
+<text x="550" y="794" text-anchor="end" font-size="17" font-weight="600" class="text">6,184,174</text>
 <rect x="388" y="608" width="1" height="200" class="rule"/>
 <text x="722" y="634" text-anchor="end" font-size="16" font-weight="600" class="text">5MB</text>
 <rect x="560" y="648" width="172" height="40" class="mid"/>
-<text x="722" y="674" text-anchor="end" font-size="17" font-weight="400" class="text">13,586,762</text>
+<text x="722" y="674" text-anchor="end" font-size="17" font-weight="400" class="text">14,966,044</text>
 <rect x="560" y="688" width="172" height="40" class="near"/>
-<text x="722" y="714" text-anchor="end" font-size="17" font-weight="400" class="text">11,041,372</text>
+<text x="722" y="714" text-anchor="end" font-size="17" font-weight="400" class="text">13,087,885</text>
 <rect x="560" y="728" width="172" height="40" class="slow"/>
-<text x="722" y="754" text-anchor="end" font-size="17" font-weight="400" class="text">14,987,510</text>
+<text x="722" y="754" text-anchor="end" font-size="17" font-weight="400" class="text">16,856,605</text>
 <rect x="560" y="768" width="172" height="40" class="best"/>
-<text x="722" y="794" text-anchor="end" font-size="17" font-weight="600" class="text">9,673,316</text>
+<text x="722" y="794" text-anchor="end" font-size="17" font-weight="600" class="text">11,004,406</text>
 <rect x="560" y="608" width="1" height="200" class="rule"/>
 <text x="894" y="634" text-anchor="end" font-size="14" font-weight="600" class="text">semanticscholar</text>
-<rect x="732" y="648" width="172" height="40" class="near"/>
-<text x="894" y="674" text-anchor="end" font-size="17" font-weight="400" class="text">19,709,253</text>
+<rect x="732" y="648" width="172" height="40" class="mid"/>
+<text x="894" y="674" text-anchor="end" font-size="17" font-weight="400" class="text">26,579,569</text>
 <rect x="732" y="688" width="172" height="40" class="near"/>
-<text x="894" y="714" text-anchor="end" font-size="17" font-weight="400" class="text">19,257,182</text>
-<rect x="732" y="728" width="172" height="40" class="mid"/>
-<text x="894" y="754" text-anchor="end" font-size="17" font-weight="400" class="text">24,230,956</text>
+<text x="894" y="714" text-anchor="end" font-size="17" font-weight="400" class="text">25,844,319</text>
+<rect x="732" y="728" width="172" height="40" class="slow"/>
+<text x="894" y="754" text-anchor="end" font-size="17" font-weight="400" class="text">35,259,792</text>
 <rect x="732" y="768" width="172" height="40" class="best"/>
-<text x="894" y="794" text-anchor="end" font-size="17" font-weight="600" class="text">17,211,571</text>
+<text x="894" y="794" text-anchor="end" font-size="17" font-weight="600" class="text">21,202,487</text>
 <rect x="732" y="608" width="1" height="200" class="rule"/>
 <text x="1066" y="634" text-anchor="end" font-size="16" font-weight="600" class="text">gh-openapi</text>
 <rect x="904" y="648" width="172" height="40" class="near"/>
-<text x="1066" y="674" text-anchor="end" font-size="17" font-weight="400" class="text">27,597,193</text>
+<text x="1066" y="674" text-anchor="end" font-size="17" font-weight="400" class="text">36,118,375</text>
 <rect x="904" y="688" width="172" height="40" class="near"/>
-<text x="1066" y="714" text-anchor="end" font-size="17" font-weight="400" class="text">26,816,691</text>
+<text x="1066" y="714" text-anchor="end" font-size="17" font-weight="400" class="text">36,337,802</text>
 <rect x="904" y="728" width="172" height="40" class="slow"/>
-<text x="1066" y="754" text-anchor="end" font-size="17" font-weight="400" class="text">46,880,086</text>
+<text x="1066" y="754" text-anchor="end" font-size="17" font-weight="400" class="text">66,444,024</text>
 <rect x="904" y="768" width="172" height="40" class="best"/>
-<text x="1066" y="794" text-anchor="end" font-size="17" font-weight="600" class="text">24,867,427</text>
+<text x="1066" y="794" text-anchor="end" font-size="17" font-weight="600" class="text">35,779,807</text>
 <rect x="904" y="608" width="1" height="200" class="rule"/>
 <text x="1238" y="634" text-anchor="end" font-size="16" font-weight="600" class="text">large-file</text>
 <rect x="1076" y="648" width="172" height="40" class="near"/>
-<text x="1238" y="674" text-anchor="end" font-size="17" font-weight="400" class="text">60,141,411</text>
+<text x="1238" y="674" text-anchor="end" font-size="17" font-weight="400" class="text">62,258,120</text>
 <rect x="1076" y="688" width="172" height="40" class="near"/>
-<text x="1238" y="714" text-anchor="end" font-size="17" font-weight="400" class="text">64,304,898</text>
-<rect x="1076" y="728" width="172" height="40" class="mid"/>
-<text x="1238" y="754" text-anchor="end" font-size="17" font-weight="400" class="text">82,091,266</text>
+<text x="1238" y="714" text-anchor="end" font-size="17" font-weight="400" class="text">67,972,835</text>
+<rect x="1076" y="728" width="172" height="40" class="slow"/>
+<text x="1238" y="754" text-anchor="end" font-size="17" font-weight="400" class="text">96,041,558</text>
 <rect x="1076" y="768" width="172" height="40" class="best"/>
-<text x="1238" y="794" text-anchor="end" font-size="17" font-weight="600" class="text">58,127,542</text>
+<text x="1238" y="794" text-anchor="end" font-size="17" font-weight="600" class="text">57,936,584</text>
 <rect x="1076" y="608" width="1" height="200" class="rule"/>
 </svg>

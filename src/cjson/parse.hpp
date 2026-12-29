@@ -466,6 +466,17 @@ read_literal(const u8 *p, usize len, usize i, value &out) noexcept
   return fail(error::bad_syntax);
 }
 
+// A single unsigned digit is common in compact numeric arrays.
+[[gnu::always_inline]] constexpr max_t
+read_numeric_value(const u8 *pool, usize len, usize start, value &slot) noexcept
+{
+  if ( start + 1 < len and is_num_end(pool[start + 1]) and __num::number_lead[pool[start]] == 0 ) {
+    __num::store_integer(slot, pool[start] - '0', false);
+    return 1;
+  }
+  return __num::read_number(pool, len, start, slot);
+}
+
 // gcc unrolls the container loops under -funroll-loops and tests the
 // remaining index count modulo four on every value
 template<bool RawNumbers, bool Bounds, bool Fixed = false, bool Located = false>
@@ -531,9 +542,53 @@ build_t(u8 *__restrict pool, usize len, const u32 *__restrict idx, const max_t n
       }
     } else if ( c == u8('{') or c == u8('[') ) {
       const bool obj = c == u8('{');
-      if ( k + 1 < nidx and pool[idx[k + 1]] == (obj ? u8('}') : u8(']')) ) {
-        vs[vi].tag = make_tag(obj ? kind::object : kind::array, 0, 0);
-        vs[vi].pay.ofs = sizeof(value);
+      usize initial = 0;
+      bool closed = k + 1 < nidx and pool[idx[k + 1]] == (obj ? u8('}') : u8(']'));
+      if constexpr ( !RawNumbers and !Bounds and !Located and !Fixed ) {
+        // Numeric array prefixes have no nested state. Write the children
+        // directly, keeping k on the opener or the last comma on a mixed run.
+        if ( !obj and !closed ) {
+          if constexpr ( depth_limit > 0 ) {
+            if ( depth >= depth_limit ) [[unlikely]]
+              return fail(error::depth_exceeded);
+          }
+          while ( k + 1 < nidx ) {
+            const usize start = idx[k + 1];
+            const u8 lead = pool[start];
+            if ( __num::number_lead[lead] > 1 ) break;
+            // Each packed digit and comma occupies exactly two bytes and
+            // two indexes. Resume indexed traversal at the end of the run.
+            if ( start + 1 < len and pool[start + 1] == ',' and lead != '-' ) {
+              usize pos = start;
+              do {
+                __num::store_integer(vs[vi + 1 + initial], pool[pos] - '0', false);
+                ++initial;
+                k += 2;
+                pos += 2;
+              } while ( k + 2 < nidx and len - pos >= 2 and u32(pool[pos]) - u32('0') <= 9 and pool[pos + 1] == ',' );
+              continue;
+            }
+            if ( const max_t r = __num::read_number(pool, len, start, vs[vi + 1 + initial]); r < 0 ) [[unlikely]]
+              return r;
+            ++initial;
+            if ( k + 2 >= nidx ) [[unlikely]]
+              return fail(error::bad_syntax);
+            const u8 sep = pool[idx[k + 2]];
+            if ( sep != ',' ) {
+              if ( sep != ']' ) [[unlikely]]
+                return fail(error::bad_syntax);
+              closed = true;
+              ++k;
+              break;
+            }
+            k += 2;
+          }
+        }
+      }
+      if ( closed ) {
+        vs[vi].tag = make_tag(obj ? kind::object : kind::array, 0, initial);
+        vs[vi].pay.ofs = (1 + initial) * sizeof(value);
+        vi += initial;
         if constexpr ( Located ) ranges[vi].end = idx[k + 1] + 1;
         if constexpr ( Bounds ) {
           wb0 += 12;
@@ -556,29 +611,22 @@ build_t(u8 *__restrict pool, usize len, const u32 *__restrict idx, const max_t n
           wp1 += pdepth;
         }
         ci = vi;
-        ++vi;
-        ctn_len = 0;
+        vi += 1 + initial;
+        ctn_len = initial;
         ++k;
         object = obj;
         continue;
       }
     } else if ( u32(c) - u32('0') <= 9 or c == u8('-') ) {
       const usize start = idx[k];
-      // a single unsigned digit is common in compact numeric arrays
-      if ( !RawNumbers and c != u8('-') and start + 1 < len and is_num_end(pool[start + 1]) ) {
-        vs[vi].tag = make_tag(kind::number, s_uint, 0);
-        vs[vi].pay.u = c - u8('0');
-        if constexpr ( Located ) ranges[vi].end = u32(start + 1);
-      } else {
-        const max_t size = RawNumbers ? number_length(pool, len, start) : __num::read_number(pool, len, start, vs[vi]);
-        if ( size < 0 ) [[unlikely]]
-          return size;
-        if constexpr ( RawNumbers ) {
-          vs[vi].tag = make_tag(kind::raw, 0, u64(size));
-          vs[vi].pay.ofs = start;
-        }
-        if constexpr ( Located ) ranges[vi].end = u32(start + usize(size));
+      const max_t size = RawNumbers ? number_length(pool, len, start) : read_numeric_value(pool, len, start, vs[vi]);
+      if ( size < 0 ) [[unlikely]]
+        return size;
+      if constexpr ( RawNumbers ) {
+        vs[vi].tag = make_tag(kind::raw, 0, u64(size));
+        vs[vi].pay.ofs = start;
       }
+      if constexpr ( Located ) ranges[vi].end = u32(start + usize(size));
       if constexpr ( Bounds ) {
         wb0 += RawNumbers ? u64(get_len(vs[vi])) + 12 : 42;
         wp0 += 3;

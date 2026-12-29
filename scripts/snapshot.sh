@@ -41,6 +41,7 @@ for target do
     fi
   done
   python3 - "$tmp" "$name" "$cpu" "$sections" <<'PY'
+import hashlib
 import json
 import os
 import platform
@@ -69,6 +70,15 @@ data = {"benchmark": name, "logical_cpu": int(cpu), "kernel": platform.release()
         "cpu": next(s.split(":", 1)[1].strip() for s in Path("/proc/cpuinfo").read_text().splitlines() if s.startswith("model name")),
         "revision": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "perf": stats}
+# Limit the working-tree check to the codec. Saving one table changes the
+# checkout before the other drivers have even run.
+if subprocess.check_output(["git", "status", "--porcelain", "--", "src"]):
+    digest = hashlib.sha256()
+    for path in sorted(Path("src").rglob("*.hpp")):
+        digest.update(str(path).encode() + b"\0" + path.read_bytes())
+    data["working_tree_sha256"] = digest.hexdigest()
+if Path("../micron/.git").exists():
+    data["micron"] = subprocess.check_output(["git", "-C", "../micron", "rev-parse", "HEAD"], text=True).strip()
 if name.endswith("_vs"):
     sys.path.insert(0, "scripts")
     from build_vs import BASE, TARGETS

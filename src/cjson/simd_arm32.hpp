@@ -38,6 +38,26 @@ namespace __ne = micron::simd::neon;
 
 using v128u8 = decltype(__ne::dup_u8(0));
 
+[[gnu::always_inline]] constexpr decimal_block
+decimal16_arm32(const u8 *p) noexcept
+{
+  if consteval {
+    return decimal16_scalar(p);
+  } else {
+    const auto raw = __ne::sub(__ne::load_u8(p), __ne::dup_u8('0'));
+    const auto lanes = decimal_lanes(p, __ne::movemask_u8(__ne::le(raw, __ne::dup_u8(9))));
+    const auto digits = __ne::tbl1_u8(raw, __ne::load_u8(lanes.shuffle));
+    alignas(16) static constexpr u8 tens[16] = { 10, 1, 10, 1, 10, 1, 10, 1, 10, 1, 10, 1, 10, 1, 10, 1 };
+    alignas(16) static constexpr u16 hundreds[8] = { 100, 1, 100, 1, 100, 1, 100, 1 };
+    alignas(16) static constexpr u32 groups[4] = { 10000, 1, 10000, 1 };
+    const auto pairs = __ne::pairwise_add_long_u8(__ne::mul(digits, __ne::load_u8(tens)));
+    const auto quads = __ne::pairwise_add_acc_u16(__ne::splat_u32(0), __ne::mul(pairs, __ne::load_u16(hundreds)));
+    const auto scaled = __ne::mul(quads, __ne::load_u32(groups));
+    const auto parts = __ne::pairwise_add_u32(__ne::low(scaled), __ne::high(scaled));
+    return { u64(__ne::get_lane_u32<0>(parts)) * 100000000 + __ne::get_lane_u32<1>(parts), lanes.whole, lanes.end };
+  }
+}
+
 [[gnu::always_inline]] static inline u64
 __mm64_neon32(v128u8 m0, v128u8 m1, v128u8 m2, v128u8 m3) noexcept
 {
